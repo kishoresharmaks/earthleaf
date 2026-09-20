@@ -304,19 +304,19 @@ export default function MoringaLandingPage() {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left pt-2 lg:pt-0">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/90 backdrop-blur-md border border-emerald-400/40 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-950/40">
               <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-300 animate-pulse" />
-              <span>EARTH LEAF ORGANICS • GLOBAL MORINGA EXPORTER</span>
+              <span>EARTH LEAF ORGANICS • FDA REGISTERED FACILITY</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12] drop-shadow-lg">
-              India's Premier <br className="hidden sm:block" />
+              Private Label <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34D399] via-[#6EE7B7] to-emerald-200">
-                Global Moringa Exporter
+                Moringa Manufacturer
               </span>{' '}
-              & Private Label Facility
+              | OEM & ODM
             </h1>
 
             <p className="text-sm sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl font-medium drop-shadow-md mx-auto lg:mx-0">
-              Nutrient-dense organic Moringa powders, herbal teas, cold-pressed seed oils & farm harvests. Manufactured in GMP & ISO 9001:2015 certified facilities with zero preservatives.
+              Nutrient-dense organic Moringa powders, herbal teas, cold-pressed seed oils & farm harvests. Manufactured in FDA Registered, GMP & ISO 9001:2015 certified facilities with zero preservatives.
             </p>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
@@ -442,10 +442,6 @@ export default function MoringaLandingPage() {
 
         <div className="max-w-7xl mx-auto space-y-12 relative z-10">
           <div className="text-center max-w-3xl mx-auto space-y-3.5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ECFDF5] text-[#059669] text-xs font-black uppercase tracking-widest border border-[#A7F3D0] shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
-              <span>Nutritional Powerhouse • Per 100g Gram-for-Gram</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064E3B] tracking-tight">
               Why Moringa is Called The{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#059669] via-[#047857] to-[#10B981] whitespace-nowrap">
@@ -577,58 +573,83 @@ export default function MoringaLandingPage() {
       </section>
 
       {/* Botanical Formats & Dynamic Categories Showcase */}
-      <section id="botanical-formats" className="py-16 bg-[#F4FBF7] border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="px-3.5 py-1 rounded-full bg-[#D1FAE5] text-[#047857] text-xs font-black uppercase tracking-widest border border-[#A7F3D0]">
-              Organic Harvest Formats
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#064E3B]">
-              Browse Moringa By Botanical Category
+      <section id="botanical-formats" className="py-20 bg-gradient-to-b from-[#F4FBF7] via-white to-[#F4FBF7] border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        {/* Decorative background ambient glows */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#A7F3D0]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#34D399]/15 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto space-y-12 relative z-10">
+          {/* Header & Section Title */}
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ECFDF5] text-[#059669] text-xs font-black uppercase tracking-widest border border-[#A7F3D0] shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
+              <span>Organic Botanical Formats</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#064E3B] tracking-tight">
+              Browse Moringa By{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#059669] via-[#047857] to-[#10B981]">
+                Organic Format
+              </span>
             </h2>
-            <p className="text-sm text-[#047857]/80">
-              Select a category to view pure organic Moringa powders, daily capsules, herbal infusions, seed elixirs & honey.
+            <p className="text-sm sm:text-base text-[#047857]/80 leading-relaxed font-medium max-w-2xl mx-auto">
+              Select a category below to explore shade-dried powders, daily capsules, herbal tea infusions, cold-pressed seed oils & raw farm honey.
             </p>
           </div>
 
-          {/* Dynamic Categories Tab Bar - Horizontal Scrollable on Mobile & Centered on Desktop */}
-          <div className="flex items-center gap-2.5 max-w-5xl mx-auto py-2 px-4 overflow-x-auto scrollbar-none no-scrollbar w-full sm:flex-wrap sm:justify-center">
+          {/* Dynamic Categories Tab Bar */}
+          <div className="flex items-center gap-3 max-w-5xl mx-auto py-2 px-2 overflow-x-auto scrollbar-none no-scrollbar w-full sm:flex-wrap sm:justify-center">
             <button
               onClick={() => setSelectedCategory('All')}
-              className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${selectedCategory === 'All'
-                ? 'bg-[#059669] text-white shadow-lg shadow-[#059669]/30 scale-105 ring-2 ring-[#059669]/20'
-                : 'bg-white border border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5]'
-                }`}
+              className={`px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2.5 shrink-0 whitespace-nowrap border cursor-pointer ${
+                selectedCategory === 'All'
+                  ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white border-transparent shadow-xl shadow-[#059669]/25 scale-105 ring-2 ring-[#059669]/30'
+                  : 'bg-white/90 backdrop-blur-md border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5] hover:border-[#059669]/40 shadow-xs'
+              }`}
             >
-              <Leaf className="w-4 h-4 text-emerald-400 shrink-0" />
+              <Leaf className={`w-4 h-4 shrink-0 ${selectedCategory === 'All' ? 'text-emerald-300' : 'text-[#059669]'}`} />
               <span>All Formats</span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${selectedCategory === 'All' ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669]'
-                }`}>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                selectedCategory === 'All' ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+              }`}>
                 {allProducts.length}
               </span>
             </button>
-
             {categories.map((cat) => {
               const isActive = selectedCategory.toLowerCase() === cat.name.toLowerCase();
+              const catLower = cat.name.toLowerCase();
               const catProductCount = allProducts.filter((p) =>
-                p.category?.toLowerCase() === cat.name.toLowerCase() ||
-                p.name?.toLowerCase().includes(cat.name.toLowerCase()) ||
-                cat.name.toLowerCase().includes(p.category?.toLowerCase() || '')
+                (p.category || '').toLowerCase() === catLower ||
+                (p.name || '').toLowerCase().includes(catLower) ||
+                catLower.includes((p.category || '').toLowerCase())
               ).length;
+
+              const IconComponent = catLower.includes('powder') || catLower.includes('leaf')
+                ? Leaf
+                : catLower.includes('capsule') || catLower.includes('pill')
+                ? Pill
+                : catLower.includes('tea') || catLower.includes('infusion')
+                ? Coffee
+                : catLower.includes('oil') || catLower.includes('seed')
+                ? Droplet
+                : catLower.includes('honey')
+                ? Sparkles
+                : Tag;
 
               return (
                 <button
                   key={cat._id}
                   onClick={() => setSelectedCategory(cat.name)}
-                  className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 whitespace-nowrap ${isActive
-                    ? 'bg-[#059669] text-white shadow-lg shadow-[#059669]/30 scale-105 ring-2 ring-[#059669]/20'
-                    : 'bg-white border border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5]'
-                    }`}
+                  className={`px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2.5 shrink-0 whitespace-nowrap border cursor-pointer ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white border-transparent shadow-xl shadow-[#059669]/25 scale-105 ring-2 ring-[#059669]/30'
+                      : 'bg-white/90 backdrop-blur-md border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5] hover:border-[#059669]/40 shadow-xs'
+                  }`}
                 >
-                  <Tag className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <IconComponent className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-300' : 'text-[#059669]'}`} />
                   <span>{cat.name}</span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669]'
-                    }`}>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                  }`}>
                     {catProductCount}
                   </span>
                 </button>
@@ -636,10 +657,10 @@ export default function MoringaLandingPage() {
             })}
           </div>
 
-          {/* Category Filtered Products Display */}
+          {/* Category Filtered Products Display Grid */}
           {(() => {
             const filteredProducts = allProducts.filter((p) => {
-              if (selectedCategory === 'All') return true;
+              if (!selectedCategory || selectedCategory === 'All') return true;
               const catLower = selectedCategory.toLowerCase();
               const pCatLower = (p.category || '').toLowerCase();
               const pNameLower = (p.name || '').toLowerCase();
@@ -648,20 +669,24 @@ export default function MoringaLandingPage() {
 
             if (loadingProducts) {
               return (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {[1, 2, 3].map((n) => (
-                    <div key={n} className="h-64 rounded-3xl bg-emerald-100/50 animate-pulse border border-[#D1FAE5]" />
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                  {[1, 2, 3, 4].map((n) => (
+                    <div key={n} className="h-72 rounded-2xl bg-emerald-100/40 animate-pulse border border-[#D1FAE5] p-4 space-y-3">
+                      <div className="h-36 rounded-xl bg-emerald-200/50 w-full" />
+                      <div className="h-4 rounded bg-emerald-200/50 w-3/4" />
+                      <div className="h-3 rounded bg-emerald-200/50 w-1/2" />
+                    </div>
                   ))}
                 </div>
               );
             }
 
             if (filteredProducts.length > 0) {
-              const displayedProducts = filteredProducts.slice(0, 3);
+              const displayedProducts = filteredProducts.slice(0, 4);
 
               return (
                 <div className="space-y-8 animate-fadeIn">
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
                     {displayedProducts.map((product) => {
                       const activeVariant =
                         selectedVariants[product._id] ||
@@ -677,27 +702,27 @@ export default function MoringaLandingPage() {
                       return (
                         <div
                           key={product._id}
-                          className="bg-white rounded-3xl border border-[#D1FAE5] shadow-lg hover:shadow-2xl transition-all duration-300 p-6 flex flex-col justify-between group relative overflow-hidden cursor-pointer"
+                          className="bg-white rounded-2xl border border-[#D1FAE5] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-3.5 sm:p-4 flex flex-col justify-between group relative overflow-hidden cursor-pointer"
                           onClick={() => setSelectedProduct(product)}
                         >
-                          {/* Top Badges & Image */}
-                          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#ECFDF5] mb-5 border border-[#A7F3D0]">
+                          {/* Top Badges & Image Container */}
+                          <div className="relative aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-[#F4FBF7] to-[#ECFDF5] mb-3 border border-[#A7F3D0]/70 shadow-inner group">
                             <img
                               src={product.image || 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80'}
                               alt={product.name}
-                              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
+                              className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                               onError={(e) => {
                                 (e.target as HTMLImageElement).src =
                                   'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80';
                               }}
                             />
                             {displayDiscount > 0 && (
-                              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#059669] text-white text-[10px] font-black uppercase tracking-wider shadow-md">
+                              <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#059669] to-[#047857] text-white text-[9px] font-black uppercase tracking-wider shadow-md">
                                 {displayDiscount}% OFF
                               </span>
                             )}
-                            <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#064E3B] text-[10px] font-extrabold uppercase tracking-wider border border-[#D1FAE5]">
-                              {product.category || 'Organic Harvest'}
+                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[#064E3B] text-[9px] font-black uppercase tracking-wider border border-[#D1FAE5] shadow-2xs max-w-[80%] truncate">
+                              {product.category || 'Organic'}
                             </span>
                             <button
                               type="button"
@@ -705,39 +730,38 @@ export default function MoringaLandingPage() {
                                 e.stopPropagation();
                                 setSelectedProduct(product);
                               }}
-                              className="absolute bottom-3 right-3 z-10 p-2.5 rounded-full bg-white/95 hover:bg-[#059669] hover:text-white text-[#064E3B] transition-all shadow-md backdrop-blur-xs flex items-center justify-center border border-[#D1FAE5]"
+                              className="absolute bottom-2 right-2 z-10 p-2 rounded-full bg-white/95 hover:bg-[#059669] hover:text-white text-[#064E3B] transition-all shadow-md backdrop-blur-xs flex items-center justify-center border border-[#D1FAE5] hover:scale-110"
                               title="Quick View Details"
                             >
-                              <Eye className="w-4 h-4" />
+                              <Eye className="w-3.5 h-3.5" />
                             </button>
                           </div>
 
                           {/* Info & Description */}
-                          <div className="space-y-3 flex-1">
-                            <div className="flex items-center gap-1 text-amber-400 text-xs">
-                              <Star className="w-3.5 h-3.5 fill-amber-400" />
-                              <Star className="w-3.5 h-3.5 fill-amber-400" />
-                              <Star className="w-3.5 h-3.5 fill-amber-400" />
-                              <Star className="w-3.5 h-3.5 fill-amber-400" />
-                              <Star className="w-3.5 h-3.5 fill-amber-400" />
-                              <span className="text-[#047857] text-[11px] font-bold ml-1">4.9/5 Pure Harvest</span>
+                          <div className="space-y-2 flex-1">
+                            <div className="flex items-center gap-1 text-amber-400 text-[10px]">
+                              <div className="flex items-center gap-0.5">
+                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                              </div>
+                              <span className="text-[#047857] font-extrabold ml-0.5">4.9</span>
                             </div>
 
-                            <h3 className="font-extrabold text-xl text-[#064E3B] group-hover:text-[#059669] transition-colors line-clamp-1">
+                            <h3 className="font-black text-sm sm:text-base text-[#064E3B] group-hover:text-[#059669] transition-colors line-clamp-1 tracking-tight leading-snug">
                               {product.name}
                             </h3>
 
-                            <p className="text-xs text-[#047857]/80 leading-relaxed line-clamp-2">
+                            <p className="text-[11px] text-[#047857]/80 leading-relaxed line-clamp-2 font-medium">
                               {product.description}
                             </p>
 
                             {/* Variants Selection List */}
                             {product.variants && product.variants.length > 0 && (
-                              <div className="pt-2 space-y-1.5" onClick={(e) => e.stopPropagation()}>
-                                <span className="text-[10px] font-extrabold text-[#047857] uppercase tracking-wider block">
-                                  Select Package / Weight:
-                                </span>
-                                <div className="flex flex-wrap gap-1.5">
+                              <div className="pt-1 space-y-1" onClick={(e) => e.stopPropagation()}>
+                                <div className="flex flex-wrap gap-1">
                                   {product.variants.map((v: any, i: number) => {
                                     const isSelected = activeVariant?.name === v.name;
                                     return (
@@ -748,10 +772,11 @@ export default function MoringaLandingPage() {
                                           e.stopPropagation();
                                           handleSelectVariant(product._id, v);
                                         }}
-                                        className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${isSelected
-                                          ? 'bg-[#059669] text-white border-[#059669] shadow-sm'
-                                          : 'bg-[#ECFDF5] text-[#064E3B] border-[#A7F3D0] hover:border-[#059669]'
-                                          }`}
+                                        className={`px-2 py-1 rounded-lg text-[10px] font-extrabold border transition-all cursor-pointer ${
+                                          isSelected
+                                            ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
+                                            : 'bg-[#ECFDF5] text-[#064E3B] border-[#A7F3D0] hover:border-[#059669]'
+                                        }`}
                                       >
                                         {v.name} - ₹{v.price}
                                       </button>
@@ -763,16 +788,20 @@ export default function MoringaLandingPage() {
                           </div>
 
                           {/* Pricing & Add to Cart Action */}
-                          <div className="pt-4 mt-4 border-t border-[#D1FAE5] flex items-center justify-between gap-3">
+                          <div className="pt-3 mt-3 border-t border-[#D1FAE5] flex items-center justify-between gap-2">
                             <div>
-                              <div className="flex items-baseline gap-2">
-                                <span className="text-2xl font-black text-[#059669]">₹{displayPrice?.toLocaleString('en-IN')}</span>
+                              <div className="flex items-baseline gap-1.5">
+                                <span className="text-lg sm:text-xl font-black text-[#059669]">
+                                  ₹{displayPrice?.toLocaleString('en-IN')}
+                                </span>
                                 {displayMrp > displayPrice && (
-                                  <span className="text-xs line-through text-[#047857]/50 font-bold">₹{displayMrp?.toLocaleString('en-IN')}</span>
+                                  <span className="text-[11px] line-through text-[#047857]/50 font-bold">
+                                    ₹{displayMrp?.toLocaleString('en-IN')}
+                                  </span>
                                 )}
                               </div>
                               {displayMrp > displayPrice && (
-                                <span className="text-[10px] text-[#059669] font-extrabold block">
+                                <span className="text-[9px] text-[#059669] font-black block">
                                   Save ₹{displayMrp - displayPrice}
                                 </span>
                               )}
@@ -780,9 +809,9 @@ export default function MoringaLandingPage() {
 
                             <button
                               onClick={(e) => handleAddToCart(product, e)}
-                              className="px-5 py-3 rounded-2xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs uppercase tracking-wider shadow-md shadow-[#059669]/20 hover:scale-105 transition-all flex items-center gap-2"
+                              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#064E3B] text-white font-black text-[11px] uppercase tracking-wider shadow-md hover:scale-105 transition-all flex items-center gap-1.5 border border-emerald-400/30 shrink-0"
                             >
-                              <ShoppingBag className="w-4 h-4" />
+                              <ShoppingBag className="w-3.5 h-3.5" />
                               <span>Add</span>
                             </button>
                           </div>
@@ -795,14 +824,14 @@ export default function MoringaLandingPage() {
                   <div className="pt-4 text-center">
                     <Link
                       href={
-                        selectedCategory === 'All'
-                          ? '/products'
-                          : `/products?category=${encodeURIComponent(selectedCategory)}`
+                        selectedCategory
+                          ? `/products?category=${encodeURIComponent(selectedCategory)}`
+                          : '/products'
                       }
-                      className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-[#059669]/25 hover:scale-105 transition-all"
+                      className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-[#064E3B] via-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#064E3B] text-white font-black text-xs uppercase tracking-widest shadow-lg shadow-[#059669]/20 hover:scale-105 transition-all border border-emerald-400/30"
                     >
                       <span>
-                        View All {selectedCategory === 'All' ? 'Harvest' : selectedCategory} Products ({filteredProducts.length})
+                        View All {selectedCategory || 'Harvest'} Products ({filteredProducts.length})
                       </span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
@@ -812,16 +841,16 @@ export default function MoringaLandingPage() {
             }
 
             return (
-              <div className="p-12 rounded-3xl bg-white border border-[#D1FAE5] text-center space-y-4 max-w-lg mx-auto">
-                <Leaf className="w-12 h-12 text-[#059669] mx-auto opacity-40" />
+              <div className="p-12 rounded-3xl bg-white/90 backdrop-blur-md border border-[#D1FAE5] text-center space-y-4 max-w-lg mx-auto shadow-lg">
+                <Leaf className="w-12 h-12 text-[#059669] mx-auto opacity-40 animate-bounce" />
                 <h4 className="text-lg font-black text-[#064E3B]">No products found in "{selectedCategory}"</h4>
-                <p className="text-xs text-[#047857]/80">Explore all organic harvest items available in our store catalog.</p>
-                <button
-                  onClick={() => setSelectedCategory('All')}
-                  className="px-6 py-2.5 rounded-xl bg-[#059669] text-white text-xs font-black uppercase tracking-wider"
+                <p className="text-xs text-[#047857]/80 font-medium">Explore all organic harvest items available in our store catalog.</p>
+                <Link
+                  href="/products"
+                  className="inline-block px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-black uppercase tracking-wider shadow-md transition-all"
                 >
-                  View All Products
-                </button>
+                  View All Store Catalog Products
+                </Link>
               </div>
             );
           })()}
@@ -899,88 +928,7 @@ export default function MoringaLandingPage() {
         </div>
       </section>
 
-      {/* Featured Superfood Products Showcase */}
-      <section className="py-16 bg-[#ECFDF5] border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="px-3.5 py-1 rounded-full bg-white text-[#059669] text-xs font-black uppercase tracking-widest border border-[#A7F3D0]">
-                Fresh Harvest Collection
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#064E3B]">
-                Featured Earth Leaf Organics Products
-              </h2>
-            </div>
-            <Link
-              href="/products"
-              className="px-6 py-3 rounded-2xl bg-[#059669] hover:bg-[#047857] text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition-all flex items-center gap-2 shrink-0"
-            >
-              <span>View Full Catalog</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
 
-          {loadingProducts ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="h-80 bg-white rounded-3xl animate-pulse p-4 space-y-4">
-                  <div className="h-40 bg-[#D1FAE5] rounded-2xl"></div>
-                  <div className="h-4 bg-[#D1FAE5] rounded w-3/4"></div>
-                  <div className="h-4 bg-[#D1FAE5] rounded w-1/2"></div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {featuredProducts.map((p) => (
-                <div
-                  key={p._id}
-                  className="bg-white rounded-3xl border border-[#D1FAE5] p-4 flex flex-col justify-between hover:shadow-xl transition-all group"
-                >
-                  <div>
-                    <div className="aspect-square rounded-2xl overflow-hidden bg-[#F4FBF7] relative mb-3">
-                      <img
-                        src={p.image}
-                        alt={p.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-[#059669] text-white text-[10px] font-black uppercase">
-                        Organic
-                      </span>
-                    </div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#059669]">
-                      {p.category || 'Moringa Superfood'}
-                    </span>
-                    <h4 className="font-bold text-base text-[#064E3B] line-clamp-1 group-hover:text-[#059669] transition-colors">
-                      {p.name}
-                    </h4>
-                    <p className="text-xs text-[#047857]/70 line-clamp-2 mt-1">{p.description}</p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#D1FAE5] mt-4 flex items-center justify-between">
-                    <div>
-                      <span className="text-base font-black text-[#059669]">
-                        ₹{p.price?.toLocaleString('en-IN')}
-                      </span>
-                      {p.mrp > p.price && (
-                        <span className="text-[11px] text-[#047857]/60 line-through ml-1">
-                          ₹{p.mrp.toLocaleString('en-IN')}
-                        </span>
-                      )}
-                    </div>
-                    <Link
-                      href={`/products?product=${p._id}`}
-                      className="px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all"
-                    >
-                      Buy Now
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
 
 
 
@@ -992,7 +940,7 @@ export default function MoringaLandingPage() {
               Uncompromising Quality Standards
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-[#064E3B]">
-              From Kanyakumari Soil To Your Kitchen
+              From Andhra Pradesh Soil To Your Kitchen
             </h2>
             <p className="text-sm text-[#047857]/80">
               We manage the complete organic chain — sustainable farming, low-heat processing, hygienic packaging, and certified lab testing.
@@ -1006,7 +954,7 @@ export default function MoringaLandingPage() {
               </div>
               <h3 className="text-lg font-black text-[#064E3B]">1. Organic Cultivation</h3>
               <p className="text-xs text-[#047857]/80 leading-relaxed">
-                Grown in mineral-dense Kanyakumari soil without synthetic pesticides, chemical fertilizers, or GMO modifications.
+                Grown in mineral-dense Andhra Pradesh soil without synthetic pesticides, chemical fertilizers, or GMO modifications.
               </p>
             </div>
 

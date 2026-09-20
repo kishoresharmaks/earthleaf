@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, MessageCircle } from 'lucide-react';
+import { MapPin, MessageCircle, Instagram, ExternalLink, Map } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -33,6 +33,28 @@ export default function Footer() {
             </p>
 
 
+            <div className="flex items-center gap-3 pt-1 flex-wrap">
+              <a
+                href="https://www.instagram.com/earth_leaf_organics?stkn=MWw1dXN3aDRxOXl1bg=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-emerald-500/10 hover:from-pink-500/20 hover:to-emerald-500/20 text-[#064E3B] hover:text-[#059669] font-bold text-xs border border-pink-500/20 transition-all shadow-xs"
+              >
+                <Instagram className="w-4 h-4 text-pink-600" />
+                <span>@earth_leaf_organics</span>
+              </a>
+
+              <a
+                href="https://share.google/pDzaNRt1ksGZ7e1uF"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#059669]/10 hover:bg-[#059669]/20 text-[#064E3B] hover:text-[#059669] font-bold text-xs border border-[#059669]/20 transition-all shadow-xs"
+              >
+                <Map className="w-4 h-4 text-[#059669]" />
+                <span>Google Maps Location</span>
+                <ExternalLink className="w-3 h-3 text-[#059669]" />
+              </a>
+            </div>
           </div>
 
           <div className="space-y-3">
@@ -46,6 +68,16 @@ export default function Footer() {
               Annamaiah district, Andhra Pradesh<br />
               <strong className="text-[#064E3B] font-semibold">GSTIN: 37BODPS6965N1ZY</strong>
             </p>
+            <a
+              href="https://share.google/pDzaNRt1ksGZ7e1uF"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#059669] hover:underline pt-1"
+            >
+              <MapPin className="w-3.5 h-3.5" />
+              <span>Get Directions on Google Maps</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </div>
 
           <div className="space-y-3">

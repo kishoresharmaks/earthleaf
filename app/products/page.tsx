@@ -652,9 +652,6 @@ ${productUrl}
             <Link href="/products" className="text-[#059669] border-b-2 border-[#059669] pb-0.5 font-black">
               Store Catalog
             </Link>
-            <button onClick={() => setIsTrackModalOpen(true)} className="hover:text-[#059669]">
-              Track Order
-            </button>
           </div>
 
           {/* Search Bar */}

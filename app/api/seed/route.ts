@@ -31,7 +31,7 @@ export async function POST() {
       const initialProducts = [
         {
           name: 'Organic Moringa Leaf Powder (80-Mesh Fine)',
-          description: '100% pure organic Moringa oleifera leaves ground into an ultra-fine, nutrient-rich green powder. Hand-picked from sustainable Kanyakumari groves to preserve 90+ essential nutrients, 46 antioxidants, and natural chlorophyll.',
+          description: '100% pure organic Moringa oleifera leaves ground into an ultra-fine, nutrient-rich green powder. Hand-picked from sustainable Andhra Pradeshgroves to preserve 90+ essential nutrients, 46 antioxidants, and natural chlorophyll.',
           image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
           mrp: 399,
           price: 299,

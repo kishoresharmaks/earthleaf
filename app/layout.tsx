@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     "Farm Fresh Honey Kanyakumari",
     "Organic Spices Tamil Nadu",
     "Natural Honey Online Store",
-    "Kanyakumari Farmlands",
+    "Andhra PradeshFarmlands",
   ],
   authors: [{ name: "Earth Leaf Organics Private Limited" }],
   creator: "Earth Leaf Organics Private Limited",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Earth Leaf Organics Private Limited — Pure & Fresh Organic Produce",
     description:
-      "Handpicked pure honey, organic spices, and farm-fresh harvest delivered directly from Kanyakumari farmlands to your home.",
+      "Handpicked pure honey, organic spices, and farm-fresh harvest delivered directly from Andhra Pradeshfarmlands to your home.",
     url: "https://earthleaforganics.com",
     siteName: "Earth Leaf Organics Private Limited",
     images: [
