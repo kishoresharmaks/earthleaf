@@ -91,7 +91,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#10B981] font-bold text-xs border border-[#10B981]/20 transition-all"
               >
-                <MessageCircle className="w-4 h-4" /> WhatsApp Us: +91 95787 84431
+                <MessageCircle className="w-4 h-4" /> WhatsApp Us: +91 63038 01082
               </a>
               <p className="text-[11px] text-[#047857]">
                 Online UPI Payment Gateway & Cash on Delivery Available Nationwide.

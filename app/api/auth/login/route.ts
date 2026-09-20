@@ -6,7 +6,7 @@ export async function POST(request: Request) {
     const { username, password } = await request.json();
 
     const ADMIN_USER = process.env.ADMIN_USERNAME || 'ntvigneswaran@gmail.com';
-    const ADMIN_PASS = process.env.ADMIN_PASSWORD || '957878443V@';
+    const ADMIN_PASS = process.env.ADMIN_PASSWORD || '6303801082V@';
 
     if (username === ADMIN_USER && password === ADMIN_PASS) {
       const response = NextResponse.json(

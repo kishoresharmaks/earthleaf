@@ -125,7 +125,7 @@ Visit: https://earthleaforganics.com`;
             <p className="text-[10px] text-gray-600 leading-tight">
               D.no:17-465E, Nehru Nagar, Beside Ganesh Temple, Madanapalle-517325, Annamaiah district, Andhra Pradesh
             </p>
-            <p className="text-[10px] text-gray-600">GSTIN: 37BODPS6965N1ZY | Phone: +91 95787 84431</p>
+            <p className="text-[10px] text-gray-600">GSTIN: 37BODPS6965N1ZY | Phone: +91 63038 01082</p>
             <span className="inline-block mt-1 px-2 py-0.5 rounded bg-gray-100 font-bold text-[10px] uppercase">
               POS TAX INVOICE
             </span>
