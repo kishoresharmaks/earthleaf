@@ -63,6 +63,8 @@ export const metadata: Metadata = {
   },
 };
 
+import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -105,6 +107,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#FFFCFB] text-[#163B5C] antialiased flex flex-col justify-between">
         {children}
+        <WhatsAppFloatingButton />
       </body>
     </html>
   );

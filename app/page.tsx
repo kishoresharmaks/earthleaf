@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { WhatsAppEnquiryModal } from '@/components/WhatsAppEnquiryModal';
 import {
   Leaf,
   ShoppingBag,
@@ -54,6 +56,8 @@ export default function MoringaLandingPage() {
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
   const [cartItems, setCartItems] = useState<any[]>([]);
   const [lastAddedItem, setLastAddedItem] = useState<string | null>(null);
+  const [isWhatsAppEnquiryOpen, setIsWhatsAppEnquiryOpen] = useState(false);
+  const [enquiryDefaultProduct, setEnquiryDefaultProduct] = useState('');
 
   const handleSelectVariant = (productId: string, variant: any) => {
     setSelectedVariants((prev) => ({ ...prev, [productId]: variant }));
@@ -326,15 +330,17 @@ export default function MoringaLandingPage() {
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
 
-              <a
-                href="https://wa.me/916303801082?text=Hello%21%20I%20want%20to%20inquire%20about%20bulk%20Moringa%20manufacturing."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/25 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 hover:border-emerald-400/50"
+              <button
+                type="button"
+                onClick={() => {
+                  setEnquiryDefaultProduct('Private Label / OEM Bulk Moringa Request');
+                  setIsWhatsAppEnquiryOpen(true);
+                }}
+                className="px-5 py-3 sm:px-6 sm:py-3.5 rounded-xl bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/25 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2 hover:border-emerald-400/50 cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 text-emerald-400" />
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 <span>Factory & Bulk Inquiry</span>
-              </a>
+              </button>
             </div>
 
             {/* Certification Badges & Logos */}
@@ -1059,15 +1065,17 @@ export default function MoringaLandingPage() {
               <span>Explore Store Catalog &rarr;</span>
             </Link>
 
-            <a
-              href="https://wa.me/916303801082"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-4 rounded-2xl bg-[#10B981] hover:bg-[#0E9F6E] text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg flex items-center gap-2"
+            <button
+              type="button"
+              onClick={() => {
+                setEnquiryDefaultProduct('');
+                setIsWhatsAppEnquiryOpen(true);
+              }}
+              className="px-7 py-4 rounded-2xl bg-[#25D366] hover:bg-[#128C7E] text-white font-black text-xs uppercase tracking-wider transition-all shadow-lg flex items-center gap-2.5 cursor-pointer hover:scale-105"
             >
-              <MessageCircle className="w-5 h-5" />
+              <WhatsAppIcon className="w-5 h-5" />
               <span>Order via WhatsApp</span>
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -1214,6 +1222,12 @@ export default function MoringaLandingPage() {
           </div>
         </div>
       )}
+      <WhatsAppEnquiryModal
+        isOpen={isWhatsAppEnquiryOpen}
+        onClose={() => setIsWhatsAppEnquiryOpen(false)}
+        defaultProduct={enquiryDefaultProduct}
+        productsList={allProducts}
+      />
     </div>
   );
 }

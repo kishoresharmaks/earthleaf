@@ -1,10 +1,14 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { MapPin, MessageCircle, Instagram, ExternalLink, Map } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { WhatsAppEnquiryModal } from './WhatsAppEnquiryModal';
 
 export default function Footer() {
+  const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
+
   return (
     <footer className="bg-[#FFFFFF] border-t border-[#D1FAE5] pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16">
       <div className="max-w-7xl mx-auto space-y-10">
@@ -13,7 +17,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <img
                 src="/logo.jpg"
-                alt="Earth Leaf Organics  Logo"
+                alt="Earth Leaf Organics Logo"
                 className="w-10 h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5]"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
@@ -31,7 +35,6 @@ export default function Footer() {
             <p className="text-xs text-[#047857] leading-relaxed">
               Directly from authentic farmlands to your doorstep. Committed to freshness, pure quality produce, and GST-compliant fair trade.
             </p>
-
 
             <div className="flex items-center gap-3 pt-1 flex-wrap">
               <a
@@ -82,17 +85,17 @@ export default function Footer() {
 
           <div className="space-y-3">
             <h4 className="font-bold text-sm text-[#064E3B] uppercase tracking-wider flex items-center gap-2">
-              <MessageCircle className="w-4 h-4 text-[#10B981]" /> Customer Support & Orders
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" /> Customer Support & Orders
             </h4>
             <div className="space-y-2">
-              <a
-                href="https://wa.me/916303801082"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#10B981] font-bold text-xs border border-[#10B981]/20 transition-all"
+              <button
+                type="button"
+                onClick={() => setIsEnquiryModalOpen(true)}
+                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#064E3B] hover:text-[#059669] font-bold text-xs border border-[#25D366]/30 transition-all cursor-pointer shadow-2xs"
               >
-                <MessageCircle className="w-4 h-4" /> WhatsApp Us: +91 63038 01082
-              </a>
+                <WhatsAppIcon className="w-4.5 h-4.5 text-[#25D366]" />
+                <span>WhatsApp Us: +91 63038 01082</span>
+              </button>
               <p className="text-[11px] text-[#047857]">
                 Online UPI Payment Gateway & Cash on Delivery Available Nationwide.
               </p>
@@ -123,6 +126,11 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <WhatsAppEnquiryModal
+        isOpen={isEnquiryModalOpen}
+        onClose={() => setIsEnquiryModalOpen(false)}
+      />
     </footer>
   );
 }
