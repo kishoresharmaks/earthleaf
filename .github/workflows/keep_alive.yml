@@ -12,4 +12,4 @@ jobs:
     steps:
       - name: Ping Render Web Service
         run: |
-          curl -s https://beeshubfarmland.onrender.com/api/health || echo "Ping failed"
+          curl -s https://earthleaf.onrender.com/api/health || echo "Ping failed"

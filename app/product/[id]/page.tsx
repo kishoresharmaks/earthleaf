@@ -13,14 +13,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const product = await Product.findById(params.id).lean();
     if (!product) {
       return {
-        title: 'Product Not Found — Earth Leaf Organics Private Limited',
+        title: 'Product Not Found — Earth Leaf Organics ',
       };
     }
 
     const priceText = product.price ? `₹${product.price.toLocaleString('en-IN')}` : '';
     const mrpText = product.mrp && product.mrp > product.price ? ` (MRP: ₹${product.mrp.toLocaleString('en-IN')})` : '';
 
-    const title = `${product.name} — Earth Leaf Organics Private Limited`;
+    const title = `${product.name} — Earth Leaf Organics `;
     const description = `Buy ${product.name} online for ${priceText}${mrpText}. 100% pure organic produce direct from farmlands. Express delivery & GST billing.`;
 
     return {
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${product.name} | Earth Leaf Organics`,
         description,
         url: `https://earthleaforganics.com/product/${params.id}`,
-        siteName: 'Earth Leaf Organics Private Limited',
+        siteName: 'Earth Leaf Organics ',
         images: product.image
           ? [
             {

@@ -14,11 +14,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Earth Leaf Organics Private Limited — Pure Honey & Organic Farm Produce",
+  title: "Earth Leaf Organics  — Pure Honey & Organic Farm Produce",
   description:
-    "Buy 100% pure organic honey, natural spices, and farm produce directly from Earth Leaf Organics Private Limited, Kanyakumari. Fast nationwide delivery, GST-compliant billing, Instant UPI & COD.",
+    "Buy 100% pure organic honey, natural spices, and farm produce directly from Earth Leaf Organics , Kanyakumari. Fast nationwide delivery, GST-compliant billing, Instant UPI & COD.",
   keywords: [
-    "Earth Leaf Organics Private Limited",
+    "Earth Leaf Organics ",
     "Earth Leaf Organics",
     "Earth Leaf",
     "Pure Organic Honey",
@@ -27,25 +27,25 @@ export const metadata: Metadata = {
     "Natural Honey Online Store",
     "Andhra PradeshFarmlands",
   ],
-  authors: [{ name: "Earth Leaf Organics Private Limited" }],
-  creator: "Earth Leaf Organics Private Limited",
-  publisher: "Earth Leaf Organics Private Limited",
+  authors: [{ name: "Earth Leaf Organics " }],
+  creator: "Earth Leaf Organics ",
+  publisher: "Earth Leaf Organics ",
   icons: {
     icon: "/logo.jpg",
     apple: "/logo.jpg",
   },
   openGraph: {
-    title: "Earth Leaf Organics Private Limited — Pure & Fresh Organic Produce",
+    title: "Earth Leaf Organics  — Pure & Fresh Organic Produce",
     description:
       "Handpicked pure honey, organic spices, and farm-fresh harvest delivered directly from Andhra Pradeshfarmlands to your home.",
     url: "https://earthleaforganics.com",
-    siteName: "Earth Leaf Organics Private Limited",
+    siteName: "Earth Leaf Organics ",
     images: [
       {
         url: "/logo.jpg",
         width: 800,
         height: 800,
-        alt: "Earth Leaf Organics Private Limited Official Logo",
+        alt: "Earth Leaf Organics  Official Logo",
       },
     ],
     locale: "en_IN",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Earth Leaf Organics Private Limited",
+    title: "Earth Leaf Organics ",
     description: "Pure honey & organic farm produce delivered direct from farmlands.",
     images: ["/logo.jpg"],
   },
@@ -79,7 +79,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Store",
-              "name": "Earth Leaf Organics Private Limited",
+              "name": "Earth Leaf Organics ",
               "image": "https://earthleaforganics.com/logo.jpg",
               "@id": "https://earthleaforganics.com",
               "url": "https://earthleaforganics.com",
@@ -87,17 +87,12 @@ export default function RootLayout({
               "priceRange": "₹₹",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "D.no:17-465E, Nehru Nagar, Beside Ganesh Temple",
+                "streetAddress": "Door No:17-465E, Nehru Nagar, Beside Ganesh Temple",
                 "addressLocality": "Madanapalle, Annamaiah district",
                 "addressRegion": "Andhra Pradesh",
                 "postalCode": "517325",
                 "addressCountry": "IN"
-              },
-              "sameAs": [
-                "https://www.facebook.com/Beeshubfarmland/",
-                "https://www.instagram.com/beeshubfarmland",
-                "https://www.youtube.com/@BeesHubFarmlandPvtLtd"
-              ]
+              }
             })
           }}
         />

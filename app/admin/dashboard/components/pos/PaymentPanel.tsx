@@ -56,7 +56,7 @@ export default function PaymentPanel({
   const quickCashOptions = [100, 200, 500, 2000].filter((val) => val >= finalTotal);
 
   const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent(
-    'Earth Leaf Organics Private Limited'
+    'Earth Leaf Organics '
   )}&am=${finalTotal}&cu=INR&tn=POS%20Bill`;
   const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiIntentUrl)}`;
 

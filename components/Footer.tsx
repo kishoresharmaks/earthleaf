@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <img
                 src="/logo.jpg"
-                alt="Earth Leaf Organics Private Limited Logo"
+                alt="Earth Leaf Organics  Logo"
                 className="w-10 h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5]"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
@@ -21,7 +21,7 @@ export default function Footer() {
               />
               <div>
                 <h3 className="font-extrabold text-base text-[#064E3B]">
-                  Earth Leaf Organics Private Limited
+                  Earth Leaf Organics
                 </h3>
                 <span className="text-[10px] uppercase tracking-widest text-[#059669] font-bold">
                   Pure & Organic Moringa Goods
@@ -62,7 +62,7 @@ export default function Footer() {
               <MapPin className="w-4 h-4 text-[#059669]" /> Registered Office Address
             </h4>
             <p className="text-xs text-[#047857] leading-relaxed">
-              <strong className="text-[#064E3B] block font-semibold">Earth Leaf Organics Private Limited</strong>
+              <strong className="text-[#064E3B] block font-semibold">Earth Leaf Organics </strong>
               Door No:17-465E, Nehru Nagar,<br />
               Beside Ganesh Temple, Madanapalle-517325,<br />
               Annamaiah district, Andhra Pradesh<br />
@@ -102,7 +102,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-[#D1FAE5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#047857]">
           <div>
-            <strong className="text-[#064E3B]">Earth Leaf Organics Private Limited</strong> © {new Date().getFullYear()}. All Rights Reserved.
+            <strong className="text-[#064E3B]">Earth Leaf Organics </strong> © {new Date().getFullYear()}. All Rights Reserved.
           </div>
           <div className="flex items-center gap-4 flex-wrap">
             <span className="font-semibold text-[#064E3B]">GSTIN: 37BODPS6965N1ZY</span>

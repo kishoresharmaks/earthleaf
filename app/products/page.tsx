@@ -480,7 +480,7 @@ export default function ProductsCatalogPage() {
   };
 
   // UPI Intent URL
-  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent('Earth Leaf Organics Private Limited')}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earth Leaf Organics Order')}`;
+  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent('Earth Leaf Organics ')}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earth Leaf Organics Order')}`;
   const qrCodeImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiIntentUrl)}`;
 
   // Handle Order Submit
@@ -611,7 +611,7 @@ Please assist me with this order. Thank you!`;
 🛒 *View Product & Order Online:*
 ${productUrl}
 
-— *Earth Leaf Organics Private Limited*`;
+— *Earth Leaf Organics *`;
 
     return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
   };
@@ -628,7 +628,7 @@ ${productUrl}
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
             <img
               src="/logo.jpg"
-              alt="Earth Leaf Organics Private Limited Logo"
+              alt="Earth Leaf Organics  Logo"
               className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5] group-hover:scale-105 transition-transform shrink-0"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
@@ -638,9 +638,7 @@ ${productUrl}
               <span className="font-extrabold text-base sm:text-2xl tracking-tight text-[#064E3B] whitespace-nowrap block">
                 Earth Leaf <span className="text-[#059669]">Organics</span>
               </span>
-              <span className="block text-[9px] sm:text-[10px] uppercase tracking-widest text-[#059669] font-bold -mt-0.5 sm:-mt-1 whitespace-nowrap">
-                Pvt Ltd
-              </span>
+
             </div>
           </Link>
 
@@ -1438,7 +1436,7 @@ ${productUrl}
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
                           `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent(
-                            'Earth Leaf Organics Private Limited'
+                            'Earth Leaf Organics '
                           )}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earth Leaf Organics Order')}`
                         )}`}
                         alt="Scan UPI QR Code to Pay"

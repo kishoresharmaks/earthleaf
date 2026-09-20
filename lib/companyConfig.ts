@@ -24,11 +24,11 @@ export interface CompanyConfig {
 }
 
 export const getCompanyConfig = (): CompanyConfig => ({
-    name: process.env.NEXT_PUBLIC_COMPANY_NAME || 'Earth Leaf Organics Private Limited',
+    name: process.env.NEXT_PUBLIC_COMPANY_NAME || 'Earth Leaf Organics ',
     owner: process.env.NEXT_PUBLIC_COMPANY_OWNER || 'JEYA SHAYANA DEVI.T',
     address:
         process.env.NEXT_PUBLIC_COMPANY_ADDRESS ||
-        'D.no:17-465E, Nehru Nagar, Beside Ganesh Temple, Madanapalle-517325, Annamaiah district, Andhra Pradesh',
+        'Door No:17-465E, Nehru Nagar, Beside Ganesh Temple, Madanapalle-517325, Annamaiah district, Andhra Pradesh',
     fssai: process.env.NEXT_PUBLIC_COMPANY_FSSAI || '20126242000492',
     iec: process.env.NEXT_PUBLIC_COMPANY_IEC || 'AAOCB0453D',
     manufacturing: process.env.NEXT_PUBLIC_COMPANY_MANUFACTURING || 'FMCG (Food)',
@@ -42,7 +42,7 @@ export const getCompanyConfig = (): CompanyConfig => ({
     bankName: process.env.NEXT_PUBLIC_COMPANY_BANK_NAME || 'Axis Bank, Nagercoil [Tamil Nadu]',
     bankAccountNo: process.env.NEXT_PUBLIC_COMPANY_BANK_ACC || '925020021307548',
     bankIfsc: process.env.NEXT_PUBLIC_COMPANY_BANK_IFSC || 'UTIB0000405',
-    bankHolder: process.env.NEXT_PUBLIC_COMPANY_BANK_HOLDER || 'Earth Leaf Organics Private Limited',
+    bankHolder: process.env.NEXT_PUBLIC_COMPANY_BANK_HOLDER || 'Earth Leaf Organics ',
     upiId: process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'Earth Leaforganics@upi',
     logoUrl: process.env.NEXT_PUBLIC_COMPANY_LOGO_URL || '/logo.jpg',
 });
