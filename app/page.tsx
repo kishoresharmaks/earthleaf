@@ -302,10 +302,7 @@ export default function MoringaLandingPage() {
         <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
           {/* Hero Left Content */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left pt-2 lg:pt-0">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#059669]/90 backdrop-blur-md border border-emerald-400/40 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-950/40">
-              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-300 animate-pulse" />
-              <span>EARTH LEAF ORGANICS • FDA REGISTERED FACILITY</span>
-            </div>
+
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12] drop-shadow-lg">
               Private Label <br className="hidden sm:block" />
@@ -600,17 +597,15 @@ export default function MoringaLandingPage() {
           <div className="flex items-center gap-3 max-w-5xl mx-auto py-2 px-2 overflow-x-auto scrollbar-none no-scrollbar w-full sm:flex-wrap sm:justify-center">
             <button
               onClick={() => setSelectedCategory('All')}
-              className={`px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2.5 shrink-0 whitespace-nowrap border cursor-pointer ${
-                selectedCategory === 'All'
+              className={`px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2.5 shrink-0 whitespace-nowrap border cursor-pointer ${selectedCategory === 'All'
                   ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white border-transparent shadow-xl shadow-[#059669]/25 scale-105 ring-2 ring-[#059669]/30'
                   : 'bg-white/90 backdrop-blur-md border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5] hover:border-[#059669]/40 shadow-xs'
-              }`}
+                }`}
             >
               <Leaf className={`w-4 h-4 shrink-0 ${selectedCategory === 'All' ? 'text-emerald-300' : 'text-[#059669]'}`} />
               <span>All Formats</span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                selectedCategory === 'All' ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
-              }`}>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${selectedCategory === 'All' ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                }`}>
                 {allProducts.length}
               </span>
             </button>
@@ -626,30 +621,28 @@ export default function MoringaLandingPage() {
               const IconComponent = catLower.includes('powder') || catLower.includes('leaf')
                 ? Leaf
                 : catLower.includes('capsule') || catLower.includes('pill')
-                ? Pill
-                : catLower.includes('tea') || catLower.includes('infusion')
-                ? Coffee
-                : catLower.includes('oil') || catLower.includes('seed')
-                ? Droplet
-                : catLower.includes('honey')
-                ? Sparkles
-                : Tag;
+                  ? Pill
+                  : catLower.includes('tea') || catLower.includes('infusion')
+                    ? Coffee
+                    : catLower.includes('oil') || catLower.includes('seed')
+                      ? Droplet
+                      : catLower.includes('honey')
+                        ? Sparkles
+                        : Tag;
 
               return (
                 <button
                   key={cat._id}
                   onClick={() => setSelectedCategory(cat.name)}
-                  className={`px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2.5 shrink-0 whitespace-nowrap border cursor-pointer ${
-                    isActive
+                  className={`px-5 py-3 rounded-2xl text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2.5 shrink-0 whitespace-nowrap border cursor-pointer ${isActive
                       ? 'bg-gradient-to-r from-[#064E3B] to-[#059669] text-white border-transparent shadow-xl shadow-[#059669]/25 scale-105 ring-2 ring-[#059669]/30'
                       : 'bg-white/90 backdrop-blur-md border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5] hover:border-[#059669]/40 shadow-xs'
-                  }`}
+                    }`}
                 >
                   <IconComponent className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-300' : 'text-[#059669]'}`} />
                   <span>{cat.name}</span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
-                  }`}>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${isActive ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0]'
+                    }`}>
                     {catProductCount}
                   </span>
                 </button>
@@ -772,11 +765,10 @@ export default function MoringaLandingPage() {
                                           e.stopPropagation();
                                           handleSelectVariant(product._id, v);
                                         }}
-                                        className={`px-2 py-1 rounded-lg text-[10px] font-extrabold border transition-all cursor-pointer ${
-                                          isSelected
+                                        className={`px-2 py-1 rounded-lg text-[10px] font-extrabold border transition-all cursor-pointer ${isSelected
                                             ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
                                             : 'bg-[#ECFDF5] text-[#064E3B] border-[#A7F3D0] hover:border-[#059669]'
-                                        }`}
+                                          }`}
                                       >
                                         {v.name} - ₹{v.price}
                                       </button>
