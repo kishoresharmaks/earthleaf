@@ -63,7 +63,7 @@ export default function Footer() {
             </h4>
             <p className="text-xs text-[#047857] leading-relaxed">
               <strong className="text-[#064E3B] block font-semibold">Earth Leaf Organics Private Limited</strong>
-              D.no:17-465E, Nehru Nagar,<br />
+              Door No:17-465E, Nehru Nagar,<br />
               Beside Ganesh Temple, Madanapalle-517325,<br />
               Annamaiah district, Andhra Pradesh<br />
               <strong className="text-[#064E3B] font-semibold">GSTIN: 37BODPS6965N1ZY</strong>
@@ -106,6 +106,10 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-4 flex-wrap">
             <span className="font-semibold text-[#064E3B]">GSTIN: 37BODPS6965N1ZY</span>
+            <span>•</span>
+            <Link href="/moringa-powder-benefits" className="hover:text-[#059669] font-semibold text-[#064E3B] transition-colors">
+              Moringa Benefits Guide
+            </Link>
             <span>•</span>
             <a
               href={`https://wa.me/917695946750?text=${encodeURIComponent('Hello! I came from the Earth Leaf Organics website (Earth Leaforganics.com) and would like to inquire about website development & IT services.')}`}

@@ -256,9 +256,9 @@ export default function MoringaLandingPage() {
             <Link href="/" className="text-[#059669] border-b-2 border-[#059669] pb-0.5">
               Home
             </Link>
-            <a href="#moringa-benefits" className="hover:text-[#059669] transition-colors">
+            <Link href="/moringa-powder-benefits" className="hover:text-[#059669] transition-colors">
               Moringa Benefits
-            </a>
+            </Link>
             <a href="#botanical-formats" className="hover:text-[#059669] transition-colors">
               Formats
             </a>
