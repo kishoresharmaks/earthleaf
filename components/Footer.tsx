@@ -91,9 +91,9 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => setIsEnquiryModalOpen(true)}
-                className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#064E3B] hover:text-[#059669] font-bold text-xs border border-[#25D366]/30 transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#064E3B] hover:text-[#059669] font-bold text-xs border border-[#25D366]/30 transition-all cursor-pointer shadow-2xs"
               >
-                <WhatsAppIcon className="w-4.5 h-4.5 text-[#25D366]" />
+                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                 <span>WhatsApp Us: +91 63038 01082</span>
               </button>
               <p className="text-[11px] text-[#047857]">

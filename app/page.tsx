@@ -348,44 +348,59 @@ export default function MoringaLandingPage() {
               <span className="text-[11px] font-black uppercase tracking-widest text-emerald-300/90 block text-center lg:text-left drop-shadow-xs">
                 Certified Manufacturing & Export Facility:
               </span>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-2xl mx-auto lg:mx-0">
-                <div className="flex items-center gap-2.5 p-2 sm:p-2.5 rounded-2xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-xl hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
-                    <img src="/certifications/gmp.png" alt="Good Manufacturing Practice (GMP) Certified" className="w-full h-full object-contain" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[11px] sm:text-xs font-black block text-white leading-tight truncate">GMP Practice</span>
-                    <span className="text-[9px] sm:text-[10px] text-emerald-200/90 font-bold block truncate">Certified Standard</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5 p-2 sm:p-2.5 rounded-2xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-xl hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
-                    <img src="/certifications/iso.png" alt="ISO 9001 Certified" className="w-full h-full object-contain" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[11px] sm:text-xs font-black block text-white leading-tight truncate">ISO Certified</span>
-                    <span className="text-[9px] sm:text-[10px] text-emerald-200/90 font-bold block truncate">9001:2015</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2.5 p-2 sm:p-2.5 rounded-2xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-xl hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5 max-w-3xl mx-auto lg:mx-0">
+                {/* 1. FDA Facility */}
+                <div className="flex items-center gap-2 p-1.5 sm:p-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-lg hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
                     <img src="/certifications/fda.png" alt="FDA Registered Facility" className="w-full h-full object-contain" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[11px] sm:text-xs font-black block text-white leading-tight truncate">FDA Facility</span>
-                    <span className="text-[9px] sm:text-[10px] text-emerald-200/90 font-bold block truncate">Registered</span>
+                    <span className="text-[10px] sm:text-[11px] font-black block text-white leading-tight truncate">FDA Facility</span>
+                    <span className="text-[8px] sm:text-[9px] text-emerald-200/90 font-bold block truncate">Registered</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 p-2 sm:p-2.5 rounded-2xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-xl hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
-                    <img src="/certifications/fssc22000.png" alt="FSSC 22000 Food Safety" className="w-full h-full object-contain" />
+                {/* 2. USDA Organic */}
+                <div className="flex items-center gap-2 p-1.5 sm:p-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-lg hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
+                    <img src="/certifications/usda_organic.png" alt="USDA Organic Certified" className="w-full h-full object-contain" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[11px] sm:text-xs font-black block text-white leading-tight truncate">FSSC 22000</span>
-                    <span className="text-[9px] sm:text-[10px] text-emerald-200/90 font-bold block truncate">Food Safety</span>
+                    <span className="text-[10px] sm:text-[11px] font-black block text-white leading-tight truncate">USDA Organic</span>
+                    <span className="text-[8px] sm:text-[9px] text-emerald-200/90 font-bold block truncate">Certified</span>
+                  </div>
+                </div>
+
+                {/* 3. FSSAI */}
+                <div className="flex items-center gap-2 p-1.5 sm:p-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-lg hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
+                    <img src="/certifications/fssai.png" alt="FSSAI Food Safety" className="w-full h-full object-contain" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[10px] sm:text-[11px] font-black block text-white leading-tight truncate">FSSAI</span>
+                    <span className="text-[8px] sm:text-[9px] text-emerald-200/90 font-bold block truncate">Food Safety</span>
+                  </div>
+                </div>
+
+                {/* 4. GMP */}
+                <div className="flex items-center gap-2 p-1.5 sm:p-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-lg hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
+                    <img src="/certifications/gmp.png" alt="GMP Certified" className="w-full h-full object-contain" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[10px] sm:text-[11px] font-black block text-white leading-tight truncate">GMP</span>
+                    <span className="text-[8px] sm:text-[9px] text-emerald-200/90 font-bold block truncate">Certified</span>
+                  </div>
+                </div>
+
+                {/* 5. ISO Certified */}
+                <div className="flex items-center gap-2 p-1.5 sm:p-2 rounded-xl bg-black/45 backdrop-blur-md border border-white/20 text-white shadow-lg hover:border-emerald-400/50 hover:bg-black/60 transition-all group">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform overflow-hidden">
+                    <img src="/certifications/iso.png" alt="ISO 9001 Certified" className="w-full h-full object-contain" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[10px] sm:text-[11px] font-black block text-white leading-tight truncate">ISO Certified</span>
+                    <span className="text-[8px] sm:text-[9px] text-emerald-200/90 font-bold block truncate">9001:2015</span>
                   </div>
                 </div>
               </div>
