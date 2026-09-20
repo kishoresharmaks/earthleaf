@@ -15,38 +15,38 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "EARTH LEAF ORGANICS PRIVATE LIMITED — Pure Honey & Organic Farm Produce",
+  title: "Earthleaf ORGANICS PRIVATE LIMITED — Pure Honey & Organic Farm Produce",
   description:
-    "Buy 100% pure organic honey, natural spices, and farm produce directly from EARTH LEAF ORGANICS PRIVATE LIMITED, Kanyakumari. Fast nationwide delivery, GST-compliant billing, Instant UPI & COD.",
+    "Buy 100% pure organic honey, natural spices, and farm produce directly from Earthleaf ORGANICS PRIVATE LIMITED, Kanyakumari. Fast nationwide delivery, GST-compliant billing, Instant UPI & COD.",
   keywords: [
-    "EARTH LEAF ORGANICS PRIVATE LIMITED",
-    "Earth Leaf Organics",
-    "Earth Leaf",
+    "Earthleaf ORGANICS PRIVATE LIMITED",
+    "Earthleaf Organics",
+    "Earthleaf",
     "Pure Organic Honey",
     "Farm Fresh Honey Kanyakumari",
     "Organic Spices Tamil Nadu",
     "Natural Honey Online Store",
     "Kanyakumari Farmlands",
   ],
-  authors: [{ name: "EARTH LEAF ORGANICS PRIVATE LIMITED" }],
-  creator: "EARTH LEAF ORGANICS PRIVATE LIMITED",
-  publisher: "EARTH LEAF ORGANICS PRIVATE LIMITED",
+  authors: [{ name: "Earthleaf ORGANICS PRIVATE LIMITED" }],
+  creator: "Earthleaf ORGANICS PRIVATE LIMITED",
+  publisher: "Earthleaf ORGANICS PRIVATE LIMITED",
   icons: {
     icon: "/logo.jpg",
     apple: "/logo.jpg",
   },
   openGraph: {
-    title: "EARTH LEAF ORGANICS PRIVATE LIMITED — Pure & Fresh Organic Produce",
+    title: "Earthleaf ORGANICS PRIVATE LIMITED — Pure & Fresh Organic Produce",
     description:
       "Handpicked pure honey, organic spices, and farm-fresh harvest delivered directly from Kanyakumari farmlands to your home.",
     url: "https://earthleaforganics.com",
-    siteName: "EARTH LEAF ORGANICS PRIVATE LIMITED",
+    siteName: "Earthleaf ORGANICS PRIVATE LIMITED",
     images: [
       {
         url: "/logo.jpg",
         width: 800,
         height: 800,
-        alt: "EARTH LEAF ORGANICS PRIVATE LIMITED Official Logo",
+        alt: "Earthleaf ORGANICS PRIVATE LIMITED Official Logo",
       },
     ],
     locale: "en_IN",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "EARTH LEAF ORGANICS PRIVATE LIMITED",
+    title: "Earthleaf ORGANICS PRIVATE LIMITED",
     description: "Pure honey & organic farm produce delivered direct from farmlands.",
     images: ["/logo.jpg"],
   },
@@ -80,7 +80,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Store",
-              "name": "EARTH LEAF ORGANICS PRIVATE LIMITED",
+              "name": "Earthleaf ORGANICS PRIVATE LIMITED",
               "image": "https://earthleaforganics.com/logo.jpg",
               "@id": "https://earthleaforganics.com",
               "url": "https://earthleaforganics.com",

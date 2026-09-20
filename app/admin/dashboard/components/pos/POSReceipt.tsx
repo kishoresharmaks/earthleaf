@@ -25,7 +25,7 @@ export default function POSReceipt({ order, onClose, onNewSale }: POSReceiptProp
       ? order.items.map((it: any) => `• ${it.name}${it.variantName ? ` (${it.variantName})` : ''} x ${it.quantity} = ₹${(it.price * it.quantity).toLocaleString('en-IN')}`).join('\n')
       : '';
 
-    const text = `🌿 *EARTH LEAF ORGANICS PRIVATE LIMITED*
+    const text = `🌿 *Earthleaf ORGANICS PRIVATE LIMITED*
 🧾 *TAX INVOICE / POS RECEIPT*
 
 📄 *Invoice No:* ${order.invoiceNumber || order.orderId}
@@ -43,7 +43,7 @@ ${itemsText}
 ${order.discountAmount ? `🏷️ *Discount:* -₹${order.discountAmount.toLocaleString('en-IN')}\n` : ''}💵 *Grand Total:* ₹${(order.totalAmount || 0).toLocaleString('en-IN')}
 💳 *Payment Mode:* ${order.paymentMethod}
 ${order.paymentMethod === 'CASH' ? `💵 *Cash Received:* ₹${(order.cashReceived || 0).toLocaleString('en-IN')}\n🪙 *Change Returned:* ₹${(order.changeReturned || 0).toLocaleString('en-IN')}\n` : ''}
-Thank you for shopping with Earth Leaf Organics!
+Thank you for shopping with Earthleaf Organics!
 Visit: https://earthleaforganics.com`;
 
     const targetPhone = phone.length === 10 ? `91${phone}` : phone;
@@ -121,7 +121,7 @@ Visit: https://earthleaforganics.com`;
         <div className="p-6 space-y-4 font-mono text-xs text-black" id="pos-thermal-receipt">
           {/* Header Branding */}
           <div className="text-center space-y-1 pb-3 border-b border-dashed border-gray-300">
-            <h2 className="font-bold text-sm uppercase tracking-tight">EARTH LEAF ORGANICS PRIVATE LIMITED</h2>
+            <h2 className="font-bold text-sm uppercase tracking-tight">Earthleaf ORGANICS PRIVATE LIMITED</h2>
             <p className="text-[10px] text-gray-600 leading-tight">
               2/26-1, Muhilanvilai, Monikettipottal, Nagercoil, Kanyakumari - 629501
             </p>
@@ -221,7 +221,7 @@ Visit: https://earthleaforganics.com`;
 
           {/* Footer note */}
           <div className="text-center text-[10px] text-gray-500 pt-2 border-t border-dashed border-gray-300">
-            <p>Thank you for shopping with Earth Leaf Organics!</p>
+            <p>Thank you for shopping with Earthleaf Organics!</p>
             <p>100% Pure Organic & Certified Produce | GSTIN: 33AAOCB0453D1Z3</p>
           </div>
         </div>

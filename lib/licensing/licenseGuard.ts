@@ -6,11 +6,11 @@ import { IClientLicenseState } from './licenseTypes';
  */
 export function getActiveLicenseStatus(): IClientLicenseState {
   const licenseKey = getConfiguredLicenseKey();
-  
+
   // You can customize default development/local validity here
   return computeClientLicenseState({
     licenseKey,
-    businessName: 'Earth Leaf Organics',
+    businessName: 'Earthleaf Organics',
     planName: 'Pro POS & E-Commerce Subscription',
     billingCycle: 'YEARLY',
   });

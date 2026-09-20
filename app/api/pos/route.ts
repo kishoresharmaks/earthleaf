@@ -214,7 +214,7 @@ export async function POST(request: NextRequest) {
       customerName: customerName.trim() || 'Walk-in Guest',
       customerPhone: customerPhone.trim() || '0000000000',
       customerEmail: customerEmail.trim() === 'pos@earthleaforganics.com' ? '' : customerEmail.trim(),
-      shippingAddress: 'Earth Leaf Organics Counter Sale',
+      shippingAddress: 'Earthleaf Organics Counter Sale',
       pincode: '629501',
       items: verifiedItems,
       subtotal: calculatedSubtotal,

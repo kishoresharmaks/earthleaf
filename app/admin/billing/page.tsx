@@ -79,7 +79,7 @@ export default function AdminBillingPage() {
             </Link>
             <img
               src="/logo.jpg"
-              alt="Earth Leaf Organics Logo"
+              alt="Earthleaf Organics Logo"
               className="w-9 h-9 object-contain rounded-xl border border-[#E8EDF2]"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
@@ -87,7 +87,7 @@ export default function AdminBillingPage() {
             />
             <div>
               <h1 className="font-extrabold text-base sm:text-xl text-[#163B5C]">
-                Earth Leaf Organics Enterprise Billing & Accounting
+                Earthleaf Organics Enterprise Billing & Accounting
               </h1>
               <span className="text-xs text-[#64748B] hidden sm:block">
                 Invoices, Purchases, Daily Expenses & Profit & Loss Statement
@@ -121,51 +121,46 @@ export default function AdminBillingPage() {
         <div className="flex items-center gap-2 border-b border-[#E8EDF2] pb-1 overflow-x-auto scrollbar-none scroll-smooth">
           <button
             onClick={() => setActiveTab('sales')}
-            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
-              activeTab === 'sales'
+            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'sales'
                 ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5]'
                 : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
-            }`}
+              }`}
           >
             <FileText className="w-4 h-4" /> 1. Sales Module
           </button>
           <button
             onClick={() => setActiveTab('purchase')}
-            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
-              activeTab === 'purchase'
+            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'purchase'
                 ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5]'
                 : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
-            }`}
+              }`}
           >
             <ShoppingBag className="w-4 h-4" /> 2. Purchase Module
           </button>
           <button
             onClick={() => setActiveTab('expenses')}
-            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
-              activeTab === 'expenses'
+            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'expenses'
                 ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5]'
                 : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
-            }`}
+              }`}
           >
             <Receipt className="w-4 h-4" /> 3. Daily Expenses
           </button>
           <button
             onClick={() => setActiveTab('reports')}
-            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
-              activeTab === 'reports'
+            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'reports'
                 ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5]'
                 : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
-            }`}
+              }`}
           >
             <PieChart className="w-4 h-4" /> 4. P&L & GST Reports
           </button>
           <button
             onClick={() => setActiveTab('parties')}
-            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${
-              activeTab === 'parties'
+            className={`px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'parties'
                 ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5]'
                 : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
-            }`}
+              }`}
           >
             <Users className="w-4 h-4" /> 5. Parties Ledger ({parties.length})
           </button>
@@ -231,11 +226,10 @@ export default function AdminBillingPage() {
                     <button
                       key={tab.id}
                       onClick={() => setPartyFilter(tab.id as any)}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all ${
-                        partyFilter === tab.id
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all ${partyFilter === tab.id
                           ? 'bg-[#163B5C] text-white shadow-2xs'
                           : 'bg-white border border-[#E8EDF2] text-[#64748B] hover:text-[#163B5C]'
-                      }`}
+                        }`}
                     >
                       {tab.label}
                     </button>
@@ -266,13 +260,12 @@ export default function AdminBillingPage() {
                             <tr key={p._id} className="hover:bg-[#FFFCFB]/80">
                               <td className="p-4">
                                 <span
-                                  className={`px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase ${
-                                    p.partyType === 'VENDOR'
+                                  className={`px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase ${p.partyType === 'VENDOR'
                                       ? 'bg-amber-100 text-amber-800'
                                       : p.partyType === 'BOTH'
-                                      ? 'bg-purple-100 text-purple-800'
-                                      : 'bg-blue-100 text-blue-800'
-                                  }`}
+                                        ? 'bg-purple-100 text-purple-800'
+                                        : 'bg-blue-100 text-blue-800'
+                                    }`}
                                 >
                                   {p.partyType}
                                 </span>

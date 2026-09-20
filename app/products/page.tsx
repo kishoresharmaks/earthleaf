@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Footer from '@/components/Footer';
 import {
   ShoppingBag,
   Search,
@@ -479,7 +480,7 @@ export default function ProductsCatalogPage() {
   };
 
   // UPI Intent URL
-  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent('EARTH LEAF ORGANICS PRIVATE LIMITED')}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earth Leaf Organics Order')}`;
+  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent('Earthleaf ORGANICS PRIVATE LIMITED')}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earthleaf Organics Order')}`;
   const qrCodeImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiIntentUrl)}`;
 
   // Handle Order Submit
@@ -569,7 +570,7 @@ export default function ProductsCatalogPage() {
       ? order.items.map((it: any) => `• ${it.name} x ${it.quantity} (₹${(it.price * it.quantity).toLocaleString('en-IN')})`).join('\n')
       : '';
 
-    const text = `Hello Earth Leaf Organics Team 👋,
+    const text = `Hello Earthleaf Organics Team 👋,
 
 I need support regarding my order:
 
@@ -605,12 +606,12 @@ Please assist me with this order. Thank you!`;
 
 💰 *Price:* ₹${price.toLocaleString('en-IN')}${mrp > price ? ` (MRP: ~₹${mrp.toLocaleString('en-IN')}~ - ${discount}% OFF)` : ''}
 🏷️ *Category:* ${product.category || 'Pure Organic Produce'}
-✨ *Highlight:* 100% Pure & Fresh Organic Harvest directly from Earth Leaf Organics.
+✨ *Highlight:* 100% Pure & Fresh Organic Harvest directly from Earthleaf Organics.
 
 🛒 *View Product & Order Online:*
 ${productUrl}
 
-— *EARTH LEAF ORGANICS PRIVATE LIMITED*`;
+— *Earthleaf ORGANICS PRIVATE LIMITED*`;
 
     return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
   };
@@ -627,7 +628,7 @@ ${productUrl}
           <Link href="/" className="flex items-center gap-3 group">
             <img
               src="/logo.jpg"
-              alt="EARTH LEAF ORGANICS PRIVATE LIMITED Logo"
+              alt="Earthleaf ORGANICS PRIVATE LIMITED Logo"
               className="w-10 h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5] group-hover:scale-105 transition-transform"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
@@ -635,7 +636,7 @@ ${productUrl}
             />
             <div>
               <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#064E3B]">
-                Earth Leaf <span className="text-[#059669]">Organics</span>
+                Earthleaf <span className="text-[#059669]">Organics</span>
               </span>
               <span className="block text-[10px] uppercase tracking-widest text-[#059669] font-bold -mt-1">
                 Pvt Ltd
@@ -724,7 +725,7 @@ ${productUrl}
             100% Certified Organic Superfood Catalog
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-[#064E3B] tracking-tight">
-            Explore All Earth Leaf Organics Products
+            Explore All Earthleaf Organics Products
           </h1>
           <p className="text-sm text-[#047857]/80 leading-relaxed">
             Freshly harvested Moringa powders, raw farm honey, daily herbal capsules, and natural botanical wellness products delivered nationwide.
@@ -829,11 +830,10 @@ ${productUrl}
                   <div
                     key={product._id}
                     id={`product-${product._id}`}
-                    className={`group bg-white rounded-2xl border overflow-hidden transition-all duration-500 flex flex-col justify-between ${
-                      isHighlighted
+                    className={`group bg-white rounded-2xl border overflow-hidden transition-all duration-500 flex flex-col justify-between ${isHighlighted
                         ? 'border-[#059669] ring-4 ring-[#059669]/40 shadow-2xl scale-[1.02] bg-[#ECFDF5]'
                         : 'border-[#D1FAE5] hover:shadow-xl hover:border-[#059669]/40'
-                    }`}
+                      }`}
                   >
                     <div>
                       <div className="relative aspect-square bg-[#ECFDF5] overflow-hidden">
@@ -922,11 +922,10 @@ ${productUrl}
                                       e.stopPropagation();
                                       handleSelectVariant(product._id, v);
                                     }}
-                                    className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all ${
-                                      isSelected
+                                    className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all ${isSelected
                                         ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
                                         : 'bg-white text-[#064E3B] border-[#D1FAE5] hover:border-[#059669]/50'
-                                    }`}
+                                      }`}
                                   >
                                     {v.name}
                                   </button>
@@ -1035,120 +1034,7 @@ ${productUrl}
       </main>
 
       {/* Footer */}
-      <footer className="bg-[#FFFFFF] border-t border-[#D1FAE5] pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/logo.jpg"
-                  alt="EARTH LEAF ORGANICS PRIVATE LIMITED Logo"
-                  className="w-10 h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5]"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = 'none';
-                  }}
-                />
-                <div>
-                  <h3 className="font-extrabold text-base text-[#064E3B]">
-                    EARTH LEAF ORGANICS PRIVATE LIMITED
-                  </h3>
-                  <span className="text-[10px] uppercase tracking-widest text-[#059669] font-bold">
-                    Pure & Organic Moringa Goods
-                  </span>
-                </div>
-              </div>
-              <p className="text-xs text-[#047857] leading-relaxed">
-                Directly from authentic farmlands to your doorstep. Committed to freshness, pure quality produce, and GST-compliant fair trade.
-              </p>
-
-              <div className="flex items-center gap-3 pt-1">
-                <span className="text-xs font-bold text-[#064E3B]">Follow Us:</span>
-                <a
-                  href="https://www.facebook.com/Beeshubfarmland/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-all shadow-xs"
-                  title="Follow Earth Leaf Organics on Facebook"
-                  aria-label="Follow Earth Leaf Organics on Facebook"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.instagram.com/beeshubfarmland"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-xl bg-pink-50 text-pink-600 border border-pink-200 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all shadow-xs"
-                  title="Follow Earth Leaf Organics on Instagram"
-                  aria-label="Follow Earth Leaf Organics on Instagram"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.youtube.com/@BeesHubFarmlandPvtLtd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center hover:bg-red-600 hover:text-white transition-all shadow-xs"
-                  title="Follow Earth Leaf Organics on YouTube"
-                  aria-label="Follow Earth Leaf Organics on YouTube"
-                >
-                  <Youtube className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="font-bold text-sm text-[#064E3B] uppercase tracking-wider flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#059669]" /> Registered Office Address
-              </h4>
-              <p className="text-xs text-[#047857] leading-relaxed">
-                <strong className="text-[#064E3B] block font-semibold">EARTH LEAF ORGANICS PRIVATE LIMITED</strong>
-                2/26-1, Muhilanvilai, Monikettipottal, nagercoil,<br />
-                Kanyakumari District, <br />
-                Tamil Nadu - 629501<br />
-                <strong className="text-[#064E3B] font-semibold">GSTIN: 33AAOCB0453D1Z3</strong>
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="font-bold text-sm text-[#064E3B] uppercase tracking-wider flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-[#10B981]" /> Customer Support & Orders
-              </h4>
-              <div className="space-y-2">
-                <a
-                  href="https://wa.me/919578784431"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#10B981]/10 hover:bg-[#10B981]/20 text-[#10B981] font-bold text-xs border border-[#10B981]/20 transition-all"
-                >
-                  <MessageCircle className="w-4 h-4" /> WhatsApp Us: +91 95787 84431
-                </a>
-                <p className="text-[11px] text-[#047857]">
-                  Online UPI Payment Gateway & Cash on Delivery Available Nationwide.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-8 border-t border-[#D1FAE5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#047857]">
-            <div>
-              <strong className="text-[#064E3B]">EARTH LEAF ORGANICS PRIVATE LIMITED</strong> © {new Date().getFullYear()}. All Rights Reserved.
-            </div>
-            <div className="flex items-center gap-4 flex-wrap">
-              <span className="font-semibold text-[#064E3B]">GSTIN: 33AAOCB0453D1Z3</span>
-              <span>•</span>
-              <a
-                href={`https://wa.me/917695946750?text=${encodeURIComponent('Hello! I came from the Earth Leaf Organics website (earthleaforganics.com) and would like to inquire about website development & IT services.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[#059669] transition-all font-medium flex items-center gap-1.5 bg-white px-3 py-1 rounded-lg border border-[#D1FAE5] shadow-2xs"
-                title="Contact Website Developer"
-              >
-                <span className="text-[#059669] font-bold">⚡ Designed & Developed with Excellence</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       {toastMessage && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#064E3B] text-white px-5 py-3 rounded-full shadow-2xl border border-white/20 text-xs font-bold flex items-center gap-2.5 animate-bounce">
@@ -1235,11 +1121,10 @@ ${productUrl}
                             key={v.name}
                             type="button"
                             onClick={() => handleSelectVariant(selectedProduct._id, v)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                              isSel
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${isSel
                                 ? 'bg-[#059669] text-white border-[#059669] shadow-sm'
                                 : 'bg-white text-[#064E3B] border-[#D1FAE5] hover:border-[#059669]'
-                            }`}
+                              }`}
                           >
                             {v.name} - ₹{v.price}
                           </button>
@@ -1497,11 +1382,10 @@ ${productUrl}
                   <button
                     type="button"
                     onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'UPI' })}
-                    className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${
-                      checkoutForm.paymentMethod === 'UPI'
+                    className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'UPI'
                         ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
                         : 'bg-white border-[#D1FAE5]'
-                    }`}
+                      }`}
                   >
                     <span className="font-extrabold text-xs text-[#064E3B] block">Online UPI / GPay / PhonePe</span>
                     <span className="text-[10px] text-[#047857]/80">Instant Order Confirmation</span>
@@ -1510,11 +1394,10 @@ ${productUrl}
                   <button
                     type="button"
                     onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'COD' })}
-                    className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${
-                      checkoutForm.paymentMethod === 'COD'
+                    className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'COD'
                         ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
                         : 'bg-white border-[#D1FAE5]'
-                    }`}
+                      }`}
                   >
                     <span className="font-extrabold text-xs text-[#064E3B] block">Cash on Delivery (COD)</span>
                     <span className="text-[10px] text-[#047857]/80">Pay Upon Home Delivery</span>
@@ -1558,8 +1441,8 @@ ${productUrl}
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
                           `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent(
-                            'EARTH LEAF ORGANICS PRIVATE LIMITED'
-                          )}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earth Leaf Organics Order')}`
+                            'Earthleaf ORGANICS PRIVATE LIMITED'
+                          )}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earthleaf Organics Order')}`
                         )}`}
                         alt="Scan UPI QR Code to Pay"
                         className="w-36 h-36 object-contain mx-auto"

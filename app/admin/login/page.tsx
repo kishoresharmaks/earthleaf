@@ -62,13 +62,13 @@ export default function AdminLoginPage() {
         <div className="text-center space-y-2">
           <img
             src="/logo.jpg"
-            alt="Earth Leaf Organics Admin Logo"
+            alt="Earthleaf Organics Admin Logo"
             className="w-16 h-16 object-contain rounded-2xl mx-auto shadow-md border border-[#E8EDF2]"
             onError={(e) => {
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
-          <h2 className="text-2xl font-black text-[#163B5C]">Earth Leaf Organics Admin Portal</h2>
+          <h2 className="text-2xl font-black text-[#163B5C]">Earthleaf Organics Admin Portal</h2>
           <p className="text-xs text-[#64748B]">
             Sign in with registered admin credentials to manage products & orders
           </p>

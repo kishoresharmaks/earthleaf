@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Footer from '@/components/Footer';
 import {
   Leaf,
   ShoppingBag,
@@ -197,7 +198,7 @@ export default function MoringaLandingPage() {
           <Link href="/" className="flex items-center gap-3 group">
             <img
               src="/logo.jpg"
-              alt="EARTH LEAF ORGANICS Logo"
+              alt="Earthleaf ORGANICS Logo"
               className="w-10 h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5] group-hover:scale-105 transition-transform"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
@@ -205,7 +206,7 @@ export default function MoringaLandingPage() {
             />
             <div>
               <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#064E3B]">
-                Earth Leaf <span className="text-[#059669]">Organics</span>
+                Earthleaf <span className="text-[#059669]">Organics</span>
               </span>
               <span className="block text-[10px] uppercase tracking-widest text-[#059669] font-bold -mt-1">
                 Superfood Pioneer
@@ -254,101 +255,167 @@ export default function MoringaLandingPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-b from-[#ECFDF5] via-[#F4FBF7] to-white pt-12 pb-16 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#D1FAE5] overflow-hidden">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="relative min-h-[85vh] flex items-center bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-[#D1FAE5] overflow-hidden" style={{ backgroundImage: "url('/moringa_hero_bg.png')" }}>
+        {/* Dark Vignette Overlay on left side to ensure text contrast while keeping Moringa background crisp */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#021f17]/95 via-[#03291f]/85 to-transparent" />
+
+        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
           {/* Hero Left Content */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D1FAE5] text-[#047857] text-xs font-black uppercase tracking-wider border border-[#A7F3D0] shadow-2xs">
-              <Leaf className="w-4 h-4 text-[#059669]" />
-              <span>100% Pure Organic Moringa Oleifera Harvest</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#059669] text-white text-xs font-black uppercase tracking-wider shadow-md">
+              <Leaf className="w-4 h-4 text-emerald-300" />
+              <span>100% PURE ORGANIC MORINGA</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#064E3B] tracking-tight leading-[1.15]">
-              Private Label Moringai Products,{' '}
-              <span className="text-[#059669] underline decoration-wavy decoration-[#059669]/30 underline-offset-8">
-                Direct From Farm
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-md">
+              Private Label Moringa Products,{' '}
+              <span className="text-[#34D399] inline-flex items-center gap-2">
+                Direct From Farm <Leaf className="w-8 h-8 sm:w-10 sm:h-10 text-[#34D399] inline shrink-0" />
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#047857]/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <p className="text-base sm:text-lg text-emerald-100/90 leading-relaxed max-w-2xl font-medium drop-shadow-xs">
               Nutrient-dense organic Moringa powders, herbal teas, cold-pressed seed oils & pure farm harvest crafted to naturally elevate your everyday energy, immunity, skin radiance & vital wellbeing.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
               <Link
                 href="/products"
-                className="px-8 py-4 rounded-2xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-[#059669]/30 hover:scale-105 transition-all flex items-center gap-3"
+                className="px-7 py-3.5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-105 transition-all flex items-center gap-2 border border-emerald-400/30"
               >
-                <ShoppingBag className="w-5 h-5" />
+                <ShoppingBag className="w-4 h-4" />
                 <span>Shop Fresh Formats</span>
+                <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
 
               <a
-                href="#moringa-calculator"
-                className="px-7 py-4 rounded-2xl bg-white hover:bg-[#ECFDF5] border border-[#D1FAE5] text-[#064E3B] font-bold text-xs uppercase tracking-wider transition-all shadow-sm flex items-center gap-2"
+                href="#quality-standards"
+                className="px-6 py-3.5 rounded-xl bg-black/30 hover:bg-black/40 backdrop-blur-md border border-white/30 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-2"
               >
-                <Calculator className="w-4 h-4 text-[#059669]" />
-                <span>Calculate Your Dosage</span>
+                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span>Farm Standards</span>
               </a>
             </div>
 
             {/* Quality Badges */}
-            <div className="pt-6 border-t border-[#D1FAE5] grid grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0 text-center">
-              <div className="p-3 rounded-2xl bg-white/80 border border-[#D1FAE5]">
-                <ShieldCheck className="w-5 h-5 text-[#059669] mx-auto mb-1" />
-                <span className="text-[11px] font-black text-[#064E3B] block">FSSAI Certified</span>
-                <span className="text-[9px] text-[#047857]/70">12425009000671</span>
+            <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0">
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 text-white">
+                <div className="w-10 h-10 rounded-full border border-emerald-400/40 bg-emerald-950/70 flex items-center justify-center text-emerald-400 shrink-0">
+                  <Leaf className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-xs font-black block text-white">FSSAI Certified</span>
+                  <span className="text-[10px] text-emerald-200/80">Licensed & Safe</span>
+                </div>
               </div>
-              <div className="p-3 rounded-2xl bg-white/80 border border-[#D1FAE5]">
-                <Award className="w-5 h-5 text-[#059669] mx-auto mb-1" />
-                <span className="text-[11px] font-black text-[#064E3B] block">ISO 9001:2015</span>
-                <span className="text-[9px] text-[#047857]/70">Quality Verified</span>
+
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 text-white">
+                <div className="w-10 h-10 rounded-full border border-emerald-400/40 bg-emerald-950/70 flex items-center justify-center text-emerald-400 shrink-0">
+                  <CheckCircle2 className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-xs font-black block text-white">ISO 9001:2015</span>
+                  <span className="text-[10px] text-emerald-200/80">Quality Verified</span>
+                </div>
               </div>
-              <div className="p-3 rounded-2xl bg-white/80 border border-[#D1FAE5]">
-                <Sun className="w-5 h-5 text-[#059669] mx-auto mb-1" />
-                <span className="text-[11px] font-black text-[#064E3B] block">Shade Dried</span>
-                <span className="text-[9px] text-[#047857]/70">Preserves Enzymes</span>
+
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 text-white">
+                <div className="w-10 h-10 rounded-full border border-emerald-400/40 bg-emerald-950/70 flex items-center justify-center text-emerald-400 shrink-0">
+                  <Sun className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="text-xs font-black block text-white">Shade Dried</span>
+                  <span className="text-[10px] text-emerald-200/80">Preserves Freshness</span>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Hero Right Media Card */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-[#E6F4EA] to-[#D1FAE5] aspect-[4/5]">
-              <img
-                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
-                alt="Earth Leaf Organics Moringa Powder & Leaves"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#064E3B]/90 via-[#064E3B]/20 to-transparent p-6 flex flex-col justify-end text-white">
-                <span className="px-3 py-1 rounded-full bg-[#059669] text-white text-[10px] font-black uppercase tracking-widest w-fit mb-2">
-                  100% Pure Superfood Harvest
-                </span>
-                <h3 className="text-xl font-black">Organic Moringa Oleifera</h3>
-                <p className="text-xs text-emerald-100 mt-1">
-                  Hand-picked leaves from sustainable Kanyakumari groves, shade-dried to retain 100% heat-sensitive bio-nutrients.
-                </p>
-                <div className="mt-4 flex items-center justify-between border-t border-white/20 pt-3 text-xs font-bold">
-                  <span>90+ Nutrients</span>
-                  <span>46 Antioxidants</span>
-                  <span>18 Amino Acids</span>
+            <div className="rounded-3xl overflow-hidden shadow-2xl bg-white border border-emerald-100">
+              {/* Top Image Container */}
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80"
+                  alt="Organic Moringa Salad & Produce"
+                  className="w-full h-full object-cover"
+                />
+                {/* Top Left Floating Tag */}
+                <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[#064E3B] text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5 shadow-md border border-emerald-100">
+                  <Leaf className="w-3.5 h-3.5 text-[#059669]" />
+                  <span>Pure • Natural • Organic</span>
                 </div>
               </div>
-            </div>
 
-            {/* Floating Highlight Pill */}
-            <div className="absolute -bottom-5 -left-5 p-4 rounded-2xl bg-white shadow-xl border border-[#D1FAE5] flex items-center gap-3 animate-bounce">
-              <div className="w-10 h-10 rounded-xl bg-[#059669]/10 text-[#059669] flex items-center justify-center shrink-0">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-extrabold text-xs text-[#064E3B]">Zero Chemicals</h4>
-                <p className="text-[10px] text-[#047857]">100% Clean Label Organic</p>
+              {/* Card Content Area */}
+              <div className="p-6 space-y-4 bg-white">
+                <span className="px-3 py-1 rounded-full bg-[#059669] text-white text-[10px] font-black uppercase tracking-widest inline-block shadow-xs">
+                  100% PURE SUPERFOOD HARVEST
+                </span>
+
+                <h3 className="text-2xl font-black text-[#064E3B] tracking-tight">
+                  Organic Moringa Oleifera
+                </h3>
+
+                <p className="text-xs text-gray-600 leading-relaxed font-medium">
+                  Hand-picked leaves from sustainable Kanyakumari groves, shade-dried to retain 100% heat-sensitive bio-nutrients.
+                </p>
+
+                {/* Bottom Feature Pills */}
+                <div className="pt-2 border-t border-gray-100 grid grid-cols-3 gap-2 text-center text-xs font-extrabold text-[#064E3B]">
+                  <div className="flex items-center gap-1.5 p-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0]">
+                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
+                    <div className="text-left leading-tight">
+                      <span className="block text-[10px] font-black text-[#064E3B]">Zero Chemicals</span>
+                      <span className="block text-[8px] text-[#047857] font-bold">100% Clean Organic</span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 p-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] justify-center">
+                    <Droplet className="w-4 h-4 text-[#059669] shrink-0" />
+                    <span className="text-[10px] font-black text-[#064E3B]">46 Antioxidants</span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 p-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] justify-center">
+                    <Droplet className="w-4 h-4 text-[#059669] shrink-0" />
+                    <span className="text-[10px] font-black text-[#064E3B]">18 Amino Acids</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Bottom Feature Strip */}
+      <div className="bg-white py-6 border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-emerald-100">
+          <div className="flex items-center justify-center gap-4 pt-4 md:pt-0">
+            <Leaf className="w-8 h-8 text-[#059669]" />
+            <div>
+              <h4 className="font-extrabold text-sm text-[#064E3B]">From Our Farms to Your Table</h4>
+              <p className="text-xs text-gray-500 font-medium">Ethical • Sustainable • Traceable</p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-4 pt-4 md:pt-0 md:pl-6">
+            <ShieldCheck className="w-8 h-8 text-[#059669]" />
+            <div>
+              <h4 className="font-extrabold text-sm text-[#064E3B]">Pure. Natural. Safe.</h4>
+              <p className="text-xs text-gray-500 font-medium">No Additives. No Preservatives.</p>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-4 pt-4 md:pt-0 md:pl-6">
+            <Truck className="w-8 h-8 text-[#059669]" />
+            <div>
+              <h4 className="font-extrabold text-sm text-[#064E3B]">Nationwide Shipping</h4>
+              <p className="text-xs text-gray-500 font-medium">Freshness Delivered</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Nutritive Impact Showcase */}
       <section id="moringa-benefits" className="py-16 bg-white border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8">
@@ -418,17 +485,15 @@ export default function MoringaLandingPage() {
           <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-5xl mx-auto py-2 px-4">
             <button
               onClick={() => setSelectedCategory('All')}
-              className={`px-5 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 ${
-                selectedCategory === 'All'
-                  ? 'bg-[#059669] text-white shadow-lg shadow-[#059669]/30 scale-105 ring-2 ring-[#059669]/20'
-                  : 'bg-white border border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5]'
-              }`}
+              className={`px-5 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 ${selectedCategory === 'All'
+                ? 'bg-[#059669] text-white shadow-lg shadow-[#059669]/30 scale-105 ring-2 ring-[#059669]/20'
+                : 'bg-white border border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5]'
+                }`}
             >
               <Leaf className="w-4 h-4 text-emerald-400" />
               <span>All Formats</span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                selectedCategory === 'All' ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669]'
-              }`}>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${selectedCategory === 'All' ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669]'
+                }`}>
                 {allProducts.length}
               </span>
             </button>
@@ -445,17 +510,15 @@ export default function MoringaLandingPage() {
                 <button
                   key={cat._id}
                   onClick={() => setSelectedCategory(cat.name)}
-                  className={`px-5 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 ${
-                    isActive
-                      ? 'bg-[#059669] text-white shadow-lg shadow-[#059669]/30 scale-105 ring-2 ring-[#059669]/20'
-                      : 'bg-white border border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5]'
-                  }`}
+                  className={`px-5 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 ${isActive
+                    ? 'bg-[#059669] text-white shadow-lg shadow-[#059669]/30 scale-105 ring-2 ring-[#059669]/20'
+                    : 'bg-white border border-[#D1FAE5] text-[#064E3B] hover:bg-[#ECFDF5]'
+                    }`}
                 >
                   <Tag className="w-4 h-4 text-emerald-400" />
                   <span>{cat.name}</span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669]'
-                  }`}>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-[#ECFDF5] text-[#059669]'
+                    }`}>
                     {catProductCount}
                   </span>
                 </button>
@@ -694,7 +757,7 @@ export default function MoringaLandingPage() {
                 Fresh Harvest Collection
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-[#064E3B]">
-                Featured Earth Leaf Organics Products
+                Featured Earthleaf Organics Products
               </h2>
             </div>
             <Link
@@ -768,80 +831,7 @@ export default function MoringaLandingPage() {
         </div>
       </section>
 
-      {/* Interactive Moringa Health Benefit Calculator Tool */}
-      <section id="moringa-calculator" className="py-16 bg-white border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto bg-gradient-to-br from-[#ECFDF5] to-[#F4FBF7] rounded-3xl border-2 border-[#A7F3D0] p-6 sm:p-12 shadow-xl space-y-8">
-          <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#059669] text-white text-xs font-black uppercase tracking-wider">
-              <Calculator className="w-4 h-4" /> Interactive Routine Advisor
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-black text-[#064E3B]">
-              Personalized Moringa Dosage & Wellness Guide
-            </h2>
-            <p className="text-xs sm:text-sm text-[#047857]/80">
-              Select your primary health goal to reveal recommended daily intake, optimal timing, and suggested organic format.
-            </p>
-          </div>
 
-          {/* Goal Selectors */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {(['energy', 'immunity', 'skin', 'digestion'] as const).map((g) => (
-              <button
-                key={g}
-                onClick={() => setSelectedGoal(g)}
-                className={`py-3 px-4 rounded-2xl text-xs font-black uppercase tracking-wider border transition-all ${selectedGoal === g
-                  ? 'bg-[#059669] text-white border-[#059669] shadow-md scale-105'
-                  : 'bg-white text-[#064E3B] border-[#D1FAE5] hover:bg-[#ECFDF5]'
-                  }`}
-              >
-                {g === 'energy' && '⚡ Energy'}
-                {g === 'immunity' && '🛡️ Immunity'}
-                {g === 'skin' && '✨ Glow'}
-                {g === 'digestion' && '🌿 Digestion'}
-              </button>
-            ))}
-          </div>
-
-          {/* Goal Recommendation Card */}
-          <div className="bg-white rounded-2xl border border-[#D1FAE5] p-6 space-y-4 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#D1FAE5] pb-3">
-              <h3 className="text-lg font-black text-[#064E3B]">{goalData[selectedGoal].title}</h3>
-              <span className="px-3 py-1 rounded-full bg-[#ECFDF5] text-[#059669] text-xs font-bold border border-[#A7F3D0]">
-                Recommended Product: {goalData[selectedGoal].recommendedProduct}
-              </span>
-            </div>
-
-            <p className="text-xs sm:text-sm text-[#047857] leading-relaxed">
-              {goalData[selectedGoal].desc}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold pt-2">
-              <div className="p-3 rounded-xl bg-[#F4FBF7] border border-[#D1FAE5]">
-                <span className="text-[10px] uppercase tracking-wider text-[#059669] font-black block">
-                  Suggested Dosage:
-                </span>
-                <span className="text-[#064E3B]">{goalData[selectedGoal].dosage}</span>
-              </div>
-              <div className="p-3 rounded-xl bg-[#F4FBF7] border border-[#D1FAE5]">
-                <span className="text-[10px] uppercase tracking-wider text-[#059669] font-black block">
-                  Best Time To Consume:
-                </span>
-                <span className="text-[#064E3B]">{goalData[selectedGoal].timing}</span>
-              </div>
-            </div>
-
-            <div className="pt-2 text-center">
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-black uppercase tracking-wider shadow-md transition-all"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Shop Recommended Routine</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Farm Standards & Quality Certification Section */}
       <section id="quality-standards" className="py-16 bg-[#F4FBF7] border-b border-[#D1FAE5] px-4 sm:px-6 lg:px-8">
@@ -903,7 +893,7 @@ export default function MoringaLandingPage() {
               Loved by Thousands of Wellness Seekers
             </h2>
             <p className="text-sm text-[#047857]/80">
-              Read how Earth Leaf Organics Moringa products have enhanced daily energy and health routines.
+              Read how Earthleaf Organics Moringa products have enhanced daily energy and health routines.
             </p>
           </div>
 
@@ -915,7 +905,7 @@ export default function MoringaLandingPage() {
                 ))}
               </div>
               <p className="text-xs text-[#047857] leading-relaxed italic">
-                "Adding Earth Leaf Moringa Powder to my morning smoothie has completely replaced my afternoon coffee. Constant clean energy with zero jitters!"
+                "Adding Earthleaf Moringa Powder to my morning smoothie has completely replaced my afternoon coffee. Constant clean energy with zero jitters!"
               </p>
               <div className="pt-2 border-t border-[#D1FAE5]">
                 <strong className="text-xs font-black text-[#064E3B] block">Priya Ramanathan</strong>
@@ -992,111 +982,7 @@ export default function MoringaLandingPage() {
       </section>
 
       {/* Comprehensive Footer */}
-      <footer className="bg-[#FFFFFF] border-t border-[#D1FAE5] pt-12 pb-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="space-y-4 md:col-span-1">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/logo.jpg"
-                  alt="EARTH LEAF ORGANICS Logo"
-                  className="w-10 h-10 object-contain rounded-xl border border-[#D1FAE5]"
-                  onError={(e) => {
-                    (e.target as HTMLElement).style.display = 'none';
-                  }}
-                />
-                <div>
-                  <h3 className="font-extrabold text-base text-[#064E3B]">
-                    EARTH LEAF ORGANICS
-                  </h3>
-                  <span className="text-[10px] uppercase tracking-widest text-[#059669] font-bold">
-                    Superfood Pioneer
-                  </span>
-                </div>
-              </div>
-              <p className="text-xs text-[#047857] leading-relaxed">
-                Directly from organic Kanyakumari farmlands to your doorstep. Dedicated to 100% pure Moringa oleifera produce and sustainable botanical wellness.
-              </p>
-
-              <div className="flex items-center gap-3 pt-1">
-                <a
-                  href="https://www.facebook.com/Beeshubfarmland/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition-all shadow-xs"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.instagram.com/beeshubfarmland"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-xl bg-pink-50 text-pink-600 border border-pink-200 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all shadow-xs"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.youtube.com/@BeesHubFarmlandPvtLtd"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center hover:bg-red-600 hover:text-white transition-all shadow-xs"
-                >
-                  <Youtube className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="font-bold text-sm text-[#064E3B] uppercase tracking-wider">Quick Navigation</h4>
-              <ul className="space-y-2 text-xs font-semibold text-[#047857]">
-                <li><Link href="/" className="hover:text-[#059669]">Home</Link></li>
-                <li><Link href="/products" className="hover:text-[#059669]">All Products Catalog</Link></li>
-                <li><a href="#moringa-benefits" className="hover:text-[#059669]">Moringa Benefits</a></li>
-                <li><a href="#botanical-formats" className="hover:text-[#059669]">Moringa Formats</a></li>
-                <li><a href="#quality-standards" className="hover:text-[#059669]">Quality Standards</a></li>
-              </ul>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="font-bold text-sm text-[#064E3B] uppercase tracking-wider">Registered Office</h4>
-              <p className="text-xs text-[#047857] leading-relaxed">
-                <strong className="text-[#064E3B] block font-semibold">EARTH LEAF ORGANICS PRIVATE LIMITED</strong>
-                Door No: 2/26-1, Muhilanvilai, Monikettipottal-Post,<br />
-                Nagercoil, Kanyakumari District, <br />
-                Tamil Nadu - 629501<br />
-                <strong className="text-[#064E3B] font-semibold">GSTIN: 33AAOCB0453D1Z3</strong><br />
-                <strong className="text-[#064E3B] font-semibold">FSSAI: 12425009000671</strong>
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="font-bold text-sm text-[#064E3B] uppercase tracking-wider">Direct Order Support</h4>
-              <div className="space-y-2 text-xs text-[#047857]">
-                <a
-                  href="https://wa.me/919578784431"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#10B981]/10 text-[#10B981] font-bold border border-[#10B981]/20"
-                >
-                  <MessageCircle className="w-4 h-4" /> WhatsApp: +91 95787 84431
-                </a>
-                <p className="text-[11px] text-[#047857]/80">
-                  Instant UPI & Cash on Delivery Available Nationwide.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-8 border-t border-[#D1FAE5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#047857]">
-            <div>
-              <strong className="text-[#064E3B]">EARTH LEAF ORGANICS PRIVATE LIMITED</strong> © {new Date().getFullYear()}. All Rights Reserved.
-            </div>
-            <div className="flex items-center gap-4 flex-wrap">
-              <span className="font-semibold text-[#064E3B]">GSTIN: 33AAOCB0453D1Z3</span>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
       {/* Floating Toast Notification */}
       {toastMessage && (
