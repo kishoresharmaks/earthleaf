@@ -106,7 +106,7 @@ export async function calculatePnL(startDate?: string, endDate?: string): Promis
   // 3. Operating Expenses Calculation
   const expFilter: any = {};
   if (startDate || endDate) {
-    expFilter.$or = [{ date: queryFilter.createdAt }, { createdAt: queryFilter.createdAt }];
+    expFilter.createdAt = queryFilter.createdAt;
   }
   const expenses = await Expense.find(expFilter).lean();
 

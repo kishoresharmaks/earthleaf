@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { signAdminToken } from '@/lib/authCheck';
 import { captureServerEvent, captureServerException } from '@/lib/posthog-server';
 
 export async function POST(request: Request) {
@@ -9,14 +10,18 @@ export async function POST(request: Request) {
     const ADMIN_PASS = process.env.ADMIN_PASSWORD || '6303801082V@';
 
     if (username === ADMIN_USER && password === ADMIN_PASS) {
+      const jwtToken = signAdminToken(username);
+
       const response = NextResponse.json(
         { success: true, message: 'Authentication successful' },
         { status: 200 }
       );
 
       // Set cookie for session
-      response.cookies.set('admin_token', 'logged_in_admin_session_key', {
+      response.cookies.set('admin_token', jwtToken, {
         httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
         path: '/',
         maxAge: 60 * 60 * 24, // 1 day
       });

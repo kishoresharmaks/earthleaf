@@ -132,12 +132,12 @@ async function connectToDatabase() {
           await mongoose.disconnect();
         }
 
-        // Fallback connection to local MongoDB if Atlas connection fails
-        if (MONGODB_URI !== 'mongodb://127.0.0.1:27017/Earth Leaf') {
-          console.log('Attempting fallback connection to local MongoDB (mongodb://127.0.0.1:27017/Earth Leaf)...');
+        // Fallback connection to local MongoDB if Atlas connection fails (development only)
+        if (process.env.NODE_ENV !== 'production' && MONGODB_URI !== 'mongodb://127.0.0.1:27017/Earth Leaf') {
+          console.log('[DB Dev Fallback] Attempting fallback connection to local MongoDB (mongodb://127.0.0.1:27017/Earth Leaf)...');
           try {
             const localConn = await mongoose.connect('mongodb://127.0.0.1:27017/Earth Leaf', opts);
-            console.log('Connected to local MongoDB fallback successfully!');
+            console.log('[DB Dev Fallback] Connected to local MongoDB fallback successfully!');
             cached.uri = MONGODB_URI;
             return localConn;
           } catch (localErr: any) {

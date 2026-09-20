@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { verifyAdminToken } from '@/lib/authCheck';
 
 export async function GET() {
   try {
     const cookieStore = cookies();
     const token = cookieStore.get('admin_token')?.value;
 
-    if (token === 'logged_in_admin_session_key') {
+    if (verifyAdminToken(token)) {
       return NextResponse.json({ authenticated: true });
     }
 
