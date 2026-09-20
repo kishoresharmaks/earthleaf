@@ -11,7 +11,7 @@ try {
   // Ignore DNS config errors
 }
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/earthleaf';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/Earth Leaf';
 
 if (!MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
@@ -126,17 +126,17 @@ async function connectToDatabase() {
         return conn;
       } catch (atlasErr: any) {
         console.error('MongoDB Atlas connection error:', atlasErr.message);
-        
+
         // Clean disconnect before fallback
         if (mongoose.connection.readyState !== 0) {
           await mongoose.disconnect();
         }
 
         // Fallback connection to local MongoDB if Atlas connection fails
-        if (MONGODB_URI !== 'mongodb://127.0.0.1:27017/earthleaf') {
-          console.log('Attempting fallback connection to local MongoDB (mongodb://127.0.0.1:27017/earthleaf)...');
+        if (MONGODB_URI !== 'mongodb://127.0.0.1:27017/Earth Leaf') {
+          console.log('Attempting fallback connection to local MongoDB (mongodb://127.0.0.1:27017/Earth Leaf)...');
           try {
-            const localConn = await mongoose.connect('mongodb://127.0.0.1:27017/earthleaf', opts);
+            const localConn = await mongoose.connect('mongodb://127.0.0.1:27017/Earth Leaf', opts);
             console.log('Connected to local MongoDB fallback successfully!');
             cached.uri = MONGODB_URI;
             return localConn;

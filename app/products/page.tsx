@@ -136,7 +136,7 @@ export default function ProductsCatalogPage() {
   });
 
   const [merchantUpiId, setMerchantUpiId] = useState(
-    process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'earthleaforganics@upi'
+    process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'Earth Leaforganics@upi'
   );
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [submittingOrder, setSubmittingOrder] = useState(false);
@@ -207,7 +207,7 @@ export default function ProductsCatalogPage() {
   // 1. Restore Session State from localStorage on Mount
   useEffect(() => {
     try {
-      const savedCart = localStorage.getItem('earthleaf_cart');
+      const savedCart = localStorage.getItem('Earth Leaf_cart');
       if (savedCart) {
         const parsed = JSON.parse(savedCart);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -215,12 +215,12 @@ export default function ProductsCatalogPage() {
         }
       }
 
-      const savedForm = localStorage.getItem('earthleaf_checkout_form');
+      const savedForm = localStorage.getItem('Earth Leaf_checkout_form');
       if (savedForm) {
         setCheckoutForm((prev) => ({ ...prev, ...JSON.parse(savedForm) }));
       }
 
-      const wasCheckoutOpen = localStorage.getItem('earthleaf_checkout_open');
+      const wasCheckoutOpen = localStorage.getItem('Earth Leaf_checkout_open');
       if (wasCheckoutOpen === 'true') {
         setIsCheckoutOpen(true);
       }
@@ -233,9 +233,9 @@ export default function ProductsCatalogPage() {
   useEffect(() => {
     try {
       if (cart.length > 0) {
-        localStorage.setItem('earthleaf_cart', JSON.stringify(cart));
+        localStorage.setItem('Earth Leaf_cart', JSON.stringify(cart));
       } else {
-        localStorage.removeItem('earthleaf_cart');
+        localStorage.removeItem('Earth Leaf_cart');
       }
     } catch (err) { }
   }, [cart]);
@@ -243,8 +243,8 @@ export default function ProductsCatalogPage() {
   // 3. Persist Checkout Form & Modal state
   useEffect(() => {
     try {
-      localStorage.setItem('earthleaf_checkout_form', JSON.stringify(checkoutForm));
-      localStorage.setItem('earthleaf_checkout_open', isCheckoutOpen ? 'true' : 'false');
+      localStorage.setItem('Earth Leaf_checkout_form', JSON.stringify(checkoutForm));
+      localStorage.setItem('Earth Leaf_checkout_open', isCheckoutOpen ? 'true' : 'false');
     } catch (err) { }
   }, [checkoutForm, isCheckoutOpen]);
 
@@ -480,7 +480,7 @@ export default function ProductsCatalogPage() {
   };
 
   // UPI Intent URL
-  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent('Earthleaf ORGANICS PRIVATE LIMITED')}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earthleaf Organics Order')}`;
+  const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent('Earth Leaf Organics Private Limited')}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earth Leaf Organics Order')}`;
   const qrCodeImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiIntentUrl)}`;
 
   // Handle Order Submit
@@ -548,9 +548,9 @@ export default function ProductsCatalogPage() {
         setIsCartOpen(false);
 
         try {
-          localStorage.removeItem('earthleaf_cart');
-          localStorage.removeItem('earthleaf_checkout_form');
-          localStorage.removeItem('earthleaf_checkout_open');
+          localStorage.removeItem('Earth Leaf_cart');
+          localStorage.removeItem('Earth Leaf_checkout_form');
+          localStorage.removeItem('Earth Leaf_checkout_open');
         } catch (e) { }
 
         fetchProducts();
@@ -565,12 +565,12 @@ export default function ProductsCatalogPage() {
   };
 
   const getWhatsAppSupportLink = (order: any) => {
-    if (!order) return 'https://wa.me/919578784431';
+    if (!order) return 'https://wa.me/916303801082';
     const itemsList = order.items
       ? order.items.map((it: any) => `• ${it.name} x ${it.quantity} (₹${(it.price * it.quantity).toLocaleString('en-IN')})`).join('\n')
       : '';
 
-    const text = `Hello Earthleaf Organics Team 👋,
+    const text = `Hello Earth Leaf Organics Team 👋,
 
 I need support regarding my order:
 
@@ -585,7 +585,7 @@ ${itemsList}
 ${order.transactionId ? `🔢 *UTR / Ref:* ${order.transactionId}\n` : ''}${order.status ? `📦 *Status:* ${order.status}\n` : ''}
 Please assist me with this order. Thank you!`;
 
-    return `https://wa.me/919578784431?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/916303801082?text=${encodeURIComponent(text)}`;
   };
 
   const getWhatsAppProductShareLink = (product: Product, variant?: ProductVariant) => {
@@ -606,12 +606,12 @@ Please assist me with this order. Thank you!`;
 
 💰 *Price:* ₹${price.toLocaleString('en-IN')}${mrp > price ? ` (MRP: ~₹${mrp.toLocaleString('en-IN')}~ - ${discount}% OFF)` : ''}
 🏷️ *Category:* ${product.category || 'Pure Organic Produce'}
-✨ *Highlight:* 100% Pure & Fresh Organic Harvest directly from Earthleaf Organics.
+✨ *Highlight:* 100% Pure & Fresh Organic Harvest directly from Earth Leaf Organics.
 
 🛒 *View Product & Order Online:*
 ${productUrl}
 
-— *Earthleaf ORGANICS PRIVATE LIMITED*`;
+— *Earth Leaf Organics Private Limited*`;
 
     return `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
   };
@@ -624,21 +624,21 @@ ${productUrl}
     <div className="min-h-screen flex flex-col justify-between bg-[#F4FBF7] text-[#064E3B]">
       {/* Top Banner Navigation */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D1FAE5] transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 group">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4.5rem] py-2 sm:h-20 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
             <img
               src="/logo.jpg"
-              alt="Earthleaf ORGANICS PRIVATE LIMITED Logo"
-              className="w-10 h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5] group-hover:scale-105 transition-transform"
+              alt="Earth Leaf Organics Private Limited Logo"
+              className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-xl shadow-xs border border-[#D1FAE5] group-hover:scale-105 transition-transform shrink-0"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
               }}
             />
-            <div>
-              <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#064E3B]">
-                Earthleaf <span className="text-[#059669]">Organics</span>
+            <div className="min-w-0">
+              <span className="font-extrabold text-base sm:text-2xl tracking-tight text-[#064E3B] whitespace-nowrap block">
+                Earth Leaf <span className="text-[#059669]">Organics</span>
               </span>
-              <span className="block text-[10px] uppercase tracking-widest text-[#059669] font-bold -mt-1">
+              <span className="block text-[9px] sm:text-[10px] uppercase tracking-widest text-[#059669] font-bold -mt-0.5 sm:-mt-1 whitespace-nowrap">
                 Pvt Ltd
               </span>
             </div>
@@ -678,23 +678,23 @@ ${productUrl}
           </div>
 
           {/* Header Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={() => setIsTrackModalOpen(true)}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-[#A7F3D0] hover:border-[#059669] text-[#064E3B] font-semibold text-xs transition-all bg-white"
+              className="flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2 rounded-full border border-[#A7F3D0] hover:border-[#059669] text-[#064E3B] font-semibold text-xs transition-all bg-white shrink-0"
             >
-              <Truck className="w-4 h-4 text-[#059669]" />
+              <Truck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#059669]" />
               <span className="hidden sm:inline">Track Order</span>
             </button>
 
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-bold text-sm shadow-md shadow-[#059669]/20 transition-all"
+              className="relative flex items-center gap-1.5 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs sm:text-sm shadow-md shadow-[#059669]/20 transition-all shrink-0"
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>Cart</span>
               {cartItemCount > 0 && (
-                <span className="w-5 h-5 rounded-full bg-white text-[#059669] text-xs font-black flex items-center justify-center">
+                <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white text-[#059669] text-[10px] sm:text-xs font-black flex items-center justify-center ml-0.5">
                   {cartItemCount}
                 </span>
               )}
@@ -725,7 +725,7 @@ ${productUrl}
             100% Certified Organic Superfood Catalog
           </span>
           <h1 className="text-3xl sm:text-4xl font-black text-[#064E3B] tracking-tight">
-            Explore All Earthleaf Organics Products
+            Explore All Earth Leaf Organics Products
           </h1>
           <p className="text-sm text-[#047857]/80 leading-relaxed">
             Freshly harvested Moringa powders, raw farm honey, daily herbal capsules, and natural botanical wellness products delivered nationwide.
@@ -831,8 +831,8 @@ ${productUrl}
                     key={product._id}
                     id={`product-${product._id}`}
                     className={`group bg-white rounded-2xl border overflow-hidden transition-all duration-500 flex flex-col justify-between ${isHighlighted
-                        ? 'border-[#059669] ring-4 ring-[#059669]/40 shadow-2xl scale-[1.02] bg-[#ECFDF5]'
-                        : 'border-[#D1FAE5] hover:shadow-xl hover:border-[#059669]/40'
+                      ? 'border-[#059669] ring-4 ring-[#059669]/40 shadow-2xl scale-[1.02] bg-[#ECFDF5]'
+                      : 'border-[#D1FAE5] hover:shadow-xl hover:border-[#059669]/40'
                       }`}
                   >
                     <div>
@@ -923,8 +923,8 @@ ${productUrl}
                                       handleSelectVariant(product._id, v);
                                     }}
                                     className={`px-2 py-0.5 rounded-lg text-[10px] font-bold border transition-all ${isSelected
-                                        ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
-                                        : 'bg-white text-[#064E3B] border-[#D1FAE5] hover:border-[#059669]/50'
+                                      ? 'bg-[#059669] text-white border-[#059669] shadow-xs'
+                                      : 'bg-white text-[#064E3B] border-[#D1FAE5] hover:border-[#059669]/50'
                                       }`}
                                   >
                                     {v.name}
@@ -1122,8 +1122,8 @@ ${productUrl}
                             type="button"
                             onClick={() => handleSelectVariant(selectedProduct._id, v)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${isSel
-                                ? 'bg-[#059669] text-white border-[#059669] shadow-sm'
-                                : 'bg-white text-[#064E3B] border-[#D1FAE5] hover:border-[#059669]'
+                              ? 'bg-[#059669] text-white border-[#059669] shadow-sm'
+                              : 'bg-white text-[#064E3B] border-[#D1FAE5] hover:border-[#059669]'
                               }`}
                           >
                             {v.name} - ₹{v.price}
@@ -1383,8 +1383,8 @@ ${productUrl}
                     type="button"
                     onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'UPI' })}
                     className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'UPI'
-                        ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
-                        : 'bg-white border-[#D1FAE5]'
+                      ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
+                      : 'bg-white border-[#D1FAE5]'
                       }`}
                   >
                     <span className="font-extrabold text-xs text-[#064E3B] block">Online UPI / GPay / PhonePe</span>
@@ -1395,8 +1395,8 @@ ${productUrl}
                     type="button"
                     onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'COD' })}
                     className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'COD'
-                        ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
-                        : 'bg-white border-[#D1FAE5]'
+                      ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
+                      : 'bg-white border-[#D1FAE5]'
                       }`}
                   >
                     <span className="font-extrabold text-xs text-[#064E3B] block">Cash on Delivery (COD)</span>
@@ -1441,8 +1441,8 @@ ${productUrl}
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
                           `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent(
-                            'Earthleaf ORGANICS PRIVATE LIMITED'
-                          )}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earthleaf Organics Order')}`
+                            'Earth Leaf Organics Private Limited'
+                          )}&am=${cartGrandTotal}&cu=INR&tn=${encodeURIComponent('Earth Leaf Organics Order')}`
                         )}`}
                         alt="Scan UPI QR Code to Pay"
                         className="w-36 h-36 object-contain mx-auto"
@@ -1591,7 +1591,7 @@ ${productUrl}
                 <input
                   type="text"
                   required
-                  placeholder="e.g. 9578784431 or ORD-1001"
+                  placeholder="e.g. 6303801082 or ORD-1001"
                   value={trackQuery}
                   onChange={(e) => setTrackQuery(e.target.value)}
                   className="flex-1 p-3 rounded-xl bg-[#F4FBF7] border border-[#D1FAE5] text-xs focus:outline-none focus:border-[#059669]"

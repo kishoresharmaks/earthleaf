@@ -267,7 +267,7 @@ export default function POSCounter({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-black text-sm text-[#163B5C] uppercase tracking-wide">
-                Earthleaf ORGANICS POS COUNTER
+                Earth Leaf ORGANICS POS COUNTER
               </h2>
               <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" /> Live Terminal
@@ -287,8 +287,8 @@ export default function POSCounter({
             type="button"
             onClick={toggleFullscreen}
             className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 border transition-all shadow-2xs ${isFullscreen
-                ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600'
-                : 'bg-white hover:bg-[#FFF8F5] text-[#163B5C] border-[#E8EDF2] hover:border-[#ED3500]/40'
+              ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600'
+              : 'bg-white hover:bg-[#FFF8F5] text-[#163B5C] border-[#E8EDF2] hover:border-[#ED3500]/40'
               }`}
             title={isFullscreen ? 'Exit Fullscreen POS Mode' : 'Enter Fullscreen POS Mode'}
           >
@@ -363,7 +363,7 @@ export default function POSCounter({
               onSubmitPOS={handleSubmitPOS}
               isSubmitting={isSubmitting}
               isCartEmpty={cartItems.length === 0}
-              merchantUpiId={process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'earthleaforganics@upi'}
+              merchantUpiId={process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'Earth Leaforganics@upi'}
             />
           </div>
         </div>
@@ -436,7 +436,7 @@ export default function POSCounter({
                 Large Screen Recommended for POS
               </h3>
               <p className="text-xs text-[#64748B] leading-relaxed">
-                The <strong>Earthleaf Organics POS Counter</strong> is optimized for Desktop PCs, Laptops, and Tablets (1024px+ width) to ensure fast multi-item counter billing, barcode scanning, and receipt printing.
+                The <strong>Earth Leaf Organics POS Counter</strong> is optimized for Desktop PCs, Laptops, and Tablets (1024px+ width) to ensure fast multi-item counter billing, barcode scanning, and receipt printing.
               </p>
             </div>
 

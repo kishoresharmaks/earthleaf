@@ -10,7 +10,7 @@ export function getActiveLicenseStatus(): IClientLicenseState {
   // You can customize default development/local validity here
   return computeClientLicenseState({
     licenseKey,
-    businessName: 'Earthleaf Organics',
+    businessName: 'Earth Leaf Organics',
     planName: 'Pro POS & E-Commerce Subscription',
     billingCycle: 'YEARLY',
   });

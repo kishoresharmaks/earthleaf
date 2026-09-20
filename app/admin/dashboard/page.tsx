@@ -893,14 +893,14 @@ export default function AdminDashboard() {
           <div className="flex items-center gap-3">
             <img
               src="/logo.jpg"
-              alt="Earthleaf Organics Admin Logo"
+              alt="Earth Leaf Organics Admin Logo"
               className="w-10 h-10 object-contain rounded-xl shadow-xs border border-[#E8EDF2]"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
               }}
             />
             <div>
-              <h1 className="font-extrabold text-base sm:text-xl text-[#163B5C]">Earthleaf Organics Admin</h1>
+              <h1 className="font-extrabold text-base sm:text-xl text-[#163B5C]">Earth Leaf Organics Admin</h1>
               <span className="text-[11px] sm:text-xs text-[#64748B] hidden sm:block">Manage Inventory, Categories & Customer Orders</span>
             </div>
           </div>
@@ -910,8 +910,8 @@ export default function AdminDashboard() {
             <button
               onClick={() => setActiveTab('subscription')}
               className={`px-3.5 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-2 transition-all shadow-xs ${activeTab === 'subscription'
-                  ? 'bg-amber-500 text-white border-amber-600'
-                  : 'bg-amber-50/80 hover:bg-amber-100 border-amber-200 text-amber-900'
+                ? 'bg-amber-500 text-white border-amber-600'
+                : 'bg-amber-50/80 hover:bg-amber-100 border-amber-200 text-amber-900'
                 }`}
               title="Manage Software License & Subscription Plan"
             >
@@ -1111,8 +1111,8 @@ export default function AdminDashboard() {
             <button
               onClick={() => setActiveTab('products')}
               className={`px-3 py-2 sm:pb-4 text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'products'
-                  ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
-                  : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
+                ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
+                : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
                 }`}
             >
               <Package className="w-4 h-4" /> Products ({products.length})
@@ -1120,8 +1120,8 @@ export default function AdminDashboard() {
             <button
               onClick={() => setActiveTab('categories')}
               className={`px-3 py-2 sm:pb-4 text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'categories'
-                  ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
-                  : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
+                ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
+                : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
                 }`}
             >
               <Layers className="w-4 h-4" /> Categories ({categories.length})
@@ -1129,8 +1129,8 @@ export default function AdminDashboard() {
             <button
               onClick={() => setActiveTab('orders')}
               className={`px-3 py-2 sm:pb-4 text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'orders'
-                  ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
-                  : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
+                ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
+                : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
                 }`}
             >
               <ShoppingBag className="w-4 h-4" /> Orders ({orders.length})
@@ -1138,8 +1138,8 @@ export default function AdminDashboard() {
             <button
               onClick={() => setActiveTab('banners')}
               className={`px-3 py-2 sm:pb-4 text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'banners'
-                  ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
-                  : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
+                ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
+                : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
                 }`}
             >
               <ImageIcon className="w-4 h-4" /> Banners ({banners.length})
@@ -1147,8 +1147,8 @@ export default function AdminDashboard() {
             <button
               onClick={() => setActiveTab('settings')}
               className={`px-3 py-2 sm:pb-4 text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'settings'
-                  ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
-                  : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
+                ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
+                : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
                 }`}
             >
               <CreditCard className="w-4 h-4" /> Settings
@@ -1163,8 +1163,8 @@ export default function AdminDashboard() {
                 }
               }}
               className={`px-3 py-2 sm:pb-4 text-xs sm:text-sm font-extrabold flex items-center gap-2 border-b-2 whitespace-nowrap transition-all ${activeTab === 'pos'
-                  ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
-                  : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
+                ? 'border-[#ED3500] text-[#ED3500] bg-[#FFF8F5] sm:bg-transparent rounded-t-xl sm:rounded-none'
+                : 'border-transparent text-[#64748B] hover:text-[#163B5C]'
                 }`}
             >
               <Store className="w-4 h-4" /> POS Counter {!isPosUnlocked && <Lock className="w-3 h-3 text-amber-500 inline ml-0.5" />}
@@ -1272,10 +1272,10 @@ export default function AdminDashboard() {
                           <td className="py-4 px-6">
                             <span
                               className={`px-3 py-1 rounded-full text-xs font-bold ${p.quantity > 5
-                                  ? 'bg-[#10B981]/10 text-[#10B981]'
-                                  : p.quantity > 0
-                                    ? 'bg-amber-500/10 text-amber-600'
-                                    : 'bg-rose-500/10 text-rose-600'
+                                ? 'bg-[#10B981]/10 text-[#10B981]'
+                                : p.quantity > 0
+                                  ? 'bg-amber-500/10 text-amber-600'
+                                  : 'bg-rose-500/10 text-rose-600'
                                 }`}
                             >
                               {p.quantity > 0 ? `${p.quantity} Units` : 'Out of Stock'}
@@ -1464,8 +1464,8 @@ export default function AdminDashboard() {
                       setOrderPage(1);
                     }}
                     className={`px-3 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-all ${orderStatusFilter === st
-                        ? 'bg-[#163B5C] text-white font-bold'
-                        : 'bg-white border border-[#E8EDF2] text-[#64748B] hover:text-[#163B5C]'
+                      ? 'bg-[#163B5C] text-white font-bold'
+                      : 'bg-white border border-[#E8EDF2] text-[#64748B] hover:text-[#163B5C]'
                       }`}
                   >
                     {st}
@@ -1502,12 +1502,12 @@ export default function AdminDashboard() {
                           </span>
                           <span
                             className={`px-3 py-1 rounded-full text-xs font-extrabold ${order.status === 'Completed'
-                                ? 'bg-emerald-100 text-emerald-700'
-                                : order.status === 'Processing'
-                                  ? 'bg-blue-100 text-blue-700'
-                                  : order.status === 'Cancelled'
-                                    ? 'bg-rose-100 text-rose-700'
-                                    : 'bg-amber-100 text-amber-700 animate-pulse'
+                              ? 'bg-emerald-100 text-emerald-700'
+                              : order.status === 'Processing'
+                                ? 'bg-blue-100 text-blue-700'
+                                : order.status === 'Cancelled'
+                                  ? 'bg-rose-100 text-rose-700'
+                                  : 'bg-amber-100 text-amber-700 animate-pulse'
                               }`}
                           >
                             Order: {order.status}
@@ -1516,8 +1516,8 @@ export default function AdminDashboard() {
                           {/* Payment Method Badge */}
                           <span
                             className={`px-3 py-1 rounded-full text-xs font-extrabold flex items-center gap-1 ${order.paymentMethod === 'UPI'
-                                ? 'bg-purple-100 text-purple-700'
-                                : 'bg-slate-100 text-slate-700'
+                              ? 'bg-purple-100 text-purple-700'
+                              : 'bg-slate-100 text-slate-700'
                               }`}
                           >
                             {order.paymentMethod === 'UPI' ? (
@@ -1534,8 +1534,8 @@ export default function AdminDashboard() {
                           {/* Payment Status Badge */}
                           <span
                             className={`px-2.5 py-0.5 rounded text-[11px] font-bold ${order.paymentStatus === 'Paid'
-                                ? 'bg-emerald-500 text-white'
-                                : 'bg-amber-500 text-white'
+                              ? 'bg-emerald-500 text-white'
+                              : 'bg-amber-500 text-white'
                               }`}
                           >
                             {order.paymentStatus || 'Pending'}
@@ -1911,8 +1911,8 @@ export default function AdminDashboard() {
                         <h3 className="font-extrabold text-[#163B5C]">Online UPI Payment</h3>
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${paymentSettings.enableUPI
-                              ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                              : 'bg-rose-100 text-rose-700 border border-rose-200'
+                            ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
+                            : 'bg-rose-100 text-rose-700 border border-rose-200'
                             }`}
                         >
                           {paymentSettings.enableUPI ? 'Active' : 'Disabled'}
@@ -1948,8 +1948,8 @@ export default function AdminDashboard() {
                         <h3 className="font-extrabold text-[#163B5C]">Cash on Delivery (COD)</h3>
                         <span
                           className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${paymentSettings.enableCOD
-                              ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                              : 'bg-rose-100 text-rose-700 border border-rose-200'
+                            ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
+                            : 'bg-rose-100 text-rose-700 border border-rose-200'
                             }`}
                         >
                           {paymentSettings.enableCOD ? 'Active' : 'Disabled'}
@@ -2414,7 +2414,7 @@ export default function AdminDashboard() {
 
       {/* Footer */}
       <footer className="bg-white border-t border-[#E8EDF2] py-6 px-4 text-center text-xs text-[#64748B]">
-        Admin Portal — Earthleaf Organics Management System | GSTIN: 33AAOCB0453D1Z3
+        Admin Portal — Earth Leaf Organics Management System | GSTIN: 37BODPS6965N1ZY
       </footer>
     </div>
   );

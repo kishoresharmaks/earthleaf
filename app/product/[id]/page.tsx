@@ -13,24 +13,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const product = await Product.findById(params.id).lean();
     if (!product) {
       return {
-        title: 'Product Not Found — Earthleaf ORGANICS PRIVATE LIMITED',
+        title: 'Product Not Found — Earth Leaf Organics Private Limited',
       };
     }
 
     const priceText = product.price ? `₹${product.price.toLocaleString('en-IN')}` : '';
     const mrpText = product.mrp && product.mrp > product.price ? ` (MRP: ₹${product.mrp.toLocaleString('en-IN')})` : '';
 
-    const title = `${product.name} — Earthleaf ORGANICS PRIVATE LIMITED`;
+    const title = `${product.name} — Earth Leaf Organics Private Limited`;
     const description = `Buy ${product.name} online for ${priceText}${mrpText}. 100% pure organic produce direct from farmlands. Express delivery & GST billing.`;
 
     return {
       title,
       description,
       openGraph: {
-        title: `${product.name} | Earthleaf Organics`,
+        title: `${product.name} | Earth Leaf Organics`,
         description,
         url: `https://earthleaforganics.com/product/${params.id}`,
-        siteName: 'Earthleaf ORGANICS PRIVATE LIMITED',
+        siteName: 'Earth Leaf Organics Private Limited',
         images: product.image
           ? [
             {
@@ -46,14 +46,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
       twitter: {
         card: 'summary_large_image',
-        title: `${product.name} — Earthleaf Organics`,
+        title: `${product.name} — Earth Leaf Organics`,
         description,
         images: product.image ? [product.image] : ['/logo.jpg'],
       },
     };
   } catch (error) {
     return {
-      title: 'Earthleaf Organics — Pure Organic Produce',
+      title: 'Earth Leaf Organics — Pure Organic Produce',
     };
   }
 }

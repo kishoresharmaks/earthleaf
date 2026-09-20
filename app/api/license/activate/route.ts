@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'License activated successfully! Welcome to Earthleaf Organics.',
+      message: 'License activated successfully! Welcome to Earth Leaf Organics.',
       license: clientState,
     });
   } catch (error: any) {

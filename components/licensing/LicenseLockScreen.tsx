@@ -115,7 +115,7 @@ export default function LicenseLockScreen({
         },
         prefill: {
           name: license?.businessName || 'Store Owner',
-          email: 'client@earthleaforganics.com',
+          email: 'client@Earth Leaforganics.com',
           contact: '9876543210',
         },
         theme: { color: '#F59E0B' },
@@ -172,11 +172,10 @@ export default function LicenseLockScreen({
             return (
               <div
                 key={plan.planId}
-                className={`bg-slate-900 border rounded-3xl p-5 flex flex-col justify-between space-y-4 shadow-xl ${
-                  isPopular
+                className={`bg-slate-900 border rounded-3xl p-5 flex flex-col justify-between space-y-4 shadow-xl ${isPopular
                     ? 'border-amber-500 ring-2 ring-amber-500/30'
                     : 'border-slate-800'
-                }`}
+                  }`}
               >
                 <div>
                   <div className="flex justify-between items-center">

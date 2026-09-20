@@ -88,7 +88,7 @@ export default function CustomerLedgerModal({ party, onClose }: CustomerLedgerMo
                 <span className="flex items-center gap-1 font-semibold">
                   <Phone className="w-3.5 h-3.5 text-[#ED3500]" /> {party.phone}
                 </span>
-                {party.email && party.email !== 'pos@earthleaforganics.com' && (
+                {party.email && party.email !== 'pos@Earth Leaforganics.com' && (
                   <span className="flex items-center gap-1">
                     <Mail className="w-3.5 h-3.5 text-blue-500" /> {party.email}
                   </span>
@@ -204,11 +204,10 @@ export default function CustomerLedgerModal({ party, onClose }: CustomerLedgerMo
                         </td>
                         <td className="p-3">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                              tx.paymentStatus === 'Paid'
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${tx.paymentStatus === 'Paid'
                                 ? 'bg-emerald-100 text-emerald-800'
                                 : 'bg-rose-100 text-rose-800'
-                            }`}
+                              }`}
                           >
                             {tx.paymentStatus || 'Pending'} ({tx.paymentMethod})
                           </span>

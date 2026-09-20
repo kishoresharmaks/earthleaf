@@ -24,26 +24,26 @@ export interface CompanyConfig {
 }
 
 export const getCompanyConfig = (): CompanyConfig => ({
-    name: process.env.NEXT_PUBLIC_COMPANY_NAME || 'Earthleaf ORGANICS PRIVATE LIMITED',
+    name: process.env.NEXT_PUBLIC_COMPANY_NAME || 'Earth Leaf Organics Private Limited',
     owner: process.env.NEXT_PUBLIC_COMPANY_OWNER || 'JEYA SHAYANA DEVI.T',
     address:
         process.env.NEXT_PUBLIC_COMPANY_ADDRESS ||
-        'Factory : Door No :2/26-1, MUHILANVILAI, Monikettipottal-Post, Nagercoil, Kanayakumari-District, Pin - 629501.',
-    fssai: process.env.NEXT_PUBLIC_COMPANY_FSSAI || '12425009000671',
+        'D.no:17-465E, Nehru Nagar, Beside Ganesh Temple, Madanapalle-517325, Annamaiah district, Andhra Pradesh',
+    fssai: process.env.NEXT_PUBLIC_COMPANY_FSSAI || '20126242000492',
     iec: process.env.NEXT_PUBLIC_COMPANY_IEC || 'AAOCB0453D',
     manufacturing: process.env.NEXT_PUBLIC_COMPANY_MANUFACTURING || 'FMCG (Food)',
     certifications:
         process.env.NEXT_PUBLIC_COMPANY_CERTIFICATIONS ||
         'GMP & ORGANIC CERTIFIED COMPANY | ISO 9001:2015 & ISO 22000:2018 COMPANY',
-    phone: process.env.NEXT_PUBLIC_COMPANY_PHONE || '9578784431',
-    email: process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'admin@earthleaforganics.com',
-    gstin: process.env.NEXT_PUBLIC_COMPANY_GSTIN || '33AAOCB0453D1Z3',
-    state: process.env.NEXT_PUBLIC_COMPANY_STATE || '33-Tamil Nadu',
+    phone: process.env.NEXT_PUBLIC_COMPANY_PHONE || '6303801082',
+    email: process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'admin@Earth Leaforganics.com',
+    gstin: process.env.NEXT_PUBLIC_COMPANY_GSTIN || '37BODPS6965N1ZY',
+    state: process.env.NEXT_PUBLIC_COMPANY_STATE || '37-Andhra Pradesh',
     bankName: process.env.NEXT_PUBLIC_COMPANY_BANK_NAME || 'Axis Bank, Nagercoil [Tamil Nadu]',
     bankAccountNo: process.env.NEXT_PUBLIC_COMPANY_BANK_ACC || '925020021307548',
     bankIfsc: process.env.NEXT_PUBLIC_COMPANY_BANK_IFSC || 'UTIB0000405',
-    bankHolder: process.env.NEXT_PUBLIC_COMPANY_BANK_HOLDER || 'Earthleaf ORGANICS PRIVATE LIMITED',
-    upiId: process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'earthleaforganics@upi',
+    bankHolder: process.env.NEXT_PUBLIC_COMPANY_BANK_HOLDER || 'Earth Leaf Organics Private Limited',
+    upiId: process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'Earth Leaforganics@upi',
     logoUrl: process.env.NEXT_PUBLIC_COMPANY_LOGO_URL || '/logo.jpg',
 });
 

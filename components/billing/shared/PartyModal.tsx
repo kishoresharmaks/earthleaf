@@ -23,7 +23,7 @@ export default function PartyModal({
   );
   const [name, setName] = useState(initialData?.name || '');
   const [phone, setPhone] = useState(initialData?.phone || '');
-  const [email, setEmail] = useState(initialData?.email === 'pos@earthleaforganics.com' ? '' : (initialData?.email || ''));
+  const [email, setEmail] = useState(initialData?.email === 'pos@Earth Leaforganics.com' ? '' : (initialData?.email || ''));
   const [address, setAddress] = useState(initialData?.address || '');
   const [gstin, setGstin] = useState(initialData?.gstin || '');
   const [openingBalance, setOpeningBalance] = useState(String(initialData?.openingBalance || 0));
@@ -111,11 +111,10 @@ export default function PartyModal({
                 key={t}
                 type="button"
                 onClick={() => setPartyType(t)}
-                className={`flex-1 py-2 text-xs font-extrabold rounded-xl border transition-all ${
-                  partyType === t
-                    ? 'bg-[#163B5C] text-white border-[#163B5C]'
-                    : 'bg-white text-[#64748B] border-[#E8EDF2] hover:bg-gray-50'
-                }`}
+                className={`flex-1 py-2 text-xs font-extrabold rounded-xl border transition-all ${partyType === t
+                  ? 'bg-[#163B5C] text-white border-[#163B5C]'
+                  : 'bg-white text-[#64748B] border-[#E8EDF2] hover:bg-gray-50'
+                  }`}
               >
                 {t === 'BOTH' ? 'Customer & Vendor' : t}
               </button>
@@ -150,7 +149,7 @@ export default function PartyModal({
               <label className="text-xs font-bold text-[#163B5C] uppercase">GSTIN (Optional)</label>
               <input
                 type="text"
-                placeholder="33AAOCB0453D1Z3"
+                placeholder="37BODPS6965N1ZY"
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value.toUpperCase())}
                 className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500] uppercase"
@@ -162,7 +161,7 @@ export default function PartyModal({
             <label className="text-xs font-bold text-[#163B5C] uppercase">Email Address (Optional)</label>
             <input
               type="email"
-              placeholder="vendor@earthleaforganics.com"
+              placeholder="vendor@Earth Leaforganics.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500]"

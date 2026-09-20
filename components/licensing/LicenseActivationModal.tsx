@@ -94,10 +94,10 @@ export default function LicenseActivationModal({
   return (
     <div className="fixed inset-0 z-[100] bg-slate-950/95 flex items-center justify-center p-4 sm:p-6 font-sans text-slate-100 antialiased overflow-y-auto">
       <div className="w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 my-auto">
-        
+
         {/* Left Panel: Brand, Status Info & Masked WhatsApp/Email Contacts */}
         <div className="col-span-12 md:col-span-5 bg-slate-950 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col justify-between space-y-6">
-          
+
           {/* Brand & Badge */}
           <div className="space-y-5">
             <div className="flex items-center justify-between">
@@ -119,19 +119,19 @@ export default function LicenseActivationModal({
                 {isSuspended
                   ? 'License Suspended'
                   : isExpired
-                  ? 'Subscription Expired'
-                  : isInactive
-                  ? 'License Inactive'
-                  : 'Software License Required'}
+                    ? 'Subscription Expired'
+                    : isInactive
+                      ? 'License Inactive'
+                      : 'Software License Required'}
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed font-normal">
                 {isSuspended
                   ? 'This store instance has been remotely suspended by NEXUS PRODUCTS.'
                   : isExpired
-                  ? `Your subscription expired on ${license?.validUntil ? new Date(license.validUntil).toLocaleDateString('en-IN') : 'N/A'}.`
-                  : isInactive
-                  ? 'This license key is currently inactive.'
-                  : 'Enter your valid NEXUS PRODUCTS license key to unlock your store management, inventory, and POS counter.'}
+                    ? `Your subscription expired on ${license?.validUntil ? new Date(license.validUntil).toLocaleDateString('en-IN') : 'N/A'}.`
+                    : isInactive
+                      ? 'This license key is currently inactive.'
+                      : 'Enter your valid NEXUS PRODUCTS license key to unlock your store management, inventory, and POS counter.'}
               </p>
             </div>
 
@@ -171,11 +171,10 @@ export default function LicenseActivationModal({
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500 text-[11px]">Server Status:</span>
                   <span
-                    className={`font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider ${
-                      license.status === 'ACTIVE'
+                    className={`font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider ${license.status === 'ACTIVE'
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
                         : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
-                    }`}
+                      }`}
                   >
                     {license.status}
                   </span>

@@ -36,7 +36,7 @@ export default function PaymentPanel({
   onSubmitPOS,
   isSubmitting,
   isCartEmpty,
-  merchantUpiId = process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'earthleaforganics@upi',
+  merchantUpiId = process.env.NEXT_PUBLIC_MERCHANT_UPI_ID || 'Earth Leaforganics@upi',
 }: PaymentPanelProps) {
   const [isGuest, setIsGuest] = useState(true);
   const [showUpiQr, setShowUpiQr] = useState(false);
@@ -56,7 +56,7 @@ export default function PaymentPanel({
   const quickCashOptions = [100, 200, 500, 2000].filter((val) => val >= finalTotal);
 
   const upiIntentUrl = `upi://pay?pa=${encodeURIComponent(merchantUpiId)}&pn=${encodeURIComponent(
-    'Earthleaf ORGANICS PRIVATE LIMITED'
+    'Earth Leaf Organics Private Limited'
   )}&am=${finalTotal}&cu=INR&tn=POS%20Bill`;
   const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiIntentUrl)}`;
 
@@ -80,8 +80,8 @@ export default function PaymentPanel({
                 });
               }}
               className={`px-3 py-1 rounded-lg text-[11px] font-extrabold border transition-all ${isGuest
-                  ? 'bg-[#163B5C] text-white border-[#163B5C] shadow-xs'
-                  : 'bg-white text-[#64748B] border-[#E8EDF2] hover:text-[#163B5C]'
+                ? 'bg-[#163B5C] text-white border-[#163B5C] shadow-xs'
+                : 'bg-white text-[#64748B] border-[#E8EDF2] hover:text-[#163B5C]'
                 }`}
             >
               1-Click Guest
@@ -95,8 +95,8 @@ export default function PaymentPanel({
                 }
               }}
               className={`px-3 py-1 rounded-lg text-[11px] font-extrabold border transition-all ${!isGuest
-                  ? 'bg-[#163B5C] text-white border-[#163B5C] shadow-xs'
-                  : 'bg-white text-[#64748B] border-[#E8EDF2] hover:text-[#163B5C]'
+                ? 'bg-[#163B5C] text-white border-[#163B5C] shadow-xs'
+                : 'bg-white text-[#64748B] border-[#E8EDF2] hover:text-[#163B5C]'
                 }`}
             >
               Customer Info
@@ -136,8 +136,8 @@ export default function PaymentPanel({
             type="button"
             onClick={() => onUpdatePaymentMethod('CASH')}
             className={`p-3 rounded-xl border flex items-center justify-between transition-all ${paymentMethod === 'CASH'
-                ? 'border-[#ED3500] bg-[#FFF8F5] ring-2 ring-[#ED3500]/20 shadow-xs'
-                : 'border-[#E8EDF2] bg-white hover:border-[#163B5C]/20'
+              ? 'border-[#ED3500] bg-[#FFF8F5] ring-2 ring-[#ED3500]/20 shadow-xs'
+              : 'border-[#E8EDF2] bg-white hover:border-[#163B5C]/20'
               }`}
           >
             <div className="flex items-center gap-2">
@@ -151,8 +151,8 @@ export default function PaymentPanel({
             </div>
             <span
               className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${paymentMethod === 'CASH'
-                  ? 'border-[#ED3500] bg-[#ED3500]'
-                  : 'border-gray-300 bg-white'
+                ? 'border-[#ED3500] bg-[#ED3500]'
+                : 'border-gray-300 bg-white'
                 }`}
             >
               {paymentMethod === 'CASH' && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -164,8 +164,8 @@ export default function PaymentPanel({
             type="button"
             onClick={() => onUpdatePaymentMethod('UPI')}
             className={`p-3 rounded-xl border flex items-center justify-between transition-all ${paymentMethod === 'UPI'
-                ? 'border-[#ED3500] bg-[#FFF8F5] ring-2 ring-[#ED3500]/20 shadow-xs'
-                : 'border-[#E8EDF2] bg-white hover:border-[#163B5C]/20'
+              ? 'border-[#ED3500] bg-[#FFF8F5] ring-2 ring-[#ED3500]/20 shadow-xs'
+              : 'border-[#E8EDF2] bg-white hover:border-[#163B5C]/20'
               }`}
           >
             <div className="flex items-center gap-2">
@@ -179,8 +179,8 @@ export default function PaymentPanel({
             </div>
             <span
               className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${paymentMethod === 'UPI'
-                  ? 'border-[#ED3500] bg-[#ED3500]'
-                  : 'border-gray-300 bg-white'
+                ? 'border-[#ED3500] bg-[#ED3500]'
+                : 'border-gray-300 bg-white'
                 }`}
             >
               {paymentMethod === 'UPI' && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -290,8 +290,8 @@ export default function PaymentPanel({
         disabled={isCannotSubmit}
         onClick={onSubmitPOS}
         className={`w-full py-3.5 rounded-2xl font-extrabold text-xs uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 ${isCannotSubmit
-            ? 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none'
-            : 'bg-[#ED3500] hover:bg-[#D02E00] text-white shadow-[#ED3500]/25'
+          ? 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none'
+          : 'bg-[#ED3500] hover:bg-[#D02E00] text-white shadow-[#ED3500]/25'
           }`}
       >
         {isSubmitting ? (
