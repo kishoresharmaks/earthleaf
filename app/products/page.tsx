@@ -621,7 +621,7 @@ ${productUrl}
   const dynamicCategoryList = ['All', ...categories.map((c) => c.name)];
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#F4FBF7] text-[#064E3B]">
+    <div className="min-h-screen flex flex-col justify-between bg-[#F4FBF7] text-[#064E3B] pb-28 sm:pb-24">
       {/* Top Banner Navigation */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D1FAE5] transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4.5rem] py-2 sm:h-20 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
@@ -843,7 +843,7 @@ ${productUrl}
                             );
                           }}
                         />
-                        <div className="absolute top-2 left-2 right-2 flex items-start justify-between pointer-events-none">
+                        <div className="absolute top-2 left-2 right-2 flex items-start justify-between pointer-events-none z-10">
                           <div className="flex flex-col gap-1 pointer-events-auto">
                             {isHighlighted && (
                               <span className="px-2 py-0.5 rounded-md bg-[#10B981] text-white text-[9px] sm:text-[10px] font-black uppercase tracking-wide shadow-sm animate-pulse">
@@ -859,29 +859,35 @@ ${productUrl}
                               <CheckCircle2 className="w-3 h-3 text-[#10B981]" /> Organic
                             </span>
                           </div>
-                          <a
-                            href={getWhatsAppProductShareLink(product, activeVariant)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="pointer-events-auto p-1.5 rounded-full bg-white/90 hover:bg-[#10B981] text-[#10B981] hover:text-white shadow-md backdrop-blur-xs transition-all flex items-center justify-center"
-                            title={`Share ${product.name} on WhatsApp`}
-                            aria-label={`Share ${product.name} on WhatsApp`}
-                          >
-                            <MessageCircle className="w-3.5 h-3.5" />
-                          </a>
+                          <div className="flex items-center gap-1.5 pointer-events-auto">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedProduct(product);
+                              }}
+                              className="p-1.5 rounded-full bg-white/90 hover:bg-[#059669] hover:text-white text-[#064E3B] shadow-md backdrop-blur-xs transition-all flex items-center justify-center border border-[#D1FAE5]"
+                              title={`Quick View ${product.name}`}
+                              aria-label={`Quick View ${product.name}`}
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                            </button>
+                            <a
+                              href={getWhatsAppProductShareLink(product, activeVariant)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-1.5 rounded-full bg-white/90 hover:bg-[#10B981] text-[#10B981] hover:text-white shadow-md backdrop-blur-xs transition-all flex items-center justify-center border border-[#D1FAE5]"
+                              title={`Share ${product.name} on WhatsApp`}
+                              aria-label={`Share ${product.name} on WhatsApp`}
+                            >
+                              <MessageCircle className="w-3.5 h-3.5" />
+                            </a>
+                          </div>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedProduct(product);
-                          }}
-                          className="absolute bottom-2 right-2 z-10 p-2 rounded-full bg-white/90 hover:bg-[#059669] hover:text-white text-[#064E3B] transition-all shadow-md backdrop-blur-xs flex items-center justify-center border border-[#D1FAE5]"
-                          title="Quick View Details"
-                        >
-                          <Eye className="w-4 h-4" />
-                        </button>
+                        <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[#064E3B] text-[9px] sm:text-[10px] font-black uppercase tracking-wider border border-[#D1FAE5] shadow-2xs max-w-[calc(100%-1rem)] truncate z-10 pointer-events-none">
+                          {product.category || 'Organic'}
+                        </span>
                       </div>
 
                       <div className="p-3 sm:p-5 space-y-1.5">

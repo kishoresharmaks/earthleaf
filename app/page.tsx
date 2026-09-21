@@ -232,7 +232,7 @@ export default function MoringaLandingPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#F4FBF7] text-[#064E3B] font-sans antialiased">
+    <div className="min-h-screen flex flex-col justify-between bg-[#F4FBF7] text-[#064E3B] font-sans antialiased pb-28 sm:pb-24">
       {/* Main Header / Navigation */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D1FAE5] transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4.5rem] py-2 sm:h-20 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
@@ -731,24 +731,24 @@ export default function MoringaLandingPage() {
                               }}
                             />
                             {displayDiscount > 0 && (
-                              <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#059669] to-[#047857] text-white text-[9px] font-black uppercase tracking-wider shadow-md">
+                              <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#059669] to-[#047857] text-white text-[9px] font-black uppercase tracking-wider shadow-md z-10">
                                 {displayDiscount}% OFF
                               </span>
                             )}
-                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[#064E3B] text-[9px] font-black uppercase tracking-wider border border-[#D1FAE5] shadow-2xs max-w-[80%] truncate">
-                              {product.category || 'Organic'}
-                            </span>
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setSelectedProduct(product);
                               }}
-                              className="absolute bottom-2 right-2 z-10 p-2 rounded-full bg-white/95 hover:bg-[#059669] hover:text-white text-[#064E3B] transition-all shadow-md backdrop-blur-xs flex items-center justify-center border border-[#D1FAE5] hover:scale-110"
+                              className="absolute top-2 right-2 z-10 p-2 rounded-full bg-white/95 hover:bg-[#059669] hover:text-white text-[#064E3B] transition-all shadow-md backdrop-blur-xs flex items-center justify-center border border-[#D1FAE5] hover:scale-110"
                               title="Quick View Details"
                             >
                               <Eye className="w-3.5 h-3.5" />
                             </button>
+                            <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[#064E3B] text-[9px] font-black uppercase tracking-wider border border-[#D1FAE5] shadow-2xs max-w-[calc(100%-1rem)] truncate z-10 pointer-events-none">
+                              {product.category || 'Organic'}
+                            </span>
                           </div>
 
                           {/* Info & Description */}
