@@ -149,7 +149,7 @@ export default function PartyModal({
               <label className="text-xs font-bold text-[#163B5C] uppercase">GSTIN (Optional)</label>
               <input
                 type="text"
-                placeholder="37BODPS6965N1ZY"
+                placeholder="e.g. 33AAAAA0000A1Z5"
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value.toUpperCase())}
                 className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500] uppercase"
@@ -161,7 +161,7 @@ export default function PartyModal({
             <label className="text-xs font-bold text-[#163B5C] uppercase">Email Address (Optional)</label>
             <input
               type="email"
-              placeholder="vendor@Earth Leaforganics.com"
+              placeholder="e.g. contact@business.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500]"

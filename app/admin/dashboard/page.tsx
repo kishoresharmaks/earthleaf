@@ -2412,7 +2412,7 @@ export default function AdminDashboard() {
 
       {/* Footer */}
       <footer className="bg-white border-t border-[#E8EDF2] py-6 px-4 text-center text-xs text-[#64748B]">
-        Admin Portal — Earth Leaf Organics Management System | GSTIN: 37BODPS6965N1ZY
+        Admin Portal — {process.env.NEXT_PUBLIC_COMPANY_NAME || 'Enterprise'} Management System{process.env.NEXT_PUBLIC_COMPANY_GSTIN ? ` | GSTIN: ${process.env.NEXT_PUBLIC_COMPANY_GSTIN}` : ''}
       </footer>
     </div>
   );

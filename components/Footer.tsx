@@ -8,6 +8,10 @@ import { WhatsAppEnquiryModal } from './WhatsAppEnquiryModal';
 
 export default function Footer() {
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
+  const companyName = process.env.NEXT_PUBLIC_COMPANY_NAME || 'Earth Leaf Organics';
+  const companyAddress = process.env.NEXT_PUBLIC_COMPANY_ADDRESS || '';
+  const companyGstin = process.env.NEXT_PUBLIC_COMPANY_GSTIN || '';
+  const companyPhone = process.env.NEXT_PUBLIC_COMPANY_PHONE || '6303801082';
 
   return (
     <footer className="bg-[#FFFFFF] border-t border-[#D1FAE5] pt-12 pb-8 px-4 sm:px-6 lg:px-8 mt-16">
@@ -65,11 +69,9 @@ export default function Footer() {
               <MapPin className="w-4 h-4 text-[#059669]" /> Registered Office Address
             </h4>
             <p className="text-xs text-[#047857] leading-relaxed">
-              <strong className="text-[#064E3B] block font-semibold">Earth Leaf Organics </strong>
-              Door No:17-465E, Nehru Nagar,<br />
-              Beside Ganesh Temple, Madanapalle-517325,<br />
-              Annamaiah district, Andhra Pradesh<br />
-              <strong className="text-[#064E3B] font-semibold">GSTIN: 37BODPS6965N1ZY</strong>
+              <strong className="text-[#064E3B] block font-semibold">{companyName}</strong>
+              {companyAddress && <>{companyAddress}<br /></>}
+              {companyGstin && <strong className="text-[#064E3B] font-semibold">GSTIN: {companyGstin}</strong>}
             </p>
             <a
               href="https://share.google/pDzaNRt1ksGZ7e1uF"
@@ -94,7 +96,7 @@ export default function Footer() {
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#064E3B] hover:text-[#059669] font-bold text-xs border border-[#25D366]/30 transition-all cursor-pointer shadow-2xs"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
-                <span>WhatsApp Us: +91 63038 01082</span>
+                <span>WhatsApp Us: +91 {companyPhone}</span>
               </button>
               <p className="text-[11px] text-[#047857]">
                 Online UPI Payment Gateway & Cash on Delivery Available Nationwide.
@@ -105,11 +107,15 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-[#D1FAE5] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#047857]">
           <div>
-            <strong className="text-[#064E3B]">Earth Leaf Organics </strong> © {new Date().getFullYear()}. All Rights Reserved.
+            <strong className="text-[#064E3B]">{companyName}</strong> © {new Date().getFullYear()}. All Rights Reserved.
           </div>
           <div className="flex items-center gap-4 flex-wrap">
-            <span className="font-semibold text-[#064E3B]">GSTIN: 37BODPS6965N1ZY</span>
-            <span>•</span>
+            {companyGstin && (
+              <>
+                <span className="font-semibold text-[#064E3B]">GSTIN: {companyGstin}</span>
+                <span>•</span>
+              </>
+            )}
             <Link href="/moringa-powder-benefits" className="hover:text-[#059669] font-semibold text-[#064E3B] transition-colors">
               Moringa Benefits Guide
             </Link>

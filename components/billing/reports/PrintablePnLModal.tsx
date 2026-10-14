@@ -170,26 +170,44 @@ export default function PrintablePnLModal({
             {/* 1. Header Section (Matching Sales/Invoice PDF Header) */}
             <div className="pdf-print-flex flex justify-between items-start border-b-2 border-[#8F8DF5] pb-4">
               <div className="space-y-0.5 text-xs text-left">
-                <h1 className="font-extrabold text-xl text-slate-900 uppercase tracking-tight">
-                  {company.name}
-                </h1>
+                {company.name && (
+                  <h1 className="font-extrabold text-xl text-slate-900 uppercase tracking-tight">
+                    {company.name}
+                  </h1>
+                )}
                 {company.owner && <p className="font-semibold text-slate-700">{company.owner}</p>}
-                <p className="text-[11px] text-slate-600 max-w-md leading-tight">{company.address}</p>
-                <p className="text-[10px] text-slate-600">
-                  <strong>FSSAI :</strong> {company.fssai} &nbsp;|&nbsp; <strong>IEC :</strong> {company.iec}
-                </p>
-                <p className="text-[10px] text-slate-600">
-                  <strong>Manufacturing :</strong> {company.manufacturing}
-                </p>
-                <p className="text-[10px] font-bold text-slate-700 uppercase tracking-wider mt-1">
-                  {company.certifications}
-                </p>
-                <p className="text-[11px] text-slate-600">
-                  <strong>Phone no.:</strong> {company.phone} | <strong>Email:</strong> {company.email}
-                </p>
-                <p className="text-[11px] text-slate-700">
-                  <strong>GSTIN:</strong> {company.gstin} | <strong>State:</strong> {company.state}
-                </p>
+                {company.address && <p className="text-[11px] text-slate-600 max-w-md leading-tight">{company.address}</p>}
+                {(company.fssai || company.iec) && (
+                  <p className="text-[10px] text-slate-600">
+                    {company.fssai && <span><strong>FSSAI :</strong> {company.fssai}</span>}
+                    {company.fssai && company.iec && <span> &nbsp;|&nbsp; </span>}
+                    {company.iec && <span><strong>IEC :</strong> {company.iec}</span>}
+                  </p>
+                )}
+                {company.manufacturing && (
+                  <p className="text-[10px] text-slate-600">
+                    <strong>Manufacturing :</strong> {company.manufacturing}
+                  </p>
+                )}
+                {company.certifications && (
+                  <p className="text-[10px] font-bold text-slate-700 uppercase tracking-wider mt-1">
+                    {company.certifications}
+                  </p>
+                )}
+                {(company.phone || company.email) && (
+                  <p className="text-[11px] text-slate-600">
+                    {company.phone && <span><strong>Phone no.:</strong> {company.phone}</span>}
+                    {company.phone && company.email && <span> | </span>}
+                    {company.email && <span><strong>Email:</strong> {company.email}</span>}
+                  </p>
+                )}
+                {(company.gstin || company.state) && (
+                  <p className="text-[11px] text-slate-700">
+                    {company.gstin && <span><strong>GSTIN:</strong> {company.gstin}</span>}
+                    {company.gstin && company.state && <span> | </span>}
+                    {company.state && <span><strong>State:</strong> {company.state}</span>}
+                  </p>
+                )}
               </div>
 
               <div className="text-right flex-shrink-0">
@@ -216,7 +234,7 @@ export default function PrintablePnLModal({
               </div>
               <div className="text-right text-xs text-slate-500">
                 <div>Statement Generated: <strong>{new Date().toLocaleDateString('en-IN')}</strong></div>
-                <div>System: <strong>{company.name} Enterprise Accounting</strong></div>
+                <div>System: <strong>{company.name ? `${company.name} Enterprise Accounting` : 'Enterprise Accounting'}</strong></div>
               </div>
             </div>
 
@@ -395,7 +413,7 @@ export default function PrintablePnLModal({
             {/* 6. Footer Signoff */}
             <div className="mt-8 pt-4 border-t border-slate-300 flex justify-between items-end text-xs text-slate-600">
               <div>
-                <p className="font-semibold text-slate-800">{company.name} | GSTIN: {company.gstin}</p>
+                <p className="font-semibold text-slate-800">{company.name}{company.gstin ? ` | GSTIN: ${company.gstin}` : ''}</p>
                 <p className="text-[10px] text-slate-500">This is an official computer-generated financial report statement.</p>
               </div>
               <div className="text-right space-y-6">

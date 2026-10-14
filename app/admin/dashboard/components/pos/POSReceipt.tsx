@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Printer, MessageCircle, CheckCircle2, RefreshCw, X } from 'lucide-react';
+import { getCompanyConfig } from '@/lib/companyConfig';
 
 interface POSReceiptProps {
   order: any;
@@ -11,6 +12,7 @@ interface POSReceiptProps {
 
 export default function POSReceipt({ order, onClose, onNewSale }: POSReceiptProps) {
   if (!order) return null;
+  const company = getCompanyConfig();
 
   const handlePrint = () => {
     window.print();
@@ -25,7 +27,7 @@ export default function POSReceipt({ order, onClose, onNewSale }: POSReceiptProp
       ? order.items.map((it: any) => `• ${it.name}${it.variantName ? ` (${it.variantName})` : ''} x ${it.quantity} = ₹${(it.price * it.quantity).toLocaleString('en-IN')}`).join('\n')
       : '';
 
-    const text = `🌿 *Earth Leaf Organics *
+    const text = `🌿 *${company.name || 'Earth Leaf Organics'}*
 🧾 *TAX INVOICE / POS RECEIPT*
 
 📄 *Invoice No:* ${order.invoiceNumber || order.orderId}
@@ -121,11 +123,19 @@ Visit: https://earthleaforganics.com`;
         <div className="p-6 space-y-4 font-mono text-xs text-black" id="pos-thermal-receipt">
           {/* Header Branding */}
           <div className="text-center space-y-1 pb-3 border-b border-dashed border-gray-300">
-            <h2 className="font-bold text-sm uppercase tracking-tight">Earth Leaf Organics </h2>
-            <p className="text-[10px] text-gray-600 leading-tight">
-              Door No:17-465E, Nehru Nagar, Beside Ganesh Temple, Madanapalle-517325, Annamaiah district, Andhra Pradesh
-            </p>
-            <p className="text-[10px] text-gray-600">GSTIN: 37BODPS6965N1ZY | Phone: +91 63038 01082</p>
+            {company.name && <h2 className="font-bold text-sm uppercase tracking-tight">{company.name}</h2>}
+            {company.address && (
+              <p className="text-[10px] text-gray-600 leading-tight">
+                {company.address}
+              </p>
+            )}
+            {(company.gstin || company.phone) && (
+              <p className="text-[10px] text-gray-600">
+                {company.gstin && <span>GSTIN: {company.gstin}</span>}
+                {company.gstin && company.phone && <span> | </span>}
+                {company.phone && <span>Phone: {company.phone}</span>}
+              </p>
+            )}
             <span className="inline-block mt-1 px-2 py-0.5 rounded bg-gray-100 font-bold text-[10px] uppercase">
               POS TAX INVOICE
             </span>
@@ -221,8 +231,8 @@ Visit: https://earthleaforganics.com`;
 
           {/* Footer note */}
           <div className="text-center text-[10px] text-gray-500 pt-2 border-t border-dashed border-gray-300">
-            <p>Thank you for shopping with Earth Leaf Organics!</p>
-            <p>100% Pure Organic & Certified Produce | GSTIN: 37BODPS6965N1ZY</p>
+            <p>Thank you for shopping with {company.name || 'us'}!</p>
+            <p>{company.certifications || '100% Pure Organic & Certified Produce'}{company.gstin ? ` | GSTIN: ${company.gstin}` : ''}</p>
           </div>
         </div>
 

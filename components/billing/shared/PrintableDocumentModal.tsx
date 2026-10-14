@@ -219,32 +219,44 @@ export default function PrintableDocumentModal({
             <div className="pdf-print-flex flex justify-between items-start border-b-2 border-[#8F8DF5] pb-4">
               {/* Left Column: Company Details (Loaded from ENV) */}
               <div className="space-y-0.5 text-xs text-left">
-                <h1 className="font-extrabold text-xl text-slate-900 uppercase tracking-tight">
-                  {company.name}
-                </h1>
+                {company.name && (
+                  <h1 className="font-extrabold text-xl text-slate-900 uppercase tracking-tight">
+                    {company.name}
+                  </h1>
+                )}
                 {company.owner && <p className="font-semibold text-slate-700">{company.owner}</p>}
-                <p className="text-[11px] text-slate-600 max-w-md leading-tight">{company.address}</p>
-                <p className="text-[10px] text-slate-600">
-                  <strong>FSSAI :</strong> {company.fssai} &nbsp;|&nbsp; <strong>IEC :</strong> {company.iec}
-                </p>
-                <p className="text-[10px] text-slate-600">
-                  <strong>Manufacturing :</strong> {company.manufacturing}
-                </p>
-                <p className="text-[10px] font-bold text-slate-700 uppercase tracking-wider mt-1">
-                  {company.certifications}
-                </p>
-                <p className="text-[11px] text-slate-600">
-                  <strong>Phone no.:</strong> {company.phone}
-                </p>
-                <p className="text-[11px] text-slate-600">
-                  <strong>Email:</strong> {company.email}
-                </p>
-                <p className="text-[11px] text-slate-700">
-                  <strong>GSTIN:</strong> {company.gstin}
-                </p>
-                <p className="text-[11px] text-slate-700">
-                  <strong>State:</strong> {company.state}
-                </p>
+                {company.address && <p className="text-[11px] text-slate-600 max-w-md leading-tight">{company.address}</p>}
+                {(company.fssai || company.iec) && (
+                  <p className="text-[10px] text-slate-600">
+                    {company.fssai && <span><strong>FSSAI :</strong> {company.fssai}</span>}
+                    {company.fssai && company.iec && <span> &nbsp;|&nbsp; </span>}
+                    {company.iec && <span><strong>IEC :</strong> {company.iec}</span>}
+                  </p>
+                )}
+                {company.manufacturing && (
+                  <p className="text-[10px] text-slate-600">
+                    <strong>Manufacturing :</strong> {company.manufacturing}
+                  </p>
+                )}
+                {company.certifications && (
+                  <p className="text-[10px] font-bold text-slate-700 uppercase tracking-wider mt-1">
+                    {company.certifications}
+                  </p>
+                )}
+                {(company.phone || company.email) && (
+                  <p className="text-[11px] text-slate-600">
+                    {company.phone && <span><strong>Phone no.:</strong> {company.phone}</span>}
+                    {company.phone && company.email && <span> | </span>}
+                    {company.email && <span><strong>Email:</strong> {company.email}</span>}
+                  </p>
+                )}
+                {(company.gstin || company.state) && (
+                  <p className="text-[11px] text-slate-700">
+                    {company.gstin && <span><strong>GSTIN:</strong> {company.gstin}</span>}
+                    {company.gstin && company.state && <span> | </span>}
+                    {company.state && <span><strong>State:</strong> {company.state}</span>}
+                  </p>
+                )}
               </div>
 
               {/* Right Column: Company Logo */}
@@ -323,12 +335,12 @@ export default function PrintableDocumentModal({
                         <tr key={idx} className="hover:bg-slate-50/50">
                           <td className="py-2.5 px-3 border border-slate-200 text-slate-500 font-medium">{idx + 1}</td>
                           <td className="py-2.5 px-3 border border-slate-200 font-bold text-slate-800">
-                            {item.name || item.productName || 'Organic Product Item'}
+                            {item.name || item.productName || 'Item'}
                             {item.variantName && (
                               <span className="block text-[10px] text-slate-500 font-normal">({item.variantName})</span>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 border border-slate-200 text-center text-slate-600 font-mono">{item.hsnCode || '08041030'}</td>
+                          <td className="py-2.5 px-3 border border-slate-200 text-center text-slate-600 font-mono">{item.hsnCode || '-'}</td>
                           <td className="py-2.5 px-3 border border-slate-200 text-center font-bold text-slate-800">{qty}</td>
                           <td className="py-2.5 px-3 border border-slate-200 text-center text-slate-600">{item.unit || 'Kg'}</td>
                           <td className="py-2.5 px-3 border border-slate-200 text-right text-slate-700">₹{unitPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td>
