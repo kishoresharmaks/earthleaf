@@ -34,6 +34,9 @@ import {
   Lock,
   ShieldCheck,
   Sparkles,
+  Eye,
+  EyeOff,
+  RotateCcw,
 } from 'lucide-react';
 import POSCounter from './components/pos/POSCounter';
 import SubscriptionTab from '@/components/licensing/SubscriptionTab';
@@ -222,6 +225,21 @@ export default function AdminDashboard() {
   const [settingsSuccess, setSettingsSuccess] = useState('');
   const [settingsError, setSettingsError] = useState('');
 
+  // Admin Password Change & Reset State
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  });
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [isSubmittingPassword, setIsSubmittingPassword] = useState(false);
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
+  const [passwordSuccess, setPasswordSuccess] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+
+
   // Fetch License & Subscription Status
   const fetchLicenseStatus = async () => {
     try {
@@ -363,6 +381,96 @@ export default function AdminDashboard() {
       setSettingsError(err.message || 'Server error updating payment settings');
     } finally {
       setIsSubmittingSettings(false);
+    }
+  };
+
+  
+  // Handle Admin Password Change
+  const handleSavePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordSuccess('');
+    setPasswordError('');
+
+    if (!passwordForm.currentPassword) {
+      setPasswordError('Please enter your current password.');
+      return;
+    }
+    if (!passwordForm.newPassword) {
+      setPasswordError('Please enter a new password.');
+      return;
+    }
+    if (passwordForm.newPassword.length < 6) {
+      setPasswordError('New password must be at least 6 characters long.');
+      return;
+    }
+    if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+      setPasswordError('New password and confirm password do not match.');
+      return;
+    }
+    if (passwordForm.newPassword === passwordForm.currentPassword) {
+      setPasswordError('New password must be different from current password.');
+      return;
+    }
+
+    try {
+      setIsSubmittingPassword(true);
+      const res = await fetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(passwordForm),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPasswordSuccess(data.message || 'Admin password updated successfully!');
+        setPasswordForm({
+          currentPassword: '',
+          newPassword: '',
+          confirmPassword: '',
+        });
+        setTimeout(() => setPasswordSuccess(''), 5000);
+      } else {
+        setPasswordError(data.message || 'Failed to update admin password.');
+      }
+    } catch (err: any) {
+      setPasswordError(err.message || 'Error updating password. Please try again.');
+    } finally {
+      setIsSubmittingPassword(false);
+    }
+  };
+
+  // Handle Admin Password Reset to Default (.env)
+  const handleResetPasswordToDefault = async () => {
+    setPasswordSuccess('');
+    setPasswordError('');
+
+    const currentPass = window.prompt(
+      'Enter your current admin password to reset back to default (.env) credentials:'
+    );
+    if (!currentPass) return;
+
+    try {
+      setIsResettingPassword(true);
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: currentPass }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setPasswordSuccess(data.message || 'Password reset to default successfully!');
+        setPasswordForm({
+          currentPassword: '',
+          newPassword: '',
+          confirmPassword: '',
+        });
+        setTimeout(() => setPasswordSuccess(''), 5000);
+      } else {
+        setPasswordError(data.message || 'Failed to reset password.');
+      }
+    } catch (err: any) {
+      setPasswordError(err.message || 'Error resetting password.');
+    } finally {
+      setIsResettingPassword(false);
     }
   };
 
@@ -1985,6 +2093,150 @@ export default function AdminDashboard() {
                 </button>
               </form>
             </div>
+
+            {/* Admin Password Change & Reset Settings Card */}
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8EDF2] shadow-sm max-w-3xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E8EDF2] mb-6 gap-4">
+                <div>
+                  <h2 className="text-xl font-extrabold text-[#163B5C] flex items-center gap-2">
+                    <Lock className="w-6 h-6 text-[#ED3500]" /> Admin Password & Security
+                  </h2>
+                  <p className="text-xs text-[#64748B] mt-1">
+                    Update or reset your master admin password used to log in and unlock sensitive modules (POS & Billing).
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleResetPasswordToDefault}
+                  disabled={isResettingPassword}
+                  className="px-3.5 py-2 rounded-xl bg-[#FFF8F5] border border-[#ED3500]/30 text-[#ED3500] hover:bg-[#ED3500]/10 text-xs font-bold flex items-center gap-1.5 transition-colors self-start sm:self-auto shadow-2xs"
+                  title="Reset custom password back to .env default credentials"
+                >
+                  <RotateCcw className={`w-3.5 h-3.5 ${isResettingPassword ? 'animate-spin' : ''}`} />
+                  Reset to Default (.env)
+                </button>
+              </div>
+
+              {passwordSuccess && (
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>{passwordSuccess}</span>
+                </div>
+              )}
+
+              {passwordError && (
+                <div className="mb-6 p-4 rounded-2xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold">
+                  {passwordError}
+                </div>
+              )}
+
+              <form onSubmit={handleSavePassword} className="space-y-4">
+                {/* Current Password */}
+                <div className="space-y-1.5">
+                  <label className="text-xs font-extrabold text-[#163B5C]">
+                    Current Admin Password <span className="text-[#ED3500]">*</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showCurrentPassword ? 'text' : 'password'}
+                      required
+                      placeholder="Enter current admin password"
+                      value={passwordForm.currentPassword}
+                      onChange={(e) =>
+                        setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
+                      }
+                      className="w-full pl-4 pr-11 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] outline-hidden"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#163B5C] p-1"
+                      title={showCurrentPassword ? 'Hide password' : 'Show password'}
+                    >
+                      {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* New Password & Confirm Password */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-extrabold text-[#163B5C]">
+                      New Admin Password <span className="text-[#ED3500]">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type={showNewPassword ? 'text' : 'password'}
+                        required
+                        placeholder="Minimum 6 characters"
+                        value={passwordForm.newPassword}
+                        onChange={(e) =>
+                          setPasswordForm({ ...passwordForm, newPassword: e.target.value })
+                        }
+                        className="w-full pl-4 pr-11 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] outline-hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewPassword(!showNewPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#163B5C] p-1"
+                        title={showNewPassword ? 'Hide password' : 'Show password'}
+                      >
+                        {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                    <p className="text-[10px] text-[#64748B]">
+                      Choose a secure password of at least 6 characters.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-extrabold text-[#163B5C]">
+                      Confirm New Password <span className="text-[#ED3500]">*</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        required
+                        placeholder="Re-enter new password"
+                        value={passwordForm.confirmPassword}
+                        onChange={(e) =>
+                          setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })
+                        }
+                        className="w-full pl-4 pr-11 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] outline-hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#163B5C] p-1"
+                        title={showConfirmPassword ? 'Hide password' : 'Show password'}
+                      >
+                        {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+                    <p className="text-[10px] text-[#64748B]">
+                      Must match the new password.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmittingPassword}
+                    className="w-full py-3.5 rounded-2xl bg-[#ED3500] hover:bg-[#D02E00] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#ED3500]/25 transition-all flex items-center justify-center gap-2"
+                  >
+                    {isSubmittingPassword ? (
+                      <RefreshCw className="w-5 h-5 animate-spin" />
+                    ) : (
+                      <>
+                        <ShieldCheck className="w-4 h-4" /> Change Admin Password
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+
           </div>
         )}
 

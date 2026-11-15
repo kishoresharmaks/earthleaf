@@ -21,9 +21,17 @@ export function verifyAdminToken(token?: string | null): boolean {
   }
 }
 
-export function isAuthenticatedAdmin(req: NextRequest): boolean {
-  const adminToken = req.cookies.get('admin_token')?.value;
-  return verifyAdminToken(adminToken);
+export function isAuthenticatedAdmin(req: NextRequest | Request): boolean {
+  if ('cookies' in req && typeof (req as NextRequest).cookies?.get === 'function') {
+    const adminToken = (req as NextRequest).cookies.get('admin_token')?.value;
+    if (adminToken && verifyAdminToken(adminToken)) return true;
+  }
+  const cookieHeader = req.headers.get('cookie') || '';
+  const match = cookieHeader.match(/(?:^|;\s*)admin_token=([^;]+)/);
+  if (match && match[1]) {
+    return verifyAdminToken(decodeURIComponent(match[1]));
+  }
+  return false;
 }
 
 export function unauthenticatedResponse() {

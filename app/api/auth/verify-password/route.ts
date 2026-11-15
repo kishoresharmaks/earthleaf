@@ -1,11 +1,19 @@
 import { NextResponse } from 'next/server';
+import { verifyAdminPassword } from '@/lib/adminPassword';
 
 export async function POST(request: Request) {
   try {
     const { password } = await request.json();
-    const ADMIN_PASS = process.env.ADMIN_PASSWORD || '6303801082V@';
 
-    if (password === ADMIN_PASS) {
+    if (!password) {
+      return NextResponse.json(
+        { success: false, message: 'Password is required' },
+        { status: 400 }
+      );
+    }
+
+    const isValid = await verifyAdminPassword(password);
+    if (isValid) {
       return NextResponse.json({ success: true, message: 'Password verified' });
     }
 

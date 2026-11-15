@@ -5,13 +5,16 @@ import Settings from '@/models/Settings';
 export async function GET() {
   try {
     await connectToDatabase();
-    let settings = await Settings.findOne({ key: 'global' }).lean();
+    let settings = await Settings.findOne({ key: 'global' }).select('-adminPasswordHash').lean();
     if (!settings) {
       const created = await Settings.create({ key: 'global', enableUPI: true, enableCOD: true });
       settings = created.toObject();
     }
+    const safeSettings = { ...settings };
+    delete (safeSettings as any).adminPasswordHash;
+
     return NextResponse.json(
-      { success: true, data: settings },
+      { success: true, data: safeSettings },
       {
         headers: {
           'Cache-Control': 'no-store, max-age=0',
@@ -42,7 +45,10 @@ export async function POST(request: Request) {
       { new: true, upsert: true }
     );
 
-    return NextResponse.json({ success: true, data: settings });
+    const safeSettings = settings ? (settings.toObject() as any) : {};
+    delete safeSettings.adminPasswordHash;
+
+    return NextResponse.json({ success: true, data: safeSettings });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, message: error.message || 'Failed to update settings' },
