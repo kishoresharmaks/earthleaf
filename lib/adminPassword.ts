@@ -31,9 +31,10 @@ export async function verifyAdminPassword(password: string): Promise<boolean> {
     console.error('Error querying adminPasswordHash from DB, checking ENV fallback:', error);
   }
 
-  // Fallback to environment variable or project default
-  const envPass = process.env.ADMIN_PASSWORD || '6303801082V@';
-  return Boolean(envPass && password === envPass);
+  // Fallback to environment variable (fail closed if unconfigured)
+  const envPass = process.env.ADMIN_PASSWORD;
+  if (!envPass) return false;
+  return password === envPass;
 }
 
 /**

@@ -1,15 +1,24 @@
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import connectToDatabase from '@/lib/db';
 import Order from '@/models/Order';
+import { isAuthenticatedAdmin, unauthenticatedResponse } from '@/lib/authCheck';
 import { captureServerEvent, captureServerException } from '@/lib/posthog-server';
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isAuthenticatedAdmin(request)) return unauthenticatedResponse();
+
+  let orderIdForLog = '';
   try {
     await connectToDatabase();
-    const { id } = params;
+    const { id } = await params;
+    orderIdForLog = id;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json({ success: false, message: 'Invalid order ID' }, { status: 400 });
+    }
     const body = await request.json();
 
     const existingOrder = await Order.findById(id);
@@ -77,7 +86,7 @@ export async function PATCH(
       data: updatedOrder,
     });
   } catch (error: any) {
-    await captureServerException(request, error, `order:${params.id}`);
+    await captureServerException(request, error, `order:${orderIdForLog}`);
     return NextResponse.json(
       { success: false, message: error.message || 'Failed to update order' },
       { status: 500 }

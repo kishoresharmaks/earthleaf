@@ -1,14 +1,19 @@
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import connectToDatabase from '@/lib/db';
 import Product from '@/models/Product';
+import { isAuthenticatedAdmin, unauthenticatedResponse } from '@/lib/authCheck';
 
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await connectToDatabase();
-    const { id } = params;
+    const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json({ success: false, message: 'Invalid product ID' }, { status: 400 });
+    }
     const product = await Product.findById(id).lean();
     if (!product) {
       return NextResponse.json(
@@ -27,11 +32,16 @@ export async function GET(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isAuthenticatedAdmin(request)) return unauthenticatedResponse();
+
   try {
     await connectToDatabase();
-    const { id } = params;
+    const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json({ success: false, message: 'Invalid product ID' }, { status: 400 });
+    }
 
     const deletedProduct = await Product.findByIdAndDelete(id);
     if (!deletedProduct) {
@@ -56,18 +66,33 @@ export async function DELETE(
 
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!isAuthenticatedAdmin(request)) return unauthenticatedResponse();
+
   try {
     await connectToDatabase();
-    const { id } = params;
+    const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json({ success: false, message: 'Invalid product ID' }, { status: 400 });
+    }
     const body = await request.json();
 
-    if (body.mrp && body.price) {
-      body.discount = Math.round(((body.mrp - body.price) / body.mrp) * 100);
+    const updateFields: Record<string, any> = {};
+    const allowedFields = ['name', 'description', 'image', 'mrp', 'price', 'quantity', 'gst', 'category', 'variants'];
+    for (const field of allowedFields) {
+      if (body[field] !== undefined) {
+        updateFields[field] = body[field];
+      }
     }
 
-    const updatedProduct = await Product.findByIdAndUpdate(id, body, {
+    if (updateFields.mrp !== undefined && updateFields.price !== undefined) {
+      const mrp = Number(updateFields.mrp);
+      const price = Number(updateFields.price);
+      updateFields.discount = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+    }
+
+    const updatedProduct = await Product.findByIdAndUpdate(id, { $set: updateFields }, {
       new: true,
       runValidators: true,
     });

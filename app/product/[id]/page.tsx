@@ -4,13 +4,14 @@ import Product from '@/models/Product';
 import ProductClientRedirect from './ProductClientRedirect';
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
+    const { id } = await params;
     await connectToDatabase();
-    const product = await Product.findById(params.id).lean();
+    const product = await Product.findById(id).lean();
     if (!product) {
       return {
         title: 'Product Not Found — Earth Leaf Organics ',
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         title: `${product.name} | Earth Leaf Organics`,
         description,
-        url: `https://earthleaforganics.com/product/${params.id}`,
+        url: `https://earthleaforganics.com/product/${id}`,
         siteName: 'Earth Leaf Organics ',
         images: product.image
           ? [
@@ -58,6 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function ProductPage({ params }: Props) {
-  return <ProductClientRedirect id={params.id} />;
+export default async function ProductPage({ params }: Props) {
+  const { id } = await params;
+  return <ProductClientRedirect id={id} />;
 }

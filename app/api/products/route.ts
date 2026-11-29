@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/db';
 import Product from '@/models/Product';
+import { isAuthenticatedAdmin, unauthenticatedResponse } from '@/lib/authCheck';
 import { captureServerEvent, captureServerException } from '@/lib/posthog-server';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 export async function GET(request: Request) {
   try {
@@ -15,16 +20,18 @@ export async function GET(request: Request) {
 
     let filter: any = {};
     if (query) {
+      const escapedQuery = escapeRegex(query);
       filter.$or = [
-        { name: { $regex: query, $options: 'i' } },
-        { description: { $regex: query, $options: 'i' } },
+        { name: { $regex: escapedQuery, $options: 'i' } },
+        { description: { $regex: escapedQuery, $options: 'i' } },
       ];
     }
     if (category && category !== 'All') {
+      const escapedCat = escapeRegex(category);
       filter.$or = [
-        { category: { $regex: `^${category}$`, $options: 'i' } },
-        { category: { $regex: category, $options: 'i' } },
-        { name: { $regex: category, $options: 'i' } },
+        { category: { $regex: `^${escapedCat}$`, $options: 'i' } },
+        { category: { $regex: escapedCat, $options: 'i' } },
+        { name: { $regex: escapedCat, $options: 'i' } },
       ];
     }
 
@@ -55,6 +62,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!isAuthenticatedAdmin(request)) return unauthenticatedResponse();
+
   try {
     await connectToDatabase();
     const body = await request.json();

@@ -167,7 +167,7 @@ export default function ProductsCatalogPage() {
 
   const fetchPaymentSettings = async () => {
     try {
-      const res = await fetch('/api/settings');
+      const res = await fetch(`/api/settings?t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
       if (data.success && data.data) {
         const settings = {
@@ -195,6 +195,24 @@ export default function ProductsCatalogPage() {
     fetchBanners();
     fetchPaymentSettings();
   }, []);
+
+  useEffect(() => {
+    if (isCheckoutOpen) {
+      fetchPaymentSettings();
+    }
+  }, [isCheckoutOpen]);
+
+  useEffect(() => {
+    setCheckoutForm((prev) => {
+      if (!paymentSettings.enableCOD && prev.paymentMethod === 'COD' && paymentSettings.enableUPI) {
+        return { ...prev, paymentMethod: 'UPI' };
+      }
+      if (!paymentSettings.enableUPI && prev.paymentMethod === 'UPI' && paymentSettings.enableCOD) {
+        return { ...prev, paymentMethod: 'COD' };
+      }
+      return prev;
+    });
+  }, [paymentSettings.enableCOD, paymentSettings.enableUPI]);
 
   useEffect(() => {
     if (banners.length <= 1) return;
@@ -489,13 +507,22 @@ export default function ProductsCatalogPage() {
     setFormError('');
 
     if (
-      !checkoutForm.customerName ||
-      !checkoutForm.customerPhone ||
-      !checkoutForm.customerEmail ||
-      !checkoutForm.shippingAddress ||
-      !checkoutForm.pincode
+      !checkoutForm.customerName.trim() ||
+      !checkoutForm.customerPhone.trim() ||
+      !checkoutForm.shippingAddress.trim() ||
+      !checkoutForm.pincode.trim()
     ) {
       setFormError('Please fill in all required customer details.');
+      return;
+    }
+
+    if (!/^\d{10}$/.test(checkoutForm.customerPhone.trim())) {
+      setFormError('Please enter a valid 10-digit mobile phone number.');
+      return;
+    }
+
+    if (!/^\d{6}$/.test(checkoutForm.pincode.trim())) {
+      setFormError('Please enter a valid 6-digit delivery pincode.');
       return;
     }
 
@@ -1379,34 +1406,50 @@ ${productUrl}
               {/* Payment Method Selector */}
               <div className="space-y-3">
                 <label className="text-xs font-bold text-[#064E3B]">Payment Option</label>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'UPI' })}
-                    className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'UPI'
-                      ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
-                      : 'bg-white border-[#D1FAE5]'
-                      }`}
+                {!paymentSettings.enableUPI && !paymentSettings.enableCOD ? (
+                  <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+                    Checkout is temporarily unavailable because all payment methods are disabled by store administration.
+                  </div>
+                ) : (
+                  <div
+                    className={`grid gap-3 ${
+                      paymentSettings.enableUPI && paymentSettings.enableCOD
+                        ? 'grid-cols-1 sm:grid-cols-2'
+                        : 'grid-cols-1'
+                    }`}
                   >
-                    <span className="font-extrabold text-xs text-[#064E3B] block">Online UPI / GPay / PhonePe</span>
-                    <span className="text-[10px] text-[#047857]/80">Instant Order Confirmation</span>
-                  </button>
+                    {paymentSettings.enableUPI && (
+                      <button
+                        type="button"
+                        onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'UPI' })}
+                        className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'UPI'
+                          ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
+                          : 'bg-white border-[#D1FAE5]'
+                          }`}
+                      >
+                        <span className="font-extrabold text-xs text-[#064E3B] block">Online UPI / GPay / PhonePe</span>
+                        <span className="text-[10px] text-[#047857]/80">Instant Order Confirmation</span>
+                      </button>
+                    )}
 
-                  <button
-                    type="button"
-                    onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'COD' })}
-                    className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'COD'
-                      ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
-                      : 'bg-white border-[#D1FAE5]'
-                      }`}
-                  >
-                    <span className="font-extrabold text-xs text-[#064E3B] block">Cash on Delivery (COD)</span>
-                    <span className="text-[10px] text-[#047857]/80">Pay Upon Home Delivery</span>
-                  </button>
-                </div>
+                    {paymentSettings.enableCOD && (
+                      <button
+                        type="button"
+                        onClick={() => setCheckoutForm({ ...checkoutForm, paymentMethod: 'COD' })}
+                        className={`p-4 rounded-2xl border text-left space-y-1 transition-all ${checkoutForm.paymentMethod === 'COD'
+                          ? 'bg-[#ECFDF5] border-[#059669] ring-2 ring-[#059669]/20'
+                          : 'bg-white border-[#D1FAE5]'
+                          }`}
+                      >
+                        <span className="font-extrabold text-xs text-[#064E3B] block">Cash on Delivery (COD)</span>
+                        <span className="text-[10px] text-[#047857]/80">Pay Upon Home Delivery</span>
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {checkoutForm.paymentMethod === 'UPI' && (
+              {checkoutForm.paymentMethod === 'UPI' && paymentSettings.enableUPI && (
                 <div className="p-5 rounded-3xl bg-[#ECFDF5] border border-[#A7F3D0] space-y-4 animate-fadeIn">
                   <div className="flex items-center justify-between border-b border-[#A7F3D0] pb-3">
                     <div className="flex items-center gap-2">
@@ -1510,7 +1553,7 @@ ${productUrl}
 
                 <button
                   type="submit"
-                  disabled={submittingOrder}
+                  disabled={submittingOrder || (!paymentSettings.enableUPI && !paymentSettings.enableCOD)}
                   className="px-8 py-4 rounded-2xl bg-[#059669] hover:bg-[#047857] text-white font-black text-xs uppercase tracking-wider shadow-xl shadow-[#059669]/30 disabled:opacity-50"
                 >
                   {submittingOrder ? 'Processing Order...' : 'Place Order Now'}

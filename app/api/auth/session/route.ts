@@ -4,7 +4,7 @@ import { verifyAdminToken } from '@/lib/authCheck';
 
 export async function GET() {
   try {
-    const cookieStore = cookies();
+    const cookieStore = await cookies();
     const token = cookieStore.get('admin_token')?.value;
 
     if (verifyAdminToken(token)) {

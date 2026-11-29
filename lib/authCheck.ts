@@ -1,22 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'earth_leaf_jwt_secret_key_2026';
+function getJwtSecret(): string {
+  if (process.env.JWT_SECRET && process.env.JWT_SECRET.length >= 16) {
+    return process.env.JWT_SECRET;
+  }
+  const g = globalThis as unknown as { __earthLeafJwtSecret?: string };
+  if (!g.__earthLeafJwtSecret) {
+    console.warn('SECURITY WARNING: JWT_SECRET is not set in environment; using ephemeral process secret.');
+    g.__earthLeafJwtSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return g.__earthLeafJwtSecret;
+}
 
 export function signAdminToken(username: string = 'admin'): string {
-  return jwt.sign({ role: 'admin', user: username }, JWT_SECRET, {
+  return jwt.sign({ role: 'admin', user: username }, getJwtSecret(), {
     expiresIn: '1d',
   });
 }
 
 export function verifyAdminToken(token?: string | null): boolean {
   if (!token) return false;
-  if (token === 'logged_in_admin_session_key') return true;
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as any;
-    return Boolean(decoded && (decoded.role === 'admin' || decoded.user));
-  } catch (err) {
+    const decoded = jwt.verify(token, getJwtSecret()) as any;
+    return Boolean(decoded && decoded.role === 'admin' && decoded.user);
+  } catch {
     return false;
   }
 }

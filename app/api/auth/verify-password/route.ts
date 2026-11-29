@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
 import { verifyAdminPassword } from '@/lib/adminPassword';
+import { isAuthenticatedAdmin, unauthenticatedResponse } from '@/lib/authCheck';
 
 export async function POST(request: Request) {
+  if (!isAuthenticatedAdmin(request)) return unauthenticatedResponse();
+
   try {
     const { password } = await request.json();
 

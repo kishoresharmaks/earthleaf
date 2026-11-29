@@ -3,10 +3,9 @@ import type { NextRequest } from 'next/server';
 
 function isTokenValidFormat(token?: string): boolean {
   if (!token) return false;
-  if (token === 'logged_in_admin_session_key') return true;
-  // JWT tokens contain 3 dot-separated base64 segments
+  // JWT tokens contain 3 non-empty dot-separated base64url segments
   const parts = token.split('.');
-  return parts.length === 3 && parts[0].length > 0 && parts[1].length > 0;
+  return parts.length === 3 && parts[0].length > 0 && parts[1].length > 0 && parts[2].length > 0;
 }
 
 export function middleware(request: NextRequest) {
