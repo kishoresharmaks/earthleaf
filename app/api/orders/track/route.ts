@@ -24,6 +24,7 @@ export async function GET(request: Request) {
 
     // Use exact case-insensitive match to prevent wildcard regex enumeration of all orders
     const orders = await Order.find({
+      isDeleted: { $ne: true },
       $or: [
         { customerPhone: cleanQuery },
         { customerEmail: { $regex: `^${escaped}$`, $options: 'i' } },

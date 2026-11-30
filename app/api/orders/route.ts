@@ -13,7 +13,7 @@ export async function GET(request: Request) {
 
   try {
     await connectToDatabase();
-    const orders = await Order.find({}).sort({ createdAt: -1 }).lean();
+    const orders = await Order.find({ isDeleted: { $ne: true } }).sort({ createdAt: -1 }).lean();
     return NextResponse.json({ success: true, count: orders.length, data: orders });
   } catch (error: any) {
     return NextResponse.json(

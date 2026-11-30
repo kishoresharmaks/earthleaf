@@ -78,13 +78,19 @@ export const mergeCompanyProfile = (
 export const setClientCachedCompanyConfig = (profile: Partial<CompanyConfig>) => {
   const env = getEnvCompanyConfig();
   const current = inMemoryConfig || getCompanyConfig();
-  const merged: CompanyConfig = {
+  const mergedObj: Record<string, string> = {
     ...env,
     ...current,
-    ...Object.fromEntries(
-      Object.entries(profile).filter(([, v]) => v !== undefined && v !== null && v !== '')
-    ),
   };
+  if (profile && typeof profile === 'object') {
+    for (const [key, val] of Object.entries(profile)) {
+      if (val === undefined || val === null) continue;
+      if (typeof val === 'string') {
+        mergedObj[key] = val.trim() !== '' ? val.trim() : ((env as unknown as Record<string, string>)[key] ?? '');
+      }
+    }
+  }
+  const merged = mergedObj as unknown as CompanyConfig;
   inMemoryConfig = merged;
 
   if (typeof window !== 'undefined') {

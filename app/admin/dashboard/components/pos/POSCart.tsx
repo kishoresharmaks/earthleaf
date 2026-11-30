@@ -7,6 +7,7 @@ export interface POSCartItem {
   productId: string;
   name: string;
   variantName?: string;
+  hsnCode?: string;
   price: number;
   quantity: number;
   gst: number;

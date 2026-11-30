@@ -112,6 +112,7 @@ export default function POSCounter({
             productId: product._id,
             name: product.name,
             variantName: vName,
+            hsnCode: product.hsnCode || '',
             price: vPrice,
             quantity: 1,
             gst: product.gst !== undefined ? product.gst : 0,
