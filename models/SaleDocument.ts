@@ -4,6 +4,7 @@ export interface ISaleDocItem {
   productId: string;
   name: string;
   variantName?: string;
+  hsnCode?: string;
   price: number;
   quantity: number;
   gst: number;
@@ -20,6 +21,10 @@ export interface ISaleDocument extends Document {
   customerPhone: string;
   customerEmail?: string;
   billingAddress?: string;
+  shippingAddress?: string;
+  gstin?: string;
+  state?: string;
+  stateCode?: string;
   items: ISaleDocItem[];
   subtotal: number;
   totalGst: number;
@@ -34,6 +39,23 @@ export interface ISaleDocument extends Document {
   status: 'Draft' | 'Active' | 'Converted' | 'Completed' | 'Cancelled';
   convertedToDocId?: string;
   notes?: string;
+  revisionNumber?: number;
+  isRevised?: boolean;
+  revisedAt?: Date;
+  revisionReason?: string;
+  revisionHistory?: Array<{
+    revisionNumber: number;
+    revisedAt: Date;
+    grandTotal: number;
+    subtotal: number;
+    totalGst: number;
+    itemsCount: number;
+    reason?: string;
+    items?: ISaleDocItem[];
+  }>;
+  isDeleted?: boolean;
+  deletedAt?: Date;
+  deletionReason?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,6 +64,7 @@ const SaleDocItemSchema = new Schema({
   productId: { type: String, required: true },
   name: { type: String, required: true },
   variantName: { type: String, default: '' },
+  hsnCode: { type: String, trim: true, default: '' },
   price: { type: Number, required: true },
   quantity: { type: Number, required: true, min: 1 },
   gst: { type: Number, default: 0 },
@@ -64,6 +87,10 @@ const SaleDocumentSchema: Schema = new Schema(
     customerPhone: { type: String, required: true, trim: true },
     customerEmail: { type: String, default: '', trim: true },
     billingAddress: { type: String, default: '' },
+    shippingAddress: { type: String, default: '' },
+    gstin: { type: String, default: '', uppercase: true, trim: true },
+    state: { type: String, default: '' },
+    stateCode: { type: String, default: '' },
     items: [SaleDocItemSchema],
     subtotal: { type: Number, required: true },
     totalGst: { type: Number, required: true },
@@ -90,12 +117,32 @@ const SaleDocumentSchema: Schema = new Schema(
     },
     convertedToDocId: { type: String, default: '' },
     notes: { type: String, default: '' },
+    revisionNumber: { type: Number, default: 0 },
+    isRevised: { type: Boolean, default: false },
+    revisedAt: { type: Date },
+    revisionReason: { type: String, default: '' },
+    revisionHistory: [
+      {
+        revisionNumber: { type: Number, required: true },
+        revisedAt: { type: Date, default: Date.now },
+        grandTotal: { type: Number, required: true },
+        subtotal: { type: Number, required: true },
+        totalGst: { type: Number, required: true },
+        itemsCount: { type: Number, required: true },
+        reason: { type: String, default: '' },
+        items: [SaleDocItemSchema],
+      },
+    ],
+    isDeleted: { type: Boolean, default: false, index: true },
+    deletedAt: { type: Date },
+    deletionReason: { type: String, default: '' },
   },
   { timestamps: true }
 );
 
 SaleDocumentSchema.index({ createdAt: -1 });
 SaleDocumentSchema.index({ docType: 1, createdAt: -1 });
+SaleDocumentSchema.index({ isDeleted: 1, createdAt: -1 });
 
 const SaleDocument: Model<ISaleDocument> =
   mongoose.models.SaleDocument || mongoose.model<ISaleDocument>('SaleDocument', SaleDocumentSchema);

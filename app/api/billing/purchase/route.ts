@@ -6,6 +6,7 @@ import Party from '@/models/Party';
 import PaymentTransaction from '@/models/PaymentTransaction';
 import { generateDocPrefix, generateNextDocNumber } from '@/lib/billingUtils';
 import { isAuthenticatedAdmin, unauthenticatedResponse } from '@/lib/authCheck';
+import { matchStateAndCode } from '@/lib/gstStateCodes';
 import { captureServerEvent, captureServerException } from '@/lib/posthog-server';
 
 export async function GET(req: NextRequest) {
@@ -18,7 +19,44 @@ export async function GET(req: NextRequest) {
     const filter: any = {};
     if (docType) filter.docType = docType;
 
-    const docs = await PurchaseDocument.find(filter).sort({ createdAt: -1 }).lean();
+    const rawDocs = await PurchaseDocument.find(filter).sort({ createdAt: -1 }).lean();
+
+    const allParties = await Party.find({}).lean();
+    const partyMapById = new Map<string, any>();
+    const partyMapByPhone = new Map<string, any>();
+    for (const p of allParties) {
+      partyMapById.set(String(p._id), p);
+      if (p.phone) {
+        const digits = String(p.phone).replace(/\D/g, '');
+        if (digits) {
+          partyMapByPhone.set(digits, p);
+          if (digits.length === 10) partyMapByPhone.set(`91${digits}`, p);
+          if (digits.length === 12 && digits.startsWith('91')) partyMapByPhone.set(digits.slice(2), p);
+        }
+      }
+    }
+
+    const docs = rawDocs.map((d: any) => {
+      const cleanPhone = String(d.vendorPhone || '').replace(/\D/g, '');
+      const matched =
+        (d.vendorId ? partyMapById.get(String(d.vendorId)) : null) ||
+        (cleanPhone ? partyMapByPhone.get(cleanPhone) : null);
+
+      const vendorAddress = d.vendorAddress || matched?.address || '';
+      const vendorGstin = d.vendorGstin || matched?.gstin || '';
+      const rawState = d.vendorState || matched?.state || '';
+      const stateObj = matchStateAndCode(rawState, vendorGstin);
+
+      return {
+        ...d,
+        vendorAddress,
+        vendorGstin,
+        vendorState: stateObj.formatted,
+        vendorStateCode: stateObj.code,
+        vendorId: d.vendorId || (matched ? String(matched._id) : ''),
+      };
+    });
+
     return NextResponse.json({ success: true, data: docs });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
@@ -40,13 +78,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Generate unique Document Number with collision safety
     const prefix = generateDocPrefix(docType);
     const docNumber = await generateNextDocNumber(PurchaseDocument, prefix);
 
-    // 2. Perform Stock Adjustments with inventory field quantity
     if (docType === 'PURCHASE_BILL') {
-      // Inward Stock: Add stock
       for (const item of items) {
         if (item.variantName) {
           await Product.updateOne(
@@ -66,7 +101,6 @@ export async function POST(req: NextRequest) {
         });
       }
     } else if (docType === 'PURCHASE_RETURN') {
-      // Return to vendor: Deduct stock
       for (const item of items) {
         if (item.variantName) {
           await Product.updateOne(
@@ -87,25 +121,56 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 3. Compute Totals
-    const subtotal = items.reduce((s: number, i: any) => s + (i.lineSubtotal || i.purchasePrice * i.quantity), 0);
-    const totalGst = items.reduce((s: number, i: any) => s + (i.lineGst || 0), 0);
-    const grandTotal = items.reduce((s: number, i: any) => s + (i.lineTotal || i.purchasePrice * i.quantity), 0);
+    const subtotal = items.reduce((s: number, i: any) => s + (i.lineSubtotal ?? i.purchasePrice * i.quantity), 0);
+    const totalGst = items.reduce((s: number, i: any) => s + (i.lineGst ?? 0), 0);
+    const grandTotal = items.reduce((s: number, i: any) => s + (i.lineTotal ?? i.purchasePrice * i.quantity), 0);
     const balanceAmount = Math.max(0, grandTotal - Number(paidAmount || 0));
     const paymentStatus = Number(paidAmount || 0) >= grandTotal ? 'Paid' : Number(paidAmount || 0) > 0 ? 'Partial' : 'Pending';
 
-    // 4. Create Purchase Document with rollback safety
+    const processedItems = items.map((i: any) => ({
+      ...i,
+      hsnCode: i.hsnCode ? String(i.hsnCode).trim() : '',
+    }));
+
+    let vendorAddress = body.vendorAddress || '';
+    let vendorGstin = body.vendorGstin || '';
+    let vendorState = body.vendorState || '';
+
+    let matchedVendor: any = null;
+    if (body.vendorId) {
+      matchedVendor = await Party.findById(body.vendorId).lean();
+    }
+    if (!matchedVendor && vendorPhone) {
+      const cleanPhone = String(vendorPhone).replace(/\D/g, '');
+      matchedVendor = await Party.findOne({
+        $or: [{ phone: vendorPhone }, { phone: cleanPhone }],
+      }).lean();
+    }
+
+    if (matchedVendor) {
+      if (!vendorAddress && matchedVendor.address) vendorAddress = matchedVendor.address;
+      if (!vendorGstin && matchedVendor.gstin) vendorGstin = matchedVendor.gstin;
+      if (!vendorState && matchedVendor.state) vendorState = matchedVendor.state;
+    }
+
+    const stateObj = matchStateAndCode(vendorState, vendorGstin);
+    vendorState = stateObj.formatted;
+    const vendorStateCode = stateObj.code;
+    const resolvedVendorId = body.vendorId || (matchedVendor ? String(matchedVendor._id) : '');
+
     let newDoc: any;
     try {
       newDoc = await PurchaseDocument.create({
         docType,
         docNumber,
-        vendorId: body.vendorId || '',
+        vendorId: resolvedVendorId,
         vendorName,
         vendorPhone,
-        vendorGstin: body.vendorGstin || '',
-        vendorAddress: body.vendorAddress || '',
-        items,
+        vendorGstin,
+        vendorAddress,
+        vendorState,
+        vendorStateCode,
+        items: processedItems,
         subtotal,
         totalGst,
         grandTotal,
@@ -117,7 +182,6 @@ export async function POST(req: NextRequest) {
         notes: body.notes || '',
       });
     } catch (createErr: any) {
-      // Rollback stock changes if creation failed
       if (docType === 'PURCHASE_BILL') {
         for (const roll of adjustedItems) {
           if (roll.variantName) {
@@ -150,25 +214,23 @@ export async function POST(req: NextRequest) {
       throw createErr;
     }
 
-    // 5. Update Vendor Balance ONLY for PURCHASE_BILL and PURCHASE_RETURN (skip PURCHASE_ORDER)
-    if (body.vendorId && (docType === 'PURCHASE_BILL' || docType === 'PURCHASE_RETURN')) {
+    if (resolvedVendorId && (docType === 'PURCHASE_BILL' || docType === 'PURCHASE_RETURN')) {
       const balanceChange = docType === 'PURCHASE_RETURN' ? grandTotal : -balanceAmount;
-      await Party.findByIdAndUpdate(body.vendorId, { $inc: { currentBalance: balanceChange } });
+      await Party.findByIdAndUpdate(resolvedVendorId, { $inc: { currentBalance: balanceChange } });
     }
 
-    // 6. Record authoritative PaymentTransaction if purchase bill created with payout
     if (docType === 'PURCHASE_BILL' && Number(paidAmount || 0) > 0) {
       try {
         await PaymentTransaction.create({
           paymentType: 'PAYMENT_OUT',
-          partyId: body.vendorId || '',
+          partyId: resolvedVendorId,
           partyName: vendorName,
           partyPhone: vendorPhone,
           amount: Number(paidAmount),
           paymentMode: body.paymentMethod || 'CASH',
           referenceNo: body.referenceNo || 'INITIAL_BILL_PAYMENT',
           docId: String(newDoc._id),
-          docNumber: docNumber,
+          docNumber,
           notes: `Initial payout for Purchase Bill #${docNumber}`,
         });
       } catch (payErr) {
@@ -205,11 +267,9 @@ export async function PUT(req: NextRequest) {
         return NextResponse.json({ success: false, message: 'PO document not found.' }, { status: 404 });
       }
 
-      // Generate unique PURCHASE_BILL number
       const prefix = generateDocPrefix('PURCHASE_BILL');
       const billNumber = await generateNextDocNumber(PurchaseDocument, prefix);
 
-      // Add inward stock for new purchase bill using quantity field
       for (const item of poDoc.items) {
         if (item.variantName) {
           await Product.updateOne(
@@ -232,6 +292,8 @@ export async function PUT(req: NextRequest) {
         vendorPhone: poDoc.vendorPhone,
         vendorGstin: poDoc.vendorGstin,
         vendorAddress: poDoc.vendorAddress,
+        vendorState: poDoc.vendorState,
+        vendorStateCode: poDoc.vendorStateCode,
         items: poDoc.items,
         subtotal: poDoc.subtotal,
         totalGst: poDoc.totalGst,
@@ -243,14 +305,12 @@ export async function PUT(req: NextRequest) {
         notes: `Converted from PO #${poDoc.docNumber}`,
       });
 
-      // Update vendor balance when PO is converted into a finalized purchase bill
       if (poDoc.vendorId) {
         await Party.findByIdAndUpdate(poDoc.vendorId, {
           $inc: { currentBalance: -billDoc.balanceAmount },
         });
       }
 
-      // Mark PO as Converted
       poDoc.status = 'Converted';
       poDoc.convertedToDocId = String(billDoc._id);
       await poDoc.save();
@@ -263,4 +323,3 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }
 }
-

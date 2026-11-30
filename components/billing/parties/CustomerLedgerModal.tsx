@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { X, RefreshCw, ShoppingBag, Receipt, Printer, Phone, Mail, MapPin, ExternalLink, Calendar, CheckCircle2, Clock } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { X, RefreshCw, ShoppingBag, Printer, Phone, Mail, MapPin, Building2 } from 'lucide-react';
 import PrintableDocumentModal from '../shared/PrintableDocumentModal';
 import POSReceipt from '@/app/admin/dashboard/components/pos/POSReceipt';
+import { matchStateAndCode } from '@/lib/gstStateCodes';
 
 interface CustomerLedgerModalProps {
   party: any;
@@ -16,10 +17,10 @@ export default function CustomerLedgerModal({ party, onClose }: CustomerLedgerMo
   const [selectedDoc, setSelectedDoc] = useState<any>(null);
   const [selectedPosOrder, setSelectedPosOrder] = useState<any>(null);
 
-  const fetchCustomerHistory = async () => {
+  const fetchCustomerHistory = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await fetch(`/api/billing/parties/history?phone=${encodeURIComponent(party.phone)}&partyId=${party._id || ''}`);
+      const res = await fetch(`/api/billing/parties/history?phone=${encodeURIComponent(party?.phone || '')}&partyId=${party?._id || ''}`);
       const data = await res.json();
       if (data.success) {
         setTransactions(data.data);
@@ -29,11 +30,11 @@ export default function CustomerLedgerModal({ party, onClose }: CustomerLedgerMo
     } finally {
       setLoading(false);
     }
-  };
+  }, [party]);
 
   useEffect(() => {
     fetchCustomerHistory();
-  }, [party]);
+  }, [fetchCustomerHistory]);
 
   const handlePrintItem = (tx: any) => {
     if (tx.type === 'POS_SALE') {
@@ -98,6 +99,16 @@ export default function CustomerLedgerModal({ party, onClose }: CustomerLedgerMo
                     <MapPin className="w-3.5 h-3.5 text-emerald-500" /> {party.address}
                   </span>
                 )}
+                {party.gstin && (
+                  <span className="flex items-center gap-1 font-semibold text-slate-700">
+                    <Building2 className="w-3.5 h-3.5 text-indigo-500" /> GSTIN: {party.gstin}
+                  </span>
+                )}
+                {party.state && (
+                  <span className="flex items-center gap-1 font-medium text-slate-600">
+                    State: {matchStateAndCode(party.state, party.gstin).formatted} (Code: {matchStateAndCode(party.state, party.gstin).code})
+                  </span>
+                )}
               </div>
             </div>
 
@@ -158,7 +169,14 @@ export default function CustomerLedgerModal({ party, onClose }: CustomerLedgerMo
                     {transactions.map((tx) => (
                       <tr key={tx.id} className="hover:bg-slate-50">
                         <td className="p-3">
-                          <div className="font-bold text-[#163B5C]">{tx.docNumber}</div>
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <span className="font-bold text-[#163B5C]">{tx.docNumber}</span>
+                            {(tx.rawDoc?.isRevised || (tx.rawDoc?.revisionNumber && tx.rawDoc.revisionNumber > 0)) && (
+                              <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase bg-purple-100 text-purple-800 border border-purple-200">
+                                Rev {tx.rawDoc.revisionNumber || 1}
+                              </span>
+                            )}
+                          </div>
                           <div className="text-[10px] text-gray-400 font-medium">
                             {new Date(tx.date).toLocaleDateString('en-IN')} {new Date(tx.date).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                           </div>

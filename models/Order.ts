@@ -4,6 +4,7 @@ export interface IOrderItem {
   productId: string;
   name: string;
   variantName?: string;
+  hsnCode?: string;
   price: number;
   quantity: number;
   gst: number;
@@ -34,6 +35,13 @@ export interface IOrder extends Document {
   cashierName?: string;
   cashierId?: string;
   status: 'Pending' | 'Processing' | 'Completed' | 'Cancelled';
+  revisionNumber?: number;
+  isRevised?: boolean;
+  revisedAt?: Date;
+  revisionReason?: string;
+  isDeleted?: boolean;
+  deletedAt?: Date;
+  deletionReason?: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,6 +50,7 @@ const OrderItemSchema = new Schema({
   productId: { type: String, required: true },
   name: { type: String, required: true },
   variantName: { type: String, default: '' },
+  hsnCode: { type: String, trim: true, default: '' },
   price: { type: Number, required: true },
   quantity: { type: Number, required: true, min: 1 },
   gst: { type: Number, required: true },
@@ -90,12 +99,20 @@ const OrderSchema: Schema = new Schema(
       enum: ['Pending', 'Processing', 'Completed', 'Cancelled'],
       default: 'Pending',
     },
+    revisionNumber: { type: Number, default: 0 },
+    isRevised: { type: Boolean, default: false },
+    revisedAt: { type: Date },
+    revisionReason: { type: String, default: '' },
+    isDeleted: { type: Boolean, default: false, index: true },
+    deletedAt: { type: Date },
+    deletionReason: { type: String, default: '' },
   },
   { timestamps: true }
 );
 
 OrderSchema.index({ createdAt: -1 });
 OrderSchema.index({ orderType: 1, createdAt: -1 });
+OrderSchema.index({ isDeleted: 1, createdAt: -1 });
 
 const Order: Model<IOrder> =
   mongoose.models.Order || mongoose.model<IOrder>('Order', OrderSchema);

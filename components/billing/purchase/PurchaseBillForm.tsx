@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Trash2, CheckCircle2, UserPlus, X } from 'lucide-react';
 import PartyModal from '../shared/PartyModal';
+import { DEFAULT_COMPANY_STATE, INDIAN_GST_STATES, matchStateAndCode } from '@/lib/gstStateCodes';
 
 interface PurchaseBillFormProps {
   docType: 'PURCHASE_BILL' | 'PURCHASE_ORDER' | 'PURCHASE_RETURN';
@@ -23,6 +24,18 @@ export default function PurchaseBillForm({
   const [vendorPhone, setVendorPhone] = useState('9876543210');
   const [vendorGstin, setVendorGstin] = useState('');
   const [vendorAddress, setVendorAddress] = useState('');
+  const [vendorState, setVendorState] = useState(DEFAULT_COMPANY_STATE);
+
+  const handleGstinChange = (val: string) => {
+    const upper = val.toUpperCase().trim();
+    setVendorGstin(upper);
+    if (upper.length >= 2) {
+      const resolved = matchStateAndCode('', upper);
+      if (resolved) {
+        setVendorState(resolved.formatted);
+      }
+    }
+  };
 
   const [items, setItems] = useState<any[]>([]);
   const [paidAmount, setPaidAmount] = useState('0');
@@ -33,7 +46,6 @@ export default function PurchaseBillForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  // Fetch Vendors
   useEffect(() => {
     fetch('/api/billing/parties?type=VENDOR')
       .then((res) => res.json())
@@ -53,6 +65,8 @@ export default function PurchaseBillForm({
         setVendorPhone(v.phone);
         setVendorGstin(v.gstin || '');
         setVendorAddress(v.address || '');
+        const resolved = matchStateAndCode(v.state, v.gstin);
+        setVendorState(resolved.formatted);
       }
     }
   };
@@ -62,7 +76,7 @@ export default function PurchaseBillForm({
     if (!p) return;
 
     const variant = p.variants && p.variants.length > 0 ? p.variants[0] : null;
-    const purchasePrice = variant ? Number(variant.price) * 0.7 : Number(p.price) * 0.7; // Default cost basis estimate
+    const purchasePrice = variant ? Number(variant.price) * 0.7 : Number(p.price) * 0.7;
     const gst = Number(p.gst || 0);
     const qty = 1;
 
@@ -76,6 +90,7 @@ export default function PurchaseBillForm({
         productId: p._id,
         name: p.name,
         variantName: variant ? variant.name : '',
+        hsnCode: p.hsnCode || '',
         purchasePrice,
         quantity: qty,
         gst,
@@ -121,6 +136,7 @@ export default function PurchaseBillForm({
       setIsSubmitting(true);
       setError('');
 
+      const stateResolved = matchStateAndCode(vendorState, vendorGstin);
       const res = await fetch('/api/billing/purchase', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -131,6 +147,8 @@ export default function PurchaseBillForm({
           vendorPhone,
           vendorGstin,
           vendorAddress,
+          vendorState: stateResolved.formatted,
+          vendorStateCode: stateResolved.code,
           items,
           paidAmount: Number(paidAmount || 0),
           paymentMethod,
@@ -224,6 +242,36 @@ export default function PurchaseBillForm({
                 className="px-3 py-2 rounded-xl border border-[#E8EDF2] text-xs font-semibold"
               />
             </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <input
+                type="text"
+                placeholder="Vendor Street, City, Pincode Address"
+                value={vendorAddress}
+                onChange={(e) => setVendorAddress(e.target.value)}
+                className="px-3 py-2 rounded-xl border border-[#E8EDF2] text-xs font-semibold sm:col-span-2"
+              />
+              <select
+                value={vendorState}
+                onChange={(e) => setVendorState(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-[#E8EDF2] text-xs font-semibold bg-white"
+              >
+                {INDIAN_GST_STATES.map((s) => (
+                  <option key={s.code} value={s.formatted}>
+                    {s.formatted}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="pt-2">
+              <input
+                type="text"
+                placeholder="Vendor GSTIN (Optional, e.g. 37AAAAA0000A1Z5)"
+                value={vendorGstin}
+                onChange={(e) => handleGstinChange(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-[#E8EDF2] text-xs font-semibold uppercase font-mono"
+              />
+            </div>
           </div>
 
           {/* Product Picker */}
@@ -248,7 +296,6 @@ export default function PurchaseBillForm({
               </select>
             </div>
 
-            {/* Items Table */}
             {items.length === 0 ? (
               <div className="p-8 text-center border-2 border-dashed border-[#E8EDF2] rounded-2xl text-xs text-[#64748B]">
                 No inward stock items added yet. Select a product above.
@@ -259,6 +306,7 @@ export default function PurchaseBillForm({
                   <thead>
                     <tr className="bg-[#FFFCFB] border-b border-[#E8EDF2] text-[#64748B] font-bold uppercase">
                       <th className="p-3">Product Item</th>
+                      <th className="p-3 w-28">HSN / SAC</th>
                       <th className="p-3 w-28">Cost Price (₹)</th>
                       <th className="p-3 w-20">Inward Qty</th>
                       <th className="p-3 w-24">Input GST %</th>
@@ -277,7 +325,17 @@ export default function PurchaseBillForm({
                         </td>
                         <td className="p-3">
                           <input
+                            type="text"
+                            placeholder="e.g. 121190"
+                            value={item.hsnCode || ''}
+                            onChange={(e) => handleUpdateItem(idx, 'hsnCode', e.target.value)}
+                            className="w-full px-2 py-1 border rounded text-xs font-semibold font-mono"
+                          />
+                        </td>
+                        <td className="p-3">
+                          <input
                             type="number"
+                            step="any"
                             value={item.purchasePrice}
                             onChange={(e) => handleUpdateItem(idx, 'purchasePrice', e.target.value)}
                             className="w-full px-2 py-1 border rounded text-xs font-semibold"
@@ -300,7 +358,9 @@ export default function PurchaseBillForm({
                           >
                             <option value="0">0%</option>
                             <option value="5">5%</option>
+                            <option value="12">12%</option>
                             <option value="18">18%</option>
+                            <option value="28">28%</option>
                           </select>
                         </td>
                         <td className="p-3 text-right font-extrabold text-[#163B5C]">
@@ -345,9 +405,21 @@ export default function PurchaseBillForm({
                 <label className="text-xs font-bold text-[#163B5C]">Paid to Vendor (₹)</label>
                 <input
                   type="number"
+                  step="any"
                   placeholder="0"
                   value={paidAmount}
                   onChange={(e) => setPaidAmount(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-[#E8EDF2] text-xs font-semibold"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-bold text-[#163B5C]">Notes / Remarks (Optional)</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Supplier invoice ref, freight remarks..."
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-[#E8EDF2] text-xs font-semibold"
                 />
               </div>
@@ -402,6 +474,9 @@ export default function PurchaseBillForm({
             setSelectedVendorId(v._id);
             setVendorName(v.name);
             setVendorPhone(v.phone);
+            setVendorGstin(v.gstin || '');
+            setVendorAddress(v.address || '');
+            if (v.state) setVendorState(matchStateAndCode(v.state, v.gstin).formatted);
           }}
         />
       )}

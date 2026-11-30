@@ -4,6 +4,7 @@ export interface IPurchaseDocItem {
   productId: string;
   name: string;
   variantName?: string;
+  hsnCode?: string;
   purchasePrice: number;
   quantity: number;
   gst: number;
@@ -20,6 +21,8 @@ export interface IPurchaseDocument extends Document {
   vendorPhone: string;
   vendorGstin?: string;
   vendorAddress?: string;
+  vendorState?: string;
+  vendorStateCode?: string;
   items: IPurchaseDocItem[];
   subtotal: number;
   totalGst: number;
@@ -40,6 +43,7 @@ const PurchaseDocItemSchema = new Schema({
   productId: { type: String, required: true },
   name: { type: String, required: true },
   variantName: { type: String, default: '' },
+  hsnCode: { type: String, trim: true, default: '' },
   purchasePrice: { type: Number, required: true },
   quantity: { type: Number, required: true, min: 1 },
   gst: { type: Number, default: 0 },
@@ -62,6 +66,8 @@ const PurchaseDocumentSchema: Schema = new Schema(
     vendorPhone: { type: String, required: true, trim: true },
     vendorGstin: { type: String, default: '', trim: true },
     vendorAddress: { type: String, default: '' },
+    vendorState: { type: String, default: '' },
+    vendorStateCode: { type: String, default: '' },
     items: [PurchaseDocItemSchema],
     subtotal: { type: Number, required: true },
     totalGst: { type: Number, required: true },

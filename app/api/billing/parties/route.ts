@@ -6,6 +6,10 @@ import SaleDocument from '@/models/SaleDocument';
 import PurchaseDocument from '@/models/PurchaseDocument';
 import PaymentTransaction from '@/models/PaymentTransaction';
 import { isAuthenticatedAdmin, unauthenticatedResponse } from '@/lib/authCheck';
+import { matchStateAndCode } from '@/lib/gstStateCodes';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function GET(req: NextRequest) {
   if (!isAuthenticatedAdmin(req)) return unauthenticatedResponse();
@@ -13,28 +17,34 @@ export async function GET(req: NextRequest) {
     await connectToDatabase();
     const { searchParams } = new URL(req.url);
     const type = searchParams.get('type');
+    const search = searchParams.get('search');
 
-    // Auto-sync real customers from Order & SaleDocument into Party collection (excluding Walk-in Guest & 0000000000)
+    // Auto-sync real customers from active Order & SaleDocument into Party collection
     try {
       const orders = await Order.find({
+        isDeleted: { $ne: true },
         customerName: { $nin: ['Walk-in Guest', '', null] },
         customerPhone: { $nin: ['0000000000', '', null] },
       }).lean();
 
       const saleDocs = await SaleDocument.find({
+        isDeleted: { $ne: true },
         customerName: { $nin: ['Walk-in Guest', '', null] },
         customerPhone: { $nin: ['0000000000', '', null] },
       }).lean();
 
-      const customerMap = new Map();
+      const customerMap = new Map<string, any>();
 
       for (const ord of orders) {
         if (ord.customerPhone && ord.customerPhone !== '0000000000' && ord.customerName !== 'Walk-in Guest') {
           const emailVal = (ord.customerEmail || '').trim();
+          const isPlaceholderEmail =
+            emailVal.toLowerCase() === 'pos@earth leaforganics.com' ||
+            emailVal.toLowerCase() === 'pos@earthleaforganics.com';
           customerMap.set(ord.customerPhone.trim(), {
             name: ord.customerName.trim(),
             phone: ord.customerPhone.trim(),
-            email: emailVal === 'pos@Earth Leaforganics.com' ? '' : emailVal,
+            email: isPlaceholderEmail ? '' : emailVal,
             address: ord.shippingAddress || '',
           });
         }
@@ -43,11 +53,18 @@ export async function GET(req: NextRequest) {
       for (const doc of saleDocs) {
         if (doc.customerPhone && doc.customerPhone !== '0000000000' && doc.customerName !== 'Walk-in Guest') {
           const emailVal = (doc.customerEmail || '').trim();
+          const isPlaceholderEmail =
+            emailVal.toLowerCase() === 'pos@earth leaforganics.com' ||
+            emailVal.toLowerCase() === 'pos@earthleaforganics.com';
+          const stateObj = matchStateAndCode((doc as any).state, (doc as any).gstin);
           customerMap.set(doc.customerPhone.trim(), {
             name: doc.customerName.trim(),
             phone: doc.customerPhone.trim(),
-            email: emailVal === 'pos@Earth Leaforganics.com' ? '' : emailVal,
+            email: isPlaceholderEmail ? '' : emailVal,
             address: doc.billingAddress || '',
+            gstin: (doc as any).gstin || '',
+            state: stateObj.formatted,
+            stateCode: stateObj.code,
           });
         }
       }
@@ -62,6 +79,9 @@ export async function GET(req: NextRequest) {
               phone: cust.phone,
               email: cust.email,
               address: cust.address,
+              gstin: cust.gstin || '',
+              state: cust.state || '',
+              stateCode: cust.stateCode || '',
               openingBalance: 0,
               currentBalance: 0,
             },
@@ -77,20 +97,42 @@ export async function GET(req: NextRequest) {
       name: { $ne: 'Walk-in Guest' },
       phone: { $ne: '0000000000' },
     };
-    if (type) {
-      query.$or = [{ partyType: type }, { partyType: 'BOTH' }];
+
+    if (type && type !== 'ALL') {
+      if (type === 'CUSTOMER') {
+        query.$or = [{ partyType: 'CUSTOMER' }, { partyType: 'BOTH' }];
+      } else if (type === 'VENDOR') {
+        query.$or = [{ partyType: 'VENDOR' }, { partyType: 'BOTH' }];
+      } else {
+        query.partyType = type;
+      }
+    }
+
+    if (search && search.trim()) {
+      const q = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const searchConditions = [
+        { name: { $regex: q, $options: 'i' } },
+        { phone: { $regex: q, $options: 'i' } },
+        { gstin: { $regex: q, $options: 'i' } },
+      ];
+      if (query.$or) {
+        query.$and = [{ $or: query.$or }, { $or: searchConditions }];
+        delete query.$or;
+      } else {
+        query.$or = searchConditions;
+      }
     }
 
     const rawParties = await Party.find(query).sort({ name: 1 }).lean();
 
-    // Recalculate exact live currentBalance for each party from SaleDocument, PurchaseDocument & unlinked Payment records
+    // Recalculate exact live currentBalance excluding soft-deleted records
     const partiesWithLiveBalance = await Promise.all(
       rawParties.map(async (party: any) => {
         let liveBalance = Number(party.openingBalance || 0);
 
-        // If Customer or Both: check SaleDocument
         if (party.partyType === 'CUSTOMER' || party.partyType === 'BOTH') {
           const saleDocs = await SaleDocument.find({
+            isDeleted: { $ne: true },
             status: { $in: ['Active', 'Completed'] },
             $or: [{ partyId: String(party._id) }, { customerPhone: party.phone }],
           }).lean();
@@ -103,7 +145,6 @@ export async function GET(req: NextRequest) {
             }
           }
 
-          // Unlinked PAYMENT_IN transactions (direct payments against customer balance without docId)
           const unlinkedPaymentsIn = await PaymentTransaction.find({
             paymentType: 'PAYMENT_IN',
             partyId: String(party._id),
@@ -115,7 +156,6 @@ export async function GET(req: NextRequest) {
           }
         }
 
-        // If Vendor or Both: check PurchaseDocument
         if (party.partyType === 'VENDOR' || party.partyType === 'BOTH') {
           const purDocs = await PurchaseDocument.find({
             status: { $in: ['Active', 'Completed'] },
@@ -124,14 +164,12 @@ export async function GET(req: NextRequest) {
 
           for (const doc of purDocs) {
             if (doc.docType === 'PURCHASE_BILL') {
-              // Negative = payables (we owe vendor)
               liveBalance -= Number(doc.balanceAmount || 0);
             } else if (doc.docType === 'PURCHASE_RETURN') {
               liveBalance += Number(doc.grandTotal || 0);
             }
           }
 
-          // Unlinked PAYMENT_OUT transactions (direct payouts to vendor without docId)
           const unlinkedPaymentsOut = await PaymentTransaction.find({
             paymentType: 'PAYMENT_OUT',
             partyId: String(party._id),
@@ -143,19 +181,26 @@ export async function GET(req: NextRequest) {
           }
         }
 
+        const stateObj = matchStateAndCode(party.state, party.gstin);
+
         return {
           ...party,
+          state: party.state || stateObj.formatted,
+          stateCode: party.stateCode || stateObj.code,
           currentBalance: liveBalance,
         };
       })
     );
 
-    return NextResponse.json({ success: true, data: partiesWithLiveBalance });
+    return NextResponse.json({
+      success: true,
+      count: partiesWithLiveBalance.length,
+      data: partiesWithLiveBalance,
+    });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }
 }
-
 
 export async function POST(req: NextRequest) {
   if (!isAuthenticatedAdmin(req)) return unauthenticatedResponse();
@@ -163,25 +208,45 @@ export async function POST(req: NextRequest) {
     await connectToDatabase();
     const body = await req.json();
 
-    if (!body.name || !body.phone) {
+    const {
+      partyType = 'CUSTOMER',
+      name,
+      phone,
+      email = '',
+      address = '',
+      gstin = '',
+      openingBalance = 0,
+    } = body;
+
+    if (!name || !name.trim() || !phone || !phone.trim()) {
       return NextResponse.json(
-        { success: false, message: 'Name and Phone are required.' },
+        { success: false, message: 'Party name and mobile phone are required.' },
         { status: 400 }
       );
     }
 
-    const party = await Party.create({
-      partyType: body.partyType || 'CUSTOMER',
-      name: body.name,
-      phone: body.phone,
-      email: body.email || '',
-      address: body.address || '',
-      gstin: body.gstin || '',
-      openingBalance: Number(body.openingBalance || 0),
-      currentBalance: Number(body.openingBalance || 0),
+    const validPartyTypes = ['CUSTOMER', 'VENDOR', 'BOTH'];
+    const resolvedPartyType = validPartyTypes.includes(partyType) ? partyType : 'CUSTOMER';
+    const numOpening = Number(openingBalance || 0);
+    const stateObj = matchStateAndCode(body.state, gstin);
+
+    const newParty = await Party.create({
+      partyType: resolvedPartyType,
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email ? String(email).trim() : '',
+      address: address ? String(address).trim() : '',
+      gstin: gstin ? String(gstin).trim().toUpperCase() : '',
+      state: stateObj.formatted,
+      stateCode: stateObj.code,
+      openingBalance: numOpening,
+      currentBalance: numOpening,
     });
 
-    return NextResponse.json({ success: true, data: party }, { status: 201 });
+    return NextResponse.json(
+      { success: true, message: 'Party created successfully.', data: newParty },
+      { status: 201 }
+    );
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }
@@ -193,35 +258,83 @@ export async function PUT(req: NextRequest) {
     await connectToDatabase();
     const body = await req.json();
 
-    if (!body.partyId) {
+    const id = body.partyId || body._id || body.id;
+    if (!id) {
       return NextResponse.json(
         { success: false, message: 'Party ID is required for editing.' },
         { status: 400 }
       );
     }
 
-    const updatedParty = await Party.findByIdAndUpdate(
-      body.partyId,
-      {
-        partyType: body.partyType || 'CUSTOMER',
-        name: body.name,
-        phone: body.phone,
-        email: body.email || '',
-        address: body.address || '',
-        gstin: body.gstin || '',
-        openingBalance: Number(body.openingBalance || 0),
-      },
-      { new: true }
-    );
-
-    if (!updatedParty) {
+    const { partyType, name, phone, email, address, gstin, openingBalance } = body;
+    if (!name || !name.trim() || !phone || !phone.trim()) {
       return NextResponse.json(
-        { success: false, message: 'Party not found.' },
-        { status: 404 }
+        { success: false, message: 'Party name and mobile phone are required.' },
+        { status: 400 }
       );
     }
 
-    return NextResponse.json({ success: true, data: updatedParty });
+    const stateObj = matchStateAndCode(body.state, gstin);
+    const updateFields: any = {
+      name: name.trim(),
+      phone: phone.trim(),
+      email: email !== undefined ? String(email).trim() : '',
+      address: address !== undefined ? String(address).trim() : '',
+      gstin: gstin !== undefined ? String(gstin).trim().toUpperCase() : '',
+      state: stateObj.formatted,
+      stateCode: stateObj.code,
+    };
+
+    if (partyType && ['CUSTOMER', 'VENDOR', 'BOTH'].includes(partyType)) {
+      updateFields.partyType = partyType;
+    }
+
+    if (openingBalance !== undefined) {
+      const numOpening = Number(openingBalance || 0);
+      updateFields.openingBalance = numOpening;
+      const current = await Party.findById(id).lean();
+      if (current) {
+        const diff = numOpening - (current.openingBalance || 0);
+        updateFields.currentBalance = (current.currentBalance || 0) + diff;
+      }
+    }
+
+    const updatedParty = await Party.findByIdAndUpdate(id, updateFields, {
+      new: true,
+      runValidators: true,
+    });
+
+    if (!updatedParty) {
+      return NextResponse.json({ success: false, message: 'Party not found.' }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Party updated successfully.',
+      data: updatedParty,
+    });
+  } catch (error: any) {
+    return NextResponse.json({ success: false, message: error.message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  if (!isAuthenticatedAdmin(req)) return unauthenticatedResponse();
+  try {
+    await connectToDatabase();
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get('id');
+
+    if (!id) {
+      return NextResponse.json({ success: false, message: 'Party ID required.' }, { status: 400 });
+    }
+
+    const deleted = await Party.findByIdAndDelete(id);
+    if (!deleted) {
+      return NextResponse.json({ success: false, message: 'Party not found.' }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, message: 'Party deleted successfully.' });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }

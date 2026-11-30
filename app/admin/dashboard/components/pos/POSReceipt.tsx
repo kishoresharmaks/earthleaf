@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Printer, MessageCircle, CheckCircle2, RefreshCw, X } from 'lucide-react';
-import { getCompanyConfig } from '@/lib/companyConfig';
+import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 
 interface POSReceiptProps {
   order: any;
@@ -11,8 +11,8 @@ interface POSReceiptProps {
 }
 
 export default function POSReceipt({ order, onClose, onNewSale }: POSReceiptProps) {
+  const company = useCompanyConfig();
   if (!order) return null;
-  const company = getCompanyConfig();
 
   const handlePrint = () => {
     window.print();
@@ -175,7 +175,7 @@ Visit: https://earthleaforganics.com`;
                 </span>
                 <span className="col-span-2 text-center">{it.quantity}</span>
                 <span className="col-span-4 text-right font-bold">
-                  ₹{(it.price * it.quantity).toLocaleString('en-IN')}
+                  ₹{(it.price * it.quantity).toLocaleString('en-IN', { minimumFractionDigits: (it.price * it.quantity) % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}
                 </span>
               </div>
             ))}
@@ -185,21 +185,21 @@ Visit: https://earthleaforganics.com`;
           <div className="space-y-1 text-xs pt-1">
             <div className="flex justify-between text-gray-600">
               <span>Subtotal:</span>
-              <span>₹{(order.subtotal || 0).toLocaleString('en-IN')}</span>
+              <span>₹{(order.subtotal || 0).toLocaleString('en-IN', { minimumFractionDigits: (order.subtotal || 0) % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}</span>
             </div>
             <div className="flex justify-between text-gray-600">
               <span>GST Tax:</span>
-              <span>₹{(order.totalGst || 0).toLocaleString('en-IN')}</span>
+              <span>₹{(order.totalGst || 0).toLocaleString('en-IN', { minimumFractionDigits: (order.totalGst || 0) % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}</span>
             </div>
             {order.discountAmount > 0 && (
               <div className="flex justify-between text-emerald-600 font-semibold">
                 <span>Discount Applied:</span>
-                <span>-₹{order.discountAmount.toLocaleString('en-IN')}</span>
+                <span>-₹{order.discountAmount.toLocaleString('en-IN', { minimumFractionDigits: order.discountAmount % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}</span>
               </div>
             )}
             <div className="flex justify-between text-sm font-bold pt-2 border-t border-black">
               <span>FINAL GRAND TOTAL:</span>
-              <span>₹{(order.totalAmount || 0).toLocaleString('en-IN')}</span>
+              <span>₹{(order.totalAmount || 0).toLocaleString('en-IN', { minimumFractionDigits: (order.totalAmount || 0) % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}</span>
             </div>
 
             {/* Payment Details */}
@@ -212,11 +212,11 @@ Visit: https://earthleaforganics.com`;
                 <>
                   <div className="flex justify-between">
                     <span>Cash Received:</span>
-                    <span>₹{(order.cashReceived || 0).toLocaleString('en-IN')}</span>
+                    <span>₹{(order.cashReceived || 0).toLocaleString('en-IN', { minimumFractionDigits: (order.cashReceived || 0) % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}</span>
                   </div>
                   <div className="flex justify-between text-emerald-700 font-bold">
                     <span>Change Returned:</span>
-                    <span>₹{(order.changeReturned || 0).toLocaleString('en-IN')}</span>
+                    <span>₹{(order.changeReturned || 0).toLocaleString('en-IN', { minimumFractionDigits: (order.changeReturned || 0) % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}</span>
                   </div>
                 </>
               )}
@@ -230,9 +230,15 @@ Visit: https://earthleaforganics.com`;
           </div>
 
           {/* Footer note */}
-          <div className="text-center text-[10px] text-gray-500 pt-2 border-t border-dashed border-gray-300">
-            <p>Thank you for shopping with {company.name || 'us'}!</p>
+          <div className="text-center text-[10px] text-gray-500 pt-2 border-t border-dashed border-gray-300 space-y-1">
+            <p className="font-semibold text-gray-700">Thank you for shopping with {company.name || 'us'}!</p>
             <p>{company.certifications || '100% Pure Organic & Certified Produce'}{company.gstin ? ` | GSTIN: ${company.gstin}` : ''}</p>
+            {company.signatureUrl && (
+              <div className="pt-2 flex flex-col items-center justify-center">
+                <img src={company.signatureUrl} alt="Signature" className="h-7 max-w-[100px] object-contain mb-0.5" />
+                <span className="text-[8px] text-gray-400 uppercase tracking-wider">Authorized Signatory</span>
+              </div>
+            )}
           </div>
         </div>
 

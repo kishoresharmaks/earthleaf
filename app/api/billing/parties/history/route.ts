@@ -21,8 +21,8 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const orderQuery: any = { status: { $ne: 'Cancelled' } };
-    const saleDocQuery: any = { status: { $ne: 'Cancelled' } };
+    const orderQuery: any = { status: { $ne: 'Cancelled' }, isDeleted: { $ne: true } };
+    const saleDocQuery: any = { status: { $ne: 'Cancelled' }, isDeleted: { $ne: true } };
     const purDocQuery: any = { status: { $ne: 'Cancelled' } };
     const paymentTxnQuery: any = {};
 

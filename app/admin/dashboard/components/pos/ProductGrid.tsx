@@ -23,6 +23,7 @@ export interface Product {
   quantity: number;
   gst: number;
   category: string;
+  hsnCode?: string;
   variants?: ProductVariant[];
   createdAt?: string;
 }

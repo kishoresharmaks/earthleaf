@@ -37,12 +37,23 @@ import {
   Eye,
   EyeOff,
   RotateCcw,
+  Building2,
+  Landmark,
+  Award,
+  PenTool,
+  FileCheck,
 } from 'lucide-react';
 import POSCounter from './components/pos/POSCounter';
 import SubscriptionTab from '@/components/licensing/SubscriptionTab';
 import GracePeriodBanner from '@/components/licensing/GracePeriodBanner';
 import LicenseActivationModal from '@/components/licensing/LicenseActivationModal';
 import { IClientLicenseState } from '@/lib/licensing/licenseTypes';
+import {
+  CompanyConfig,
+  getEnvCompanyConfig,
+  setClientCachedCompanyConfig,
+} from '@/lib/companyConfig';
+import { INDIAN_GST_STATES } from '@/lib/gstStateCodes';
 
 interface BannerItem {
   _id: string;
@@ -72,6 +83,7 @@ interface Product {
   quantity: number;
   gst: number;
   category: string;
+  hsnCode?: string;
   variants?: ProductVariant[];
   createdAt: string;
 }
@@ -188,6 +200,7 @@ export default function AdminDashboard() {
     quantity: '10',
     gst: '0',
     category: '',
+    hsnCode: '',
     variants: [] as ProductVariant[],
   });
   const [imagePreview, setImagePreview] = useState('');
@@ -224,6 +237,24 @@ export default function AdminDashboard() {
   const [isSubmittingSettings, setIsSubmittingSettings] = useState(false);
   const [settingsSuccess, setSettingsSuccess] = useState('');
   const [settingsError, setSettingsError] = useState('');
+
+  // Bill Number Settings State
+  const [invoiceSettings, setInvoiceSettings] = useState({
+    startingBillNumber: '',
+    billNumberPrefix: 'INV-',
+    useCustomStartingBillNumber: false,
+  });
+  const [nextInvoicePreview, setNextInvoicePreview] = useState('');
+  const [isSubmittingInvoiceSettings, setIsSubmittingInvoiceSettings] = useState(false);
+  const [invoiceSettingsSuccess, setInvoiceSettingsSuccess] = useState('');
+  const [invoiceSettingsError, setInvoiceSettingsError] = useState('');
+
+  // Company Profile & Document Settings State
+  const [companyProfile, setCompanyProfile] = useState<CompanyConfig>(() => getEnvCompanyConfig());
+  const [envCompanyDefaults, setEnvCompanyDefaults] = useState<Partial<CompanyConfig>>({});
+  const [isSubmittingCompany, setIsSubmittingCompany] = useState(false);
+  const [companySuccess, setCompanySuccess] = useState('');
+  const [companyError, setCompanyError] = useState('');
 
   // Admin Password Change & Reset State
   const [passwordForm, setPasswordForm] = useState({
@@ -350,11 +381,154 @@ export default function AdminDashboard() {
           enableUPI: data.data.enableUPI ?? true,
           enableCOD: data.data.enableCOD ?? true,
         });
+        setInvoiceSettings({
+          startingBillNumber:
+            data.data.startingBillNumber !== null && data.data.startingBillNumber !== undefined
+              ? String(data.data.startingBillNumber)
+              : '',
+          billNumberPrefix: data.data.billNumberPrefix ?? 'INV-',
+          useCustomStartingBillNumber: data.data.useCustomStartingBillNumber ?? false,
+        });
+        if (data.data.nextInvoiceNumber) {
+          setNextInvoicePreview(data.data.nextInvoiceNumber);
+        }
+        if (data.data.companyProfile) {
+          setCompanyProfile(data.data.companyProfile);
+          setClientCachedCompanyConfig(data.data.companyProfile);
+        }
+        if (data.data.envDefaults) {
+          setEnvCompanyDefaults(data.data.envDefaults);
+        }
       }
     } catch (err) {
       console.error('Failed to fetch settings', err);
     } finally {
       setLoadingSettings(false);
+    }
+  };
+
+  // Save Invoice Starting Bill Number Settings
+  const handleSaveInvoiceSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setInvoiceSettingsSuccess('');
+    setInvoiceSettingsError('');
+    try {
+      setIsSubmittingInvoiceSettings(true);
+      const rawNum = invoiceSettings.startingBillNumber.trim();
+      let startingNum: number | null = null;
+      if (rawNum) {
+        const parsed = parseInt(rawNum, 10);
+        if (isNaN(parsed) || parsed < 1) {
+          setInvoiceSettingsError('Please provide a valid starting number greater than 0.');
+          setIsSubmittingInvoiceSettings(false);
+          return;
+        }
+        startingNum = parsed;
+      } else if (invoiceSettings.useCustomStartingBillNumber) {
+        setInvoiceSettingsError('Please enter a starting bill number.');
+        setIsSubmittingInvoiceSettings(false);
+        return;
+      }
+
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          startingBillNumber: startingNum,
+          billNumberPrefix: invoiceSettings.billNumberPrefix.trim(),
+          useCustomStartingBillNumber: invoiceSettings.useCustomStartingBillNumber,
+          startingBillNumberPadLength: rawNum ? rawNum.length : 0,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setInvoiceSettingsSuccess('Starting bill number settings saved successfully!');
+        if (data.data?.nextInvoiceNumber) {
+          setNextInvoicePreview(data.data.nextInvoiceNumber);
+        }
+        if (data.data?.companyProfile) {
+          setCompanyProfile(data.data.companyProfile);
+          setClientCachedCompanyConfig(data.data.companyProfile);
+        }
+        if (data.data?.envDefaults) {
+          setEnvCompanyDefaults(data.data.envDefaults);
+        }
+        setTimeout(() => setInvoiceSettingsSuccess(''), 3500);
+      } else {
+        setInvoiceSettingsError(data.message || 'Failed to update invoice settings');
+      }
+    } catch (err: any) {
+      setInvoiceSettingsError(err.message || 'Server error updating invoice settings');
+    } finally {
+      setIsSubmittingInvoiceSettings(false);
+    }
+  };
+
+  // Save Company Business Profile Settings
+  const handleSaveCompanyProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCompanySuccess('');
+    setCompanyError('');
+    try {
+      setIsSubmittingCompany(true);
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ companyProfile }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        if (data.data?.companyProfile) {
+          setCompanyProfile(data.data.companyProfile);
+          setClientCachedCompanyConfig(data.data.companyProfile);
+        }
+        setCompanySuccess('Company profile & billing document settings saved successfully!');
+        setTimeout(() => setCompanySuccess(''), 4000);
+      } else {
+        setCompanyError(data.message || 'Failed to update company profile');
+      }
+    } catch (err: any) {
+      setCompanyError(err.message || 'Server error updating company profile');
+    } finally {
+      setIsSubmittingCompany(false);
+    }
+  };
+
+  // Restore Company Details from Environment (.env) Backup
+  const handleResetToEnvDefaults = () => {
+    if (
+      window.confirm(
+        'Restore company details from the environment backup? Any unsaved edits will be replaced with .env values.'
+      )
+    ) {
+      const defaultsToApply =
+        envCompanyDefaults && Object.keys(envCompanyDefaults).length > 0
+          ? envCompanyDefaults
+          : getEnvCompanyConfig();
+      setCompanyProfile((prev) => ({
+        ...prev,
+        ...defaultsToApply,
+      }));
+      setCompanySuccess(
+        'Restored company details from environment backup. Click "Save Company Profile" to persist.'
+      );
+      setTimeout(() => setCompanySuccess(''), 5000);
+    }
+  };
+
+  // Upload & compress company images (Logo, E-Sign, Certificate)
+  const handleCompanyImageUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    field: 'logoUrl' | 'signatureUrl' | 'certificateUrl',
+    maxWidth = 600
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressed = await compressImage(file, maxWidth, 0.85);
+      setCompanyProfile((prev) => ({ ...prev, [field]: compressed }));
+    } catch (err) {
+      console.error(`Failed to upload ${field}`, err);
     }
   };
 
@@ -740,6 +914,7 @@ export default function AdminDashboard() {
       price: String(product.price),
       quantity: String(product.quantity),
       gst: String(product.gst !== undefined ? product.gst : 0),
+      hsnCode: product.hsnCode || '',
       category: product.category || (categories[0]?.name ?? ''),
       variants: product.variants ? product.variants.map((v) => ({ ...v })) : [],
     });
@@ -760,6 +935,7 @@ export default function AdminDashboard() {
       quantity: '10',
       gst: '0',
       category: categories.length > 0 ? categories[0].name : '',
+      hsnCode: '',
       variants: [],
     });
     setImagePreview('');
@@ -801,6 +977,7 @@ export default function AdminDashboard() {
           price: Number(productForm.price),
           quantity: Number(productForm.quantity),
           gst: Number(productForm.gst),
+          hsnCode: productForm.hsnCode.trim(),
           category: productForm.category,
           variants: productForm.variants.map((v) => ({
             name: v.name.trim(),
@@ -1361,7 +1538,12 @@ export default function AdminDashboard() {
                             </div>
                           </td>
                           <td className="py-4 px-6 text-xs font-semibold text-[#64748B]">
-                            {p.category}
+                            <div>{p.category}</div>
+                            {p.hsnCode && (
+                              <span className="inline-block mt-1 font-mono text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">
+                                HSN: {p.hsnCode}
+                              </span>
+                            )}
                           </td>
                           <td className="py-4 px-6 font-semibold line-through text-[#64748B]">
                             ₹{p.mrp.toLocaleString('en-IN')}
@@ -1969,9 +2151,558 @@ export default function AdminDashboard() {
           </div>
         )}
 
-        {/* Payment Settings Management View */}
+        {/* Company, Payment & Billing Settings Management View */}
         {activeTab === 'settings' && (
           <div className="space-y-6">
+            {/* Company Profile & Business Details Card */}
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8EDF2] shadow-sm max-w-4xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-[#E8EDF2] mb-6 gap-4">
+                <div>
+                  <h2 className="text-xl font-extrabold text-[#163B5C] flex items-center gap-2">
+                    <Building2 className="w-6 h-6 text-[#ED3500]" /> Company Profile & Document Settings
+                  </h2>
+                  <p className="text-xs text-[#64748B] mt-1">
+                    Manage your legal identity, GSTIN, FSSAI, bank account, digital e-signature, and certificates.
+                    All invoices, bills, GSTR-1 exports, and POS receipts derive their data from here.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleResetToEnvDefaults}
+                    className="px-3 py-2 rounded-xl bg-[#FFF8F5] border border-[#ED3500]/30 text-[#ED3500] hover:bg-[#ED3500]/10 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                    title="Restore values from environment (.env) backup"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" /> Load from .env Backup
+                  </button>
+                  <button
+                    type="button"
+                    onClick={fetchSettings}
+                    disabled={loadingSettings}
+                    className="p-2 rounded-xl bg-[#FFFCFB] border border-[#E8EDF2] text-[#64748B] hover:text-[#ED3500] transition-colors"
+                    title="Reload Settings"
+                  >
+                    <RefreshCw className={`w-4 h-4 ${loadingSettings ? 'animate-spin' : ''}`} />
+                  </button>
+                </div>
+              </div>
+
+              {companySuccess && (
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>{companySuccess}</span>
+                </div>
+              )}
+
+              {companyError && (
+                <div className="mb-6 p-4 rounded-2xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold">
+                  {companyError}
+                </div>
+              )}
+
+              <form onSubmit={handleSaveCompanyProfile} className="space-y-8">
+                {/* Section 1: Business Identity & Contact */}
+                <div>
+                  <h3 className="text-sm font-black uppercase tracking-wider text-[#163B5C] mb-3 flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-[#ED3500]" /> 1. Business Legal Identity & Contact
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        Company / Business Name <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.name}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, name: e.target.value })}
+                        required
+                        placeholder="e.g. EARTH LEAF ORGANICS"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none uppercase"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        Owner / Signatory Name <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.owner}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, owner: e.target.value })}
+                        required
+                        placeholder="Authorized signatory full name"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        Contact Phone / WhatsApp <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.phone}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, phone: e.target.value })}
+                        required
+                        placeholder="10-digit business mobile number"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        Official Email Address <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        value={companyProfile.email}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, email: e.target.value })}
+                        required
+                        placeholder="Official company email"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        State & State Code <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        list="company-gst-states"
+                        value={companyProfile.state}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, state: e.target.value })}
+                        required
+                        placeholder="e.g. 37-Andhra Pradesh"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none"
+                      />
+                      <datalist id="company-gst-states">
+                        {INDIAN_GST_STATES.map((st) => (
+                          <option key={st.code} value={st.formatted} />
+                        ))}
+                      </datalist>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        GSTIN Number <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.gstin}
+                        onChange={(e) => {
+                          const val = e.target.value.toUpperCase();
+                          const matchedState =
+                            val.length >= 2
+                              ? INDIAN_GST_STATES.find((s) => s.code === val.slice(0, 2))
+                              : undefined;
+                          setCompanyProfile({
+                            ...companyProfile,
+                            gstin: val,
+                            ...(matchedState ? { state: matchedState.formatted } : {}),
+                          });
+                        }}
+                        required
+                        placeholder="15-character GSTIN (e.g. 37...)"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono uppercase"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        FSSAI License No <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.fssai}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, fssai: e.target.value })}
+                        placeholder="14-digit FSSAI license number"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        IEC Code <span className="text-slate-400 font-normal">(Optional)</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.iec}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, iec: e.target.value })}
+                        placeholder="Import Export Code"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        Manufacturing / Sector
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.manufacturing}
+                        onChange={(e) =>
+                          setCompanyProfile({ ...companyProfile, manufacturing: e.target.value })
+                        }
+                        placeholder="e.g. FMCG (Food)"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5 sm:col-span-2 lg:col-span-3">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        Official Registered / Factory Address <span className="text-[#ED3500]">*</span>
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={companyProfile.address}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, address: e.target.value })}
+                        required
+                        placeholder="Full physical street address, district, state and PIN code"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5 sm:col-span-2 lg:col-span-3">
+                      <label className="text-xs font-bold text-[#163B5C]">
+                        Certifications Tagline / Header Line
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.certifications}
+                        onChange={(e) =>
+                          setCompanyProfile({ ...companyProfile, certifications: e.target.value })
+                        }
+                        placeholder="e.g. GMP & ORGANIC CERTIFIED COMPANY | ISO 9001:2015 COMPANY"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section 2: Bank & Financial Settlement Details */}
+                <div className="pt-6 border-t border-[#E8EDF2]">
+                  <h3 className="text-sm font-black uppercase tracking-wider text-[#163B5C] mb-3 flex items-center gap-2">
+                    <Landmark className="w-4 h-4 text-[#ED3500]" /> 2. Bank & Direct Settlement Details
+                  </h3>
+                  <p className="text-xs text-[#64748B] mb-4">
+                    Printed at the bottom of all Tax Invoices, Estimates, and Receipts for client NEFT/RTGS and UPI payments.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">Bank Name & Branch</label>
+                      <input
+                        type="text"
+                        value={companyProfile.bankName}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, bankName: e.target.value })}
+                        placeholder="Bank name and branch"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">Account Number</label>
+                      <input
+                        type="text"
+                        value={companyProfile.bankAccountNo}
+                        onChange={(e) =>
+                          setCompanyProfile({ ...companyProfile, bankAccountNo: e.target.value })
+                        }
+                        placeholder="Bank account number"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">IFSC Code</label>
+                      <input
+                        type="text"
+                        value={companyProfile.bankIfsc}
+                        onChange={(e) =>
+                          setCompanyProfile({ ...companyProfile, bankIfsc: e.target.value.toUpperCase() })
+                        }
+                        placeholder="Bank IFSC code"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono uppercase"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-[#163B5C]">Account Holder Name</label>
+                      <input
+                        type="text"
+                        value={companyProfile.bankHolder}
+                        onChange={(e) =>
+                          setCompanyProfile({ ...companyProfile, bankHolder: e.target.value })
+                        }
+                        placeholder="Account holder name"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none uppercase"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5 sm:col-span-2">
+                      <label className="text-xs font-bold text-[#163B5C]">Merchant UPI ID</label>
+                      <input
+                        type="text"
+                        value={companyProfile.upiId}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, upiId: e.target.value })}
+                        placeholder="e.g. merchant@okaxis"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section 3: Branding, E-Sign & Certificates */}
+                <div className="pt-6 border-t border-[#E8EDF2]">
+                  <h3 className="text-sm font-black uppercase tracking-wider text-[#163B5C] mb-3 flex items-center gap-2">
+                    <PenTool className="w-4 h-4 text-[#ED3500]" /> 3. Company Logo, Authorized E-Sign & Certificate
+                  </h3>
+                  <p className="text-xs text-[#64748B] mb-4">
+                    Upload or specify image URLs. Attached files are automatically optimized for crisp printing on A4 and Thermal paper.
+                  </p>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {/* Logo Box */}
+                    <div className="p-4 rounded-2xl border border-[#E8EDF2] bg-[#FFFCFB] space-y-3">
+                      <span className="text-xs font-bold text-[#163B5C] flex items-center gap-1.5">
+                        <ImageIcon className="w-4 h-4 text-[#ED3500]" /> Company Logo
+                      </span>
+                      <div className="h-28 rounded-xl bg-white border border-dashed border-gray-300 flex items-center justify-center p-2 relative overflow-hidden">
+                        {companyProfile.logoUrl ? (
+                          <img
+                            src={companyProfile.logoUrl}
+                            alt="Company Logo Preview"
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        ) : (
+                          <span className="text-[11px] text-[#64748B] text-center">No logo selected</span>
+                        )}
+                      </div>
+                      <label className="w-full py-2 px-3 rounded-xl bg-white border border-[#E8EDF2] hover:border-[#ED3500] text-xs font-bold text-[#163B5C] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm">
+                        <Upload className="w-3.5 h-3.5 text-[#ED3500]" /> Upload Logo File
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleCompanyImageUpload(e, 'logoUrl', 500)}
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.logoUrl}
+                        onChange={(e) => setCompanyProfile({ ...companyProfile, logoUrl: e.target.value })}
+                        placeholder="or enter image URL (e.g. /logo.jpg)"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E8EDF2] text-[11px] focus:outline-none font-mono"
+                      />
+                    </div>
+
+                    {/* E-Signature Box */}
+                    <div className="p-4 rounded-2xl border border-[#E8EDF2] bg-[#FFFCFB] space-y-3">
+                      <span className="text-xs font-bold text-[#163B5C] flex items-center gap-1.5">
+                        <PenTool className="w-4 h-4 text-[#ED3500]" /> Authorized E-Signature
+                      </span>
+                      <div className="h-28 rounded-xl bg-white border border-dashed border-gray-300 flex items-center justify-center p-2 relative overflow-hidden">
+                        {companyProfile.signatureUrl ? (
+                          <div className="relative group w-full h-full flex items-center justify-center">
+                            <img
+                              src={companyProfile.signatureUrl}
+                              alt="E-Signature Preview"
+                              className="max-h-full max-w-full object-contain"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setCompanyProfile({ ...companyProfile, signatureUrl: '' })}
+                              className="absolute top-1 right-1 p-1 rounded-full bg-rose-500 text-white text-[10px] hover:bg-rose-600 transition"
+                              title="Remove Signature"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="text-[11px] text-[#64748B] text-center">
+                            Upload PNG/JPG of owner signature
+                          </span>
+                        )}
+                      </div>
+                      <label className="w-full py-2 px-3 rounded-xl bg-white border border-[#E8EDF2] hover:border-[#ED3500] text-xs font-bold text-[#163B5C] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm">
+                        <Upload className="w-3.5 h-3.5 text-[#ED3500]" /> Upload Signature File
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleCompanyImageUpload(e, 'signatureUrl', 400)}
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.signatureUrl}
+                        onChange={(e) =>
+                          setCompanyProfile({ ...companyProfile, signatureUrl: e.target.value })
+                        }
+                        placeholder="or enter signature URL"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E8EDF2] text-[11px] focus:outline-none font-mono"
+                      />
+                    </div>
+
+                    {/* Certificate Box */}
+                    <div className="p-4 rounded-2xl border border-[#E8EDF2] bg-[#FFFCFB] space-y-3">
+                      <span className="text-xs font-bold text-[#163B5C] flex items-center gap-1.5">
+                        <Award className="w-4 h-4 text-[#ED3500]" /> Quality / ISO Certificate
+                      </span>
+                      <div className="h-28 rounded-xl bg-white border border-dashed border-gray-300 flex items-center justify-center p-2 relative overflow-hidden">
+                        {companyProfile.certificateUrl ? (
+                          <div className="relative group w-full h-full flex items-center justify-center">
+                            <img
+                              src={companyProfile.certificateUrl}
+                              alt="Certificate Preview"
+                              className="max-h-full max-w-full object-contain"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setCompanyProfile({ ...companyProfile, certificateUrl: '' })}
+                              className="absolute top-1 right-1 p-1 rounded-full bg-rose-500 text-white text-[10px] hover:bg-rose-600 transition"
+                              title="Remove Certificate"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="text-[11px] text-[#64748B] text-center">
+                            e.g. ISO 9001 / Organic Badge
+                          </span>
+                        )}
+                      </div>
+                      <label className="w-full py-2 px-3 rounded-xl bg-white border border-[#E8EDF2] hover:border-[#ED3500] text-xs font-bold text-[#163B5C] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm">
+                        <Upload className="w-3.5 h-3.5 text-[#ED3500]" /> Upload Certificate File
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleCompanyImageUpload(e, 'certificateUrl', 600)}
+                        />
+                      </label>
+                      <input
+                        type="text"
+                        value={companyProfile.certificateTitle}
+                        onChange={(e) =>
+                          setCompanyProfile({ ...companyProfile, certificateTitle: e.target.value })
+                        }
+                        placeholder="Certificate Title (e.g. ISO 9001:2015)"
+                        className="w-full px-3 py-1.5 rounded-lg border border-[#E8EDF2] text-[11px] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section 4: Live Invoice Header & Signatory Preview */}
+                <div className="p-5 rounded-2xl bg-[#FFF8F5] border border-[#ED3500]/20 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-black uppercase tracking-wider text-[#ED3500] flex items-center gap-1.5">
+                      <FileCheck className="w-4 h-4" /> Live Document Preview (Header & Signatory)
+                    </span>
+                    <span className="text-[10px] bg-white px-2 py-0.5 rounded-full border border-[#ED3500]/30 font-bold text-[#163B5C]">
+                      Real-time Invoice View
+                    </span>
+                  </div>
+
+                  {/* Header Mockup */}
+                  <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex justify-between items-start gap-4">
+                    <div className="space-y-0.5 text-left text-xs">
+                      <h4 className="font-extrabold text-sm uppercase text-slate-900 tracking-tight">
+                        {companyProfile.name || 'COMPANY NAME'}
+                      </h4>
+                      {companyProfile.owner && (
+                        <p className="font-semibold text-slate-700 text-[11px]">{companyProfile.owner}</p>
+                      )}
+                      <p className="text-[10px] text-slate-500 max-w-sm">{companyProfile.address}</p>
+                      <p className="text-[9.5px] text-slate-600">
+                        {companyProfile.fssai && (
+                          <span>
+                            <strong>FSSAI:</strong> {companyProfile.fssai}
+                          </span>
+                        )}
+                        {companyProfile.fssai && companyProfile.gstin && <span> | </span>}
+                        {companyProfile.gstin && (
+                          <span>
+                            <strong>GSTIN:</strong> {companyProfile.gstin}
+                          </span>
+                        )}
+                      </p>
+                      <p className="text-[9.5px] text-slate-600">
+                        {companyProfile.phone && (
+                          <span>
+                            <strong>Ph:</strong> {companyProfile.phone}
+                          </span>
+                        )}
+                        {companyProfile.phone && companyProfile.email && <span> | </span>}
+                        {companyProfile.email && (
+                          <span>
+                            <strong>Email:</strong> {companyProfile.email}
+                          </span>
+                        )}
+                      </p>
+                      {companyProfile.certifications && (
+                        <p className="text-[9px] font-bold text-slate-700 uppercase mt-0.5">
+                          {companyProfile.certifications}
+                        </p>
+                      )}
+                    </div>
+                    {companyProfile.logoUrl && (
+                      <img
+                        src={companyProfile.logoUrl}
+                        alt="Logo"
+                        className="w-16 h-16 object-contain rounded-lg border border-slate-200 p-1"
+                      />
+                    )}
+                  </div>
+
+                  {/* Signatory Mockup */}
+                  <div className="bg-white p-3 rounded-xl border border-gray-200 shadow-sm flex justify-between items-end text-xs">
+                    <div className="text-[10px] text-slate-600 space-y-0.5">
+                      <p className="font-bold text-slate-800">Bank Transfer:</p>
+                      <p>
+                        {companyProfile.bankName} | A/C: {companyProfile.bankAccountNo}
+                      </p>
+                      <p>
+                        IFSC: {companyProfile.bankIfsc} | UPI: {companyProfile.upiId || 'N/A'}
+                      </p>
+                    </div>
+                    <div className="text-right space-y-1">
+                      <p className="font-bold text-slate-800 text-[11px]">
+                        For: {companyProfile.name || 'COMPANY'}
+                      </p>
+                      {companyProfile.signatureUrl ? (
+                        <div className="flex justify-end">
+                          <img
+                            src={companyProfile.signatureUrl}
+                            alt="E-Sign Preview"
+                            className="h-10 max-w-[130px] object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <div className="h-6" />
+                      )}
+                      <div className="inline-block border-t border-slate-400 pt-0.5 text-[10px] font-bold text-slate-700">
+                        Authorized Signatory
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={isSubmittingCompany}
+                  className="w-full py-4 rounded-2xl bg-[#ED3500] hover:bg-[#D02E00] text-white font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-[#ED3500]/25 transition-all flex items-center justify-center gap-2"
+                >
+                  {isSubmittingCompany ? (
+                    <RefreshCw className="w-5 h-5 animate-spin" />
+                  ) : (
+                    'Save Company Profile & Document Settings'
+                  )}
+                </button>
+              </form>
+            </div>
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8EDF2] shadow-sm max-w-3xl">
               <div className="flex items-center justify-between pb-6 border-b border-[#E8EDF2] mb-6">
                 <div>
@@ -2089,6 +2820,148 @@ export default function AdminDashboard() {
                     <RefreshCw className="w-5 h-5 animate-spin" />
                   ) : (
                     'Save Payment Settings'
+                  )}
+                </button>
+              </form>
+            </div>
+
+            {/* Sale Invoice Starting Bill Number Settings Card */}
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#E8EDF2] shadow-sm max-w-3xl">
+              <div className="flex items-center justify-between pb-6 border-b border-[#E8EDF2] mb-6">
+                <div>
+                  <h2 className="text-xl font-extrabold text-[#163B5C] flex items-center gap-2">
+                    <FileText className="w-6 h-6 text-[#ED3500]" /> Sale Invoice Starting Bill Number
+                  </h2>
+                  <p className="text-xs text-[#64748B] mt-1">
+                    Setup the starting bill number for sale invoices. Once setup, sale invoices will start counting from this number sequentially.
+                  </p>
+                </div>
+              </div>
+
+              {invoiceSettingsSuccess && (
+                <div className="mb-6 p-4 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-600" />
+                  <span>{invoiceSettingsSuccess}</span>
+                </div>
+              )}
+
+              {invoiceSettingsError && (
+                <div className="mb-6 p-4 rounded-2xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold">
+                  {invoiceSettingsError}
+                </div>
+              )}
+
+              <form onSubmit={handleSaveInvoiceSettings} className="space-y-6">
+                {/* Custom Series Enable Toggle Card */}
+                <div className="p-5 rounded-2xl border border-[#E8EDF2] bg-[#FFFCFB] flex items-center justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-extrabold text-[#163B5C]">Enable Starting Bill Number</h3>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                          invoiceSettings.useCustomStartingBillNumber
+                            ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
+                            : 'bg-slate-100 text-slate-600 border border-slate-200'
+                        }`}
+                      >
+                        {invoiceSettings.useCustomStartingBillNumber
+                          ? 'Active'
+                          : 'Disabled (Default Daily)'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#64748B] mt-0.5">
+                      When enabled, all new sale invoices will start from your configured number and increment consecutively (e.g. 1001, 1002, 1003...).
+                    </p>
+                  </div>
+
+                  <label className="relative inline-flex items-center cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={invoiceSettings.useCustomStartingBillNumber}
+                      onChange={(e) =>
+                        setInvoiceSettings({
+                          ...invoiceSettings,
+                          useCustomStartingBillNumber: e.target.checked,
+                        })
+                      }
+                      className="sr-only peer"
+                    />
+                    <div className="w-12 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[#ED3500]"></div>
+                  </label>
+                </div>
+
+                {/* Bill Number Inputs */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-extrabold text-[#163B5C]">
+                      Starting Bill Number <span className="text-[#ED3500]">*</span>
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      placeholder="e.g. 1001"
+                      value={invoiceSettings.startingBillNumber}
+                      onChange={(e) =>
+                        setInvoiceSettings({
+                          ...invoiceSettings,
+                          startingBillNumber: e.target.value,
+                        })
+                      }
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono"
+                    />
+                    <p className="text-[10px] text-[#64748B]">
+                      The initial bill number to start from (e.g. 1001, 500, or 1).
+                    </p>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-extrabold text-[#163B5C]">
+                      Invoice Prefix <span className="text-[#64748B] font-normal">(Optional)</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. INV- or leave empty for numbers only"
+                      value={invoiceSettings.billNumberPrefix}
+                      onChange={(e) =>
+                        setInvoiceSettings({
+                          ...invoiceSettings,
+                          billNumberPrefix: e.target.value,
+                        })
+                      }
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:border-[#ED3500] focus:ring-1 focus:ring-[#ED3500] focus:outline-none font-mono"
+                    />
+                    <p className="text-[10px] text-[#64748B]">
+                      Prefix before the number (e.g. &apos;INV-&apos;, &apos;EL-&apos;). Leave empty for pure numbers like &apos;1001&apos;.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Live Preview Card */}
+                <div className="p-4 rounded-2xl bg-[#FFF8F5] border border-[#ED3500]/20 flex items-center justify-between gap-4">
+                  <div>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#ED3500] block">
+                      Live Next Bill Number Preview
+                    </span>
+                    <p className="text-xs text-[#163B5C] mt-0.5">
+                      The next sale invoice will be generated as:
+                    </p>
+                  </div>
+                  <div className="font-mono font-black text-base sm:text-lg text-[#163B5C] bg-white px-3.5 py-1.5 rounded-xl border border-[#ED3500]/30 shadow-sm">
+                    {invoiceSettings.useCustomStartingBillNumber && invoiceSettings.startingBillNumber
+                      ? `${invoiceSettings.billNumberPrefix || ''}${invoiceSettings.startingBillNumber}`
+                      : nextInvoicePreview || 'BH-INV-YYYYMMDD-0001'}
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmittingInvoiceSettings}
+                  className="w-full py-3.5 rounded-2xl bg-[#163B5C] hover:bg-[#0F2A42] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#163B5C]/25 transition-all flex items-center justify-center gap-2"
+                >
+                  {isSubmittingInvoiceSettings ? (
+                    <RefreshCw className="w-5 h-5 animate-spin" />
+                  ) : (
+                    'Save Starting Bill Number Settings'
                   )}
                 </button>
               </form>
@@ -2421,7 +3294,21 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs font-bold text-[#163B5C] uppercase tracking-wider">
+                      HSN / SAC Code
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 15159099 / 08041030"
+                      value={productForm.hsnCode}
+                      onChange={(e) => setProductForm({ ...productForm, hsnCode: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-sm focus:outline-none focus:border-[#ED3500]"
+                    />
+                    <p className="text-[10px] text-[#64748B]">For GST & GSTR-1 Invoicing</p>
+                  </div>
+
                   <div className="space-y-1">
                     <label className="text-xs font-bold text-[#163B5C] uppercase tracking-wider">
                       GST Percentage (%) *
@@ -2433,6 +3320,7 @@ export default function AdminDashboard() {
                     >
                       <option value="0">0% GST (Exempted / Organic Goods)</option>
                       <option value="5">5% GST (Merit Rate / Essential & Processed Food Produce)</option>
+                      <option value="12">12% GST (Standard Processed Goods)</option>
                       <option value="18">18% GST (Standard Goods)</option>
                       <option value="28">28% GST (Luxury Items)</option>
                     </select>

@@ -79,7 +79,7 @@ export async function PUT(
     const body = await request.json();
 
     const updateFields: Record<string, any> = {};
-    const allowedFields = ['name', 'description', 'image', 'mrp', 'price', 'quantity', 'gst', 'category', 'variants'];
+    const allowedFields = ['name', 'description', 'image', 'hsnCode', 'mrp', 'price', 'quantity', 'gst', 'category', 'variants'];
     for (const field of allowedFields) {
       if (body[field] !== undefined) {
         updateFields[field] = body[field];

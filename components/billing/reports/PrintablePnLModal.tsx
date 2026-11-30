@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { X, Printer } from 'lucide-react';
-import { getCompanyConfig } from '@/lib/companyConfig';
+import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 
 interface PrintablePnLModalProps {
   report: any;
@@ -11,13 +11,21 @@ interface PrintablePnLModalProps {
   onClose: () => void;
 }
 
+const formatCur = (val: number | undefined | null) => {
+  const n = Number(val || 0);
+  return n.toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+};
+
 export default function PrintablePnLModal({
   report,
   startDate,
   endDate,
   onClose,
 }: PrintablePnLModalProps) {
-  const company = getCompanyConfig();
+  const company = useCompanyConfig();
   if (!report) return null;
 
   const handlePrint = () => {
@@ -38,7 +46,6 @@ export default function PrintablePnLModal({
       id="pnl-printable-modal-backdrop"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-xs overflow-hidden print:p-0 print:bg-white print:overflow-visible"
     >
-      {/* CSS Print Styles for Full A4 P&L Report */}
       <style jsx global>{`
         @media print {
           @page {
@@ -59,13 +66,9 @@ export default function PrintablePnLModal({
             color: black !important;
             overflow: visible !important;
           }
-
-          /* HIDE ALL BACKGROUND PAGE CONTENT */
           body * {
             visibility: hidden !important;
           }
-
-          /* UN-STYLE MODAL PARENT CONTAINERS SO THEY DON'T CLIP */
           #pnl-printable-modal-backdrop,
           #pnl-printable-modal-dialog,
           #pnl-printable-modal-canvas {
@@ -84,14 +87,10 @@ export default function PrintablePnLModal({
             margin: 0 !important;
             inset: auto !important;
           }
-
-          /* UNHIDE PRINTABLE DOCUMENT & ALL ITS CHILDREN */
           #pnl-printable-document-area,
           #pnl-printable-document-area * {
             visibility: visible !important;
           }
-
-          /* POSITION PDF TEMPLATE AT ABSOLUTE TOP OF PAGE 1 WITHOUT CLIPPING */
           #pnl-printable-document-area {
             position: absolute !important;
             left: 0 !important;
@@ -111,13 +110,11 @@ export default function PrintablePnLModal({
             line-height: 1.4 !important;
             z-index: 99999999 !important;
           }
-
           .print-control-bar,
           .print\\:hidden {
             display: none !important;
             visibility: hidden !important;
           }
-
           .pdf-print-flex {
             display: flex !important;
             justify-content: space-between !important;
@@ -130,7 +127,6 @@ export default function PrintablePnLModal({
         id="pnl-printable-modal-dialog"
         className="bg-white rounded-3xl max-w-4xl w-full max-h-[94vh] flex flex-col border border-[#E8EDF2] shadow-2xl relative print:border-none print:shadow-none print:p-0 print:my-0 print:max-w-full print:max-h-none overflow-hidden"
       >
-        {/* Sticky Control Header Bar */}
         <div className="print-control-bar p-4 sm:p-5 border-b border-[#E8EDF2] flex items-center justify-between shrink-0 bg-white print:hidden z-10 shadow-2xs">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#8F8DF5]/15 text-[#7B78ED] flex items-center justify-center font-bold">
@@ -138,7 +134,7 @@ export default function PrintablePnLModal({
             </div>
             <div>
               <h3 className="font-extrabold text-base text-[#163B5C]">
-                Profit & Loss Financial Statement Export
+                Profit &amp; Loss Financial Statement Export
               </h3>
               <p className="text-xs text-[#64748B]">Formal A4 Enterprise Report • {getPeriodText()}</p>
             </div>
@@ -157,17 +153,14 @@ export default function PrintablePnLModal({
           </div>
         </div>
 
-        {/* Scrollable Document Canvas Wrapper */}
         <div
           id="pnl-printable-modal-canvas"
           className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-100/70 print:p-0 print:bg-white print:overflow-visible"
         >
-          {/* Printable Formal P&L Document Container */}
           <div
             id="pnl-printable-document-area"
             className="max-w-3xl mx-auto bg-white p-8 sm:p-10 rounded-xl border border-gray-200 shadow-md space-y-6 text-xs sm:text-sm text-slate-800 print:border-none print:shadow-none print:p-0 print:max-w-full"
           >
-            {/* 1. Header Section (Matching Sales/Invoice PDF Header) */}
             <div className="pdf-print-flex flex justify-between items-start border-b-2 border-[#8F8DF5] pb-4">
               <div className="space-y-0.5 text-xs text-left">
                 {company.name && (
@@ -222,11 +215,10 @@ export default function PrintablePnLModal({
               </div>
             </div>
 
-            {/* 2. Statement Title & Period */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-slate-200 pb-3 my-2">
               <div>
                 <h2 className="font-serif font-bold text-xl text-[#7B78ED] uppercase tracking-wider">
-                  STATEMENT OF PROFIT & LOSS
+                  STATEMENT OF PROFIT &amp; LOSS
                 </h2>
                 <span className="text-xs font-semibold text-slate-600 block">
                   Accounting Period: <strong className="text-slate-900">{getPeriodText()}</strong>
@@ -238,19 +230,19 @@ export default function PrintablePnLModal({
               </div>
             </div>
 
-            {/* 3. Net Result Highlight Summary */}
             <div
-              className={`p-4 rounded-xl border flex items-center justify-between ${report.isProfit
+              className={`p-4 rounded-xl border flex items-center justify-between ${
+                report.isProfit
                   ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
                   : 'bg-rose-50 border-rose-300 text-rose-950'
-                }`}
+              }`}
             >
               <div>
                 <span className="text-xs font-extrabold uppercase tracking-wider block opacity-75">
                   NET BUSINESS FINANCIAL PERFORMANCE RESULT
                 </span>
                 <span className="text-2xl font-black">
-                  {report.isProfit ? '+' : '-'} ₹{Math.abs(report.netProfit || 0).toLocaleString('en-IN')}
+                  {report.isProfit ? '+' : '-'} ₹{formatCur(Math.abs(report.netProfit || 0))}
                 </span>
               </div>
               <span className="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-white border border-current">
@@ -258,7 +250,6 @@ export default function PrintablePnLModal({
               </span>
             </div>
 
-            {/* 4. Formal Financial Breakdown Table */}
             <div className="space-y-3">
               <h3 className="font-black text-xs uppercase tracking-wider text-slate-800 border-b pb-1">
                 1. FINANCIAL BREAKDOWN SUMMARY
@@ -272,38 +263,36 @@ export default function PrintablePnLModal({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {/* 1. REVENUE */}
                   <tr className="bg-slate-50">
                     <td className="p-2.5 font-extrabold text-slate-900 uppercase border border-slate-200" colSpan={2}>
-                      A. REVENUE FROM OPERATIONS (GROSS SALES)
+                      A. REVENUE FROM OPERATIONS (NET TAXABLE SALES)
                     </td>
                   </tr>
                   <tr>
                     <td className="p-2.5 pl-6 text-slate-700 border border-slate-200">Online E-Commerce Sales Revenue</td>
                     <td className="p-2.5 text-right font-semibold text-slate-900 border border-slate-200">
-                      ₹{report.onlineStoreSales?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.onlineStoreSales)}
                     </td>
                   </tr>
                   <tr>
                     <td className="p-2.5 pl-6 text-slate-700 border border-slate-200">POS Counter Billing Sales Revenue</td>
                     <td className="p-2.5 text-right font-semibold text-slate-900 border border-slate-200">
-                      ₹{report.posCounterSales?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.posCounterSales)}
                     </td>
                   </tr>
                   <tr className="text-rose-600">
-                    <td className="p-2.5 pl-6 border border-slate-200">Less: Sales Returns & Credit Notes Issued</td>
+                    <td className="p-2.5 pl-6 border border-slate-200">Less: Sales Returns &amp; Credit Notes Issued</td>
                     <td className="p-2.5 text-right font-semibold border border-slate-200">
-                      - ₹{report.salesReturnTotal?.toLocaleString('en-IN')}
+                      - ₹{formatCur(report.salesReturnTotal)}
                     </td>
                   </tr>
                   <tr className="font-black bg-emerald-50 border-t-2 border-slate-300">
                     <td className="p-2.5 text-slate-900 border border-slate-200">NET SALES REVENUE (GROSS INCOME)</td>
                     <td className="p-2.5 text-right text-emerald-800 text-sm border border-slate-200">
-                      ₹{report.netSalesRevenue?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.netSalesRevenue)}
                     </td>
                   </tr>
 
-                  {/* 2. COGS */}
                   <tr className="bg-slate-50">
                     <td className="p-2.5 font-extrabold text-slate-900 uppercase border border-slate-200" colSpan={2}>
                       B. COST OF GOODS SOLD (COGS)
@@ -312,32 +301,31 @@ export default function PrintablePnLModal({
                   <tr>
                     <td className="p-2.5 pl-6 text-slate-700 border border-slate-200">Inward Inventory Purchase Bills</td>
                     <td className="p-2.5 text-right font-semibold text-slate-900 border border-slate-200">
-                      ₹{report.purchaseBillTotal?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.purchaseBillTotal)}
                     </td>
                   </tr>
                   <tr className="text-emerald-600">
                     <td className="p-2.5 pl-6 border border-slate-200">Less: Purchase Returns to Vendors</td>
                     <td className="p-2.5 text-right font-semibold border border-slate-200">
-                      - ₹{report.purchaseReturnTotal?.toLocaleString('en-IN')}
+                      - ₹{formatCur(report.purchaseReturnTotal)}
                     </td>
                   </tr>
                   <tr className="font-bold border-t">
                     <td className="p-2.5 text-slate-900 border border-slate-200">TOTAL COST OF GOODS SOLD (COGS)</td>
                     <td className="p-2.5 text-right font-extrabold text-slate-900 border border-slate-200">
-                      ₹{report.costOfGoodsSold?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.costOfGoodsSold)}
                     </td>
                   </tr>
                   <tr className="font-black bg-slate-100 border-t-2 border-slate-300">
                     <td className="p-2.5 text-slate-900 border border-slate-200">GROSS PROFIT (NET SALES - COGS)</td>
                     <td className="p-2.5 text-right text-slate-900 text-sm border border-slate-200">
-                      ₹{report.grossProfit?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.grossProfit)}
                     </td>
                   </tr>
 
-                  {/* 3. EXPENSES */}
                   <tr className="bg-slate-50">
                     <td className="p-2.5 font-extrabold text-slate-900 uppercase border border-slate-200" colSpan={2}>
-                      C. OPERATING & ADMINISTRATIVE EXPENSES
+                      C. OPERATING &amp; ADMINISTRATIVE EXPENSES
                     </td>
                   </tr>
                   {report.expenseByCategory?.length === 0 ? (
@@ -351,7 +339,7 @@ export default function PrintablePnLModal({
                       <tr key={cat.category}>
                         <td className="p-2.5 pl-6 text-slate-700 border border-slate-200">{cat.category}</td>
                         <td className="p-2.5 text-right font-semibold text-slate-900 border border-slate-200">
-                          ₹{cat.amount?.toLocaleString('en-IN')}
+                          ₹{formatCur(cat.amount)}
                         </td>
                       </tr>
                     ))
@@ -359,22 +347,20 @@ export default function PrintablePnLModal({
                   <tr className="font-bold text-rose-700 bg-rose-50/50 border-t-2 border-slate-300">
                     <td className="p-2.5 border border-slate-200">TOTAL OPERATING EXPENSES</td>
                     <td className="p-2.5 text-right font-extrabold border border-slate-200">
-                      ₹{report.totalExpenses?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.totalExpenses)}
                     </td>
                   </tr>
 
-                  {/* 4. NET PROFIT */}
                   <tr className="font-black bg-slate-900 text-white text-sm">
                     <td className="p-3 uppercase">NET FINANCIAL RESULT (GROSS PROFIT - EXPENSES)</td>
                     <td className={`p-3 text-right ${report.isProfit ? 'text-emerald-400' : 'text-rose-400'}`}>
-                      {report.isProfit ? '+' : '-'} ₹{Math.abs(report.netProfit || 0).toLocaleString('en-IN')}
+                      {report.isProfit ? '+' : '-'} ₹{formatCur(Math.abs(report.netProfit || 0))}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            {/* 5. GST Tax Compliance Table */}
             <div className="space-y-3 pt-2">
               <h3 className="font-black text-xs uppercase tracking-wider text-slate-800 border-b pb-1">
                 2. GST TAX COMPLIANCE SUMMARY (OUTPUT VS INPUT TAX CREDIT)
@@ -391,37 +377,42 @@ export default function PrintablePnLModal({
                   <tr>
                     <td className="p-2.5 text-slate-700 border border-slate-200">Output GST Collected on Customer Sales</td>
                     <td className="p-2.5 text-right font-bold text-amber-800 border border-slate-200">
-                      ₹{report.outputGstCollected?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.outputGstCollected)}
                     </td>
                   </tr>
                   <tr>
                     <td className="p-2.5 text-slate-700 border border-slate-200">Input Tax Credit (ITC) Paid on Vendor Purchases</td>
                     <td className="p-2.5 text-right font-bold text-emerald-800 border border-slate-200">
-                      ₹{report.inputGstCredit?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.inputGstCredit)}
                     </td>
                   </tr>
                   <tr className="font-black bg-amber-50 text-slate-900 border-t-2 border-amber-300">
                     <td className="p-2.5 border border-slate-200">NET GST PAYABLE TO GOVERNMENT</td>
                     <td className="p-2.5 text-right text-amber-900 text-sm border border-slate-200">
-                      ₹{report.netGstPayable?.toLocaleString('en-IN')}
+                      ₹{formatCur(report.netGstPayable)}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            {/* 6. Footer Signoff */}
             <div className="mt-8 pt-4 border-t border-slate-300 flex justify-between items-end text-xs text-slate-600">
               <div>
                 <p className="font-semibold text-slate-800">{company.name}{company.gstin ? ` | GSTIN: ${company.gstin}` : ''}</p>
                 <p className="text-[10px] text-slate-500">This is an official computer-generated financial report statement.</p>
               </div>
-              <div className="text-right space-y-6">
+              <div className="text-right space-y-2">
+                {company.signatureUrl ? (
+                  <div className="flex justify-end py-1">
+                    <img src={company.signatureUrl} alt="Signature" className="h-10 max-w-[140px] object-contain" />
+                  </div>
+                ) : (
+                  <div className="h-6" />
+                )}
                 <div className="font-bold text-slate-800 uppercase tracking-wider text-[10px]">Authorized Financial Signatory</div>
-                <div className="border-t border-slate-400 pt-1 text-[10px] italic text-slate-600">Signature & Company Seal</div>
+                <div className="border-t border-slate-400 pt-1 text-[10px] italic text-slate-600">Signature &amp; Company Seal</div>
               </div>
             </div>
-
           </div>
         </div>
       </div>

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, UserPlus, Phone, Mail, MapPin, FileText, CheckCircle2 } from 'lucide-react';
+import { X, UserPlus, CheckCircle2 } from 'lucide-react';
+import { DEFAULT_COMPANY_STATE, INDIAN_GST_STATES, matchStateAndCode } from '@/lib/gstStateCodes';
 
 interface PartyModalProps {
   initialData?: any;
@@ -23,12 +24,31 @@ export default function PartyModal({
   );
   const [name, setName] = useState(initialData?.name || '');
   const [phone, setPhone] = useState(initialData?.phone || '');
-  const [email, setEmail] = useState(initialData?.email === 'pos@Earth Leaforganics.com' ? '' : (initialData?.email || ''));
+  const initialEmail = initialData?.email || '';
+  const isPlaceholderEmail =
+    initialEmail.toLowerCase() === 'pos@earth leaforganics.com' ||
+    initialEmail.toLowerCase() === 'pos@earthleaforganics.com';
+  const [email, setEmail] = useState(isPlaceholderEmail ? '' : initialEmail);
   const [address, setAddress] = useState(initialData?.address || '');
   const [gstin, setGstin] = useState(initialData?.gstin || '');
-  const [openingBalance, setOpeningBalance] = useState(String(initialData?.openingBalance || 0));
+  const [state, setState] = useState(
+    initialData?.state ||
+      (initialData?.gstin ? matchStateAndCode('', initialData.gstin).formatted : DEFAULT_COMPANY_STATE)
+  );
+  const openingBalance = String(initialData?.openingBalance || 0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  const handleGstinChange = (val: string) => {
+    const upper = val.toUpperCase().trim();
+    setGstin(upper);
+    if (upper.length >= 2) {
+      const resolved = matchStateAndCode('', upper);
+      if (resolved) {
+        setState(resolved.formatted);
+      }
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,6 +62,7 @@ export default function PartyModal({
       setError('');
       const url = '/api/billing/parties';
       const method = isEditing ? 'PUT' : 'POST';
+      const resolvedState = matchStateAndCode(state, gstin);
       const payload: any = {
         partyType,
         name,
@@ -49,6 +70,8 @@ export default function PartyModal({
         email,
         address,
         gstin,
+        state: resolvedState.formatted,
+        stateCode: resolvedState.code,
         openingBalance: Number(openingBalance || 0),
       };
       if (isEditing) {
@@ -111,10 +134,11 @@ export default function PartyModal({
                 key={t}
                 type="button"
                 onClick={() => setPartyType(t)}
-                className={`flex-1 py-2 text-xs font-extrabold rounded-xl border transition-all ${partyType === t
-                  ? 'bg-[#163B5C] text-white border-[#163B5C]'
-                  : 'bg-white text-[#64748B] border-[#E8EDF2] hover:bg-gray-50'
-                  }`}
+                className={`flex-1 py-2 text-xs font-extrabold rounded-xl border transition-all ${
+                  partyType === t
+                    ? 'bg-[#163B5C] text-white border-[#163B5C]'
+                    : 'bg-white text-[#64748B] border-[#E8EDF2] hover:bg-gray-50'
+                }`}
               >
                 {t === 'BOTH' ? 'Customer & Vendor' : t}
               </button>
@@ -149,23 +173,39 @@ export default function PartyModal({
               <label className="text-xs font-bold text-[#163B5C] uppercase">GSTIN (Optional)</label>
               <input
                 type="text"
-                placeholder="e.g. 33AAAAA0000A1Z5"
+                placeholder="e.g. 37AAAAA0000A1Z5"
                 value={gstin}
-                onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500] uppercase"
+                onChange={(e) => handleGstinChange(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500] uppercase font-mono"
               />
             </div>
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-[#163B5C] uppercase">Email Address (Optional)</label>
-            <input
-              type="email"
-              placeholder="e.g. contact@business.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500]"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="text-xs font-bold text-[#163B5C] uppercase">State & Code *</label>
+              <select
+                value={state}
+                onChange={(e) => setState(e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-[#E8EDF2] text-xs font-semibold focus:outline-none focus:border-[#ED3500] bg-white"
+              >
+                {INDIAN_GST_STATES.map((s) => (
+                  <option key={s.code} value={s.formatted}>
+                    {s.formatted}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-bold text-[#163B5C] uppercase">Email Address (Optional)</label>
+              <input
+                type="email"
+                placeholder="e.g. contact@business.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-[#E8EDF2] text-xs focus:outline-none focus:border-[#ED3500]"
+              />
+            </div>
           </div>
 
           <div className="space-y-1">

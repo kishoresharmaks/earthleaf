@@ -7,6 +7,8 @@ export interface IParty extends Document {
   email?: string;
   address?: string;
   gstin?: string;
+  state?: string;
+  stateCode?: string;
   openingBalance: number;
   currentBalance: number; // positive = receivables (customer owes us), negative = payables (we owe vendor)
   createdAt: Date;
@@ -26,6 +28,8 @@ const PartySchema: Schema = new Schema(
     email: { type: String, default: '', trim: true },
     address: { type: String, default: '' },
     gstin: { type: String, default: '', uppercase: true, trim: true },
+    state: { type: String, default: '' },
+    stateCode: { type: String, default: '' },
     openingBalance: { type: Number, default: 0 },
     currentBalance: { type: Number, default: 0 },
   },

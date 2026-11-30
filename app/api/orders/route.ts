@@ -163,6 +163,7 @@ export async function POST(request: Request) {
         productId: String(product._id),
         name: resolvedVariantName ? `${product.name} (${resolvedVariantName})` : product.name,
         variantName: resolvedVariantName,
+        hsnCode: product.hsnCode || '',
         price: unitPrice,
         quantity: itemQty,
         gst: itemGstRate,
